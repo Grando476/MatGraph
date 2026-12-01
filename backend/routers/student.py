@@ -11,9 +11,7 @@ class JoinClassRequest(BaseModel):
 
 @router.get("/classes")
 def get_student_classes(current_user: dict = Depends(get_current_user)):
-    """
-    Pobiera listę klas, do których należy aktualnie zalogowany student.
-    """
+    """Return classes the authenticated student belongs to."""
     user_id = current_user.get("user_id")
     if not user_id:
         raise HTTPException(
@@ -68,7 +66,7 @@ def get_student_classes(current_user: dict = Depends(get_current_user)):
 
         return {"classes": result, "total": len(result)}
     except Exception as e:
-        # Jeśli tabele jeszcze nie istnieją (np. przed uruchomieniem migracji)
+        # Return empty list if class tables are not yet migrated
         if "relation \"public.class_members\" does not exist" in str(e) or "classes" in str(e):
             return {"classes": [], "total": 0}
         raise HTTPException(status_code=500, detail=str(e))
@@ -78,9 +76,7 @@ def get_student_classes(current_user: dict = Depends(get_current_user)):
 
 @router.post("/classes/join")
 def join_class(body: JoinClassRequest, current_user: dict = Depends(get_current_user)):
-    """
-    Dołącza studenta do klasy na podstawie kodu dołączenia (np. MATH89XY).
-    """
+    """Enroll the student in a class using a join code."""
     user_id = current_user.get("user_id")
     if not user_id:
         raise HTTPException(
@@ -98,7 +94,6 @@ def join_class(body: JoinClassRequest, current_user: dict = Depends(get_current_
     conn = get_db_connection()
     cur = conn.cursor(cursor_factory=RealDictCursor)
     try:
-        # 1. Znajdź klasę po kodzie
         cur.execute(
             """
             SELECT 
@@ -123,14 +118,13 @@ def join_class(body: JoinClassRequest, current_user: dict = Depends(get_current_
 
         class_id = cls["id"]
 
-        # Nie pozwól korepetytorowi dołączyć do własnej klasy jako uczeń (opcjonalne, ale zapobiega konfliktom)
+        # Prevent tutor from joining their own class as a student
         if str(cls["tutor_id"]) == str(user_id):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Jesteś nauczycielem/twórcą tej klasy."
             )
 
-        # 2. Sprawdź, czy uczeń już jest w klasie
         cur.execute(
             """
             SELECT id FROM public.class_members 
@@ -145,7 +139,6 @@ def join_class(body: JoinClassRequest, current_user: dict = Depends(get_current_
                 detail="Należysz już do tej klasy."
             )
 
-        # 3. Dodaj ucznia do klasy
         cur.execute(
             """
             INSERT INTO public.class_members (class_id, student_id)
@@ -192,9 +185,7 @@ def join_class(body: JoinClassRequest, current_user: dict = Depends(get_current_
 
 @router.get("/assignments")
 def get_student_assignments(current_user: dict = Depends(get_current_user)):
-    """
-    Pobiera listę grup zadań zadanych klasom, do których należy uczeń.
-    """
+    """Return assignments for all classes the student belongs to."""
     user_id = current_user.get("user_id")
     if not user_id:
         raise HTTPException(
@@ -289,9 +280,7 @@ def get_student_assignments(current_user: dict = Depends(get_current_user)):
 
 @router.post("/assignments/{assignment_id}/toggle-complete")
 def toggle_assignment_completion(assignment_id: str, current_user: dict = Depends(get_current_user)):
-    """
-    Zwraca aktualny stan zaliczenia zadania (zaliczenie następuje automatycznie po zdaniu testu).
-    """
+    """Return completion status for an assignment."""
     user_id = current_user.get("user_id")
     if not user_id:
         raise HTTPException(

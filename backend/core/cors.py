@@ -3,10 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 def setup_cors(app: FastAPI) -> None:
-    """
-    Configures CORS middleware for the FastAPI application.
-    Allows origins specified in ALLOWED_ORIGINS env var, or all origins by default in dev.
-    """
+    """Configure CORS middleware using ALLOWED_ORIGINS env var."""
     raw_origins = os.environ.get("ALLOWED_ORIGINS", "*")
     allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 

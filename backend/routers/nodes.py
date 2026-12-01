@@ -8,11 +8,7 @@ router = APIRouter(prefix="/api/v1/nodes", tags=["Nodes & Graph"])
 
 @router.get("")
 async def get_nodes(current_user: Optional[dict] = Depends(get_optional_user)):
-    """
-    Pulls all nodes and their connections from the PostgreSQL database,
-    along with task groups progress if user is authenticated.
-    Hides is_hidden=true nodes for regular users (students, guests).
-    """
+    """Return all topic nodes, edges, and user progress."""
     try:
         user_id = current_user.get("user_id") if current_user else None
         role = current_user.get("role") if current_user else None
@@ -23,11 +19,7 @@ async def get_nodes(current_user: Optional[dict] = Depends(get_optional_user)):
 @router.post("/hide-without-pdf")
 @router.post("/block-without-pdf")
 async def hide_nodes_without_pdf(current_user: dict = Depends(get_current_user)):
-    """
-    Ukrywa wszystkie węzły (tematy), które nie mają pliku PDF w żadnej ze swoich lekcji.
-    Dla zwykłych użytkowników te węzły przestają być widoczne.
-    Dostępne tylko dla administratora.
-    """
+    """Hide all topic nodes without lesson PDFs (admin only)."""
     if current_user.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Tylko administrator może zarządzać widocznością węzłów bez PDF.")
     try:
@@ -40,10 +32,7 @@ async def hide_nodes_without_pdf(current_user: dict = Depends(get_current_user))
 @router.post("/unhide-all")
 @router.post("/unblock-all")
 async def unhide_all_nodes(current_user: dict = Depends(get_current_user)):
-    """
-    Przywraca widoczność wszystkich węzłów dla użytkowników.
-    Dostępne tylko dla administratora.
-    """
+    """Make all topic nodes visible to users (admin only)."""
     if current_user.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Tylko administrator może zmieniać widoczność węzłów.")
     try:
@@ -59,9 +48,7 @@ async def set_node_visibility(
     request: ToggleVisibilityRequest,
     current_user: dict = Depends(get_current_user)
 ):
-    """
-    Ręczne ukrycie lub odkrycie pojedynczego węzła przez administratora.
-    """
+    """Set visibility for a single topic node (admin only)."""
     if current_user.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Tylko administrator może modyfikować widoczność węzła.")
     try:
@@ -80,7 +67,7 @@ async def set_node_blocked(
     request: BlockNodeRequest,
     current_user: dict = Depends(get_current_user)
 ):
-    """Alias wstecznej kompatybilności dla set_node_visibility."""
+    """Backwards-compatible alias for set_node_visibility."""
     if current_user.get("role") != "admin":
         raise HTTPException(status_code=403, detail="Tylko administrator może modyfikować widoczność węzła.")
     try:
@@ -95,9 +82,7 @@ async def set_node_blocked(
 
 @router.get("/{node_id}/lessons")
 async def get_node_lessons(node_id: str):
-    """
-    Pulls all lessons (subtopics) associated with a specific node (topic).
-    """
+    """Return all lessons for a topic node."""
     try:
         return NodeService.get_lessons_for_node(node_id)
     except Exception as e:
@@ -105,9 +90,7 @@ async def get_node_lessons(node_id: str):
 
 @router.put("/positions")
 async def update_node_positions(request: UpdatePositionsRequest):
-    """
-    Updates the physical X and Y coordinates for topic nodes.
-    """
+    """Update X and Y coordinates for topic nodes."""
     try:
         return NodeService.update_node_positions(request.positions)
     except Exception as e:

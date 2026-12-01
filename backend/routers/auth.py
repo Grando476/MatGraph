@@ -24,10 +24,7 @@ class LoginRequest(BaseModel):
 
 @router.post("/login")
 async def login(body: LoginRequest):
-    """
-    Authenticate user via database and return a JWT access token.
-    Compatible with Supabase JWT schema.
-    """
+    """Authenticate user and return a JWT access token."""
     email = body.email.strip().lower()
     password = body.password
 
@@ -51,7 +48,6 @@ async def login(body: LoginRequest):
 
         user_id = str(user["id"])
 
-        # Safely parse raw_user_meta_data
         raw_meta = user.get("raw_user_meta_data")
         if isinstance(raw_meta, str):
             try:
@@ -61,7 +57,6 @@ async def login(body: LoginRequest):
         elif not isinstance(raw_meta, dict):
             raw_meta = {}
 
-        # Fetch profile information safely (in case public.profiles doesn't exist yet or is empty)
         first_name = ""
         last_name = ""
         role = ""
@@ -126,10 +121,7 @@ async def login(body: LoginRequest):
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 async def register(body: RegisterRequest):
-    """
-    Register a new user in the database (local dev auth mode).
-    Automatically populates auth.users and public.profiles via trigger.
-    """
+    """Create a new user in auth.users (triggers public.profiles creation)."""
     email = body.email.strip().lower()
     first_name = body.first_name.strip()
     last_name = body.last_name.strip()
@@ -205,11 +197,7 @@ async def register(body: RegisterRequest):
 
 @router.get("/me")
 async def get_my_profile(current_user: dict = Depends(get_current_user)):
-    """
-    Protected endpoint returning user_id and profile data for the authenticated user.
-    Requires Bearer <JWT_TOKEN> in Authorization header.
-    Works for both local FastAPI JWT tokens and Supabase Cloud JWT tokens.
-    """
+    """Return profile data for the authenticated user."""
     return {
         "status": "authenticated",
         "user_id": current_user["user_id"],

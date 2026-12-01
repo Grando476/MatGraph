@@ -8,9 +8,7 @@ router = APIRouter(prefix="/api/v1/lessons", tags=["Lessons"])
 
 @router.get("/{lesson_id}")
 async def get_lesson_details(lesson_id: str, current_user: Optional[dict] = Depends(get_optional_user)):
-    """
-    Pulls details for a specific lesson (subtopic), including task_groups (with pass status), and presigned pdf_url.
-    """
+    """Return lesson details, task group statuses, and presigned PDF URL."""
     try:
         user_id = current_user.get("user_id") if current_user else None
         return LessonService.get_lesson_details(lesson_id, user_id=user_id)
@@ -20,9 +18,7 @@ async def get_lesson_details(lesson_id: str, current_user: Optional[dict] = Depe
 
 @router.get("/{lesson_id}/pdf-url")
 async def get_lesson_pdf_url(lesson_id: str):
-    """
-    Generates or refreshes a presigned URL specifically for the lesson's PDF document.
-    """
+    """Return a presigned URL for the lesson's PDF."""
     try:
         return LessonService.get_lesson_pdf_url(lesson_id)
     except Exception as e:
@@ -31,9 +27,7 @@ async def get_lesson_pdf_url(lesson_id: str):
 
 @router.get("/{lesson_id}/pdf")
 async def download_lesson_pdf(lesson_id: str):
-    """
-    Directly redirects to the presigned download URL for the lesson's PDF.
-    """
+    """Redirect to the presigned download URL for the lesson's PDF."""
     try:
         res = LessonService.get_lesson_pdf_url(lesson_id)
         if res.get("pdf_url"):

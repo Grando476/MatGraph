@@ -6,17 +6,11 @@ from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
-# Supabase Storage Configuration
 DEFAULT_BUCKET = "edu_pdfs"
 _supabase_client = None
 
 def resolve_supabase_url() -> Optional[str]:
-    """
-    Resolves the HTTPS Supabase URL.
-    Checks SUPABASE_URL, NEXT_PUBLIC_SUPABASE_URL, and DATABASE_URL.
-    If DATABASE_URL is a PostgreSQL connection string (direct or pooler),
-    extracts the Supabase project reference to build https://<project_ref>.supabase.co.
-    """
+    """Resolve the Supabase HTTPS URL from env vars or DATABASE_URL."""
     raw_url = (
         os.getenv("SUPABASE_URL")
         or os.getenv("NEXT_PUBLIC_SUPABASE_URL")
@@ -28,20 +22,19 @@ def resolve_supabase_url() -> Optional[str]:
     if not raw_url:
         return None
 
-    # Already an HTTPS or HTTP endpoint (e.g. https://xyz.supabase.co)
     if raw_url.startswith("https://") or raw_url.startswith("http://"):
         return raw_url
 
-    # Check if DATABASE_URL is a PostgreSQL connection string pointing to Supabase
+    # Extract project ref from Supabase PostgreSQL connection string
     try:
         parsed = urlparse(raw_url)
-        # Case A: Pooler connection (user is postgres.<project_ref>)
+        # Pooler format: postgres.<project_ref>
         if parsed.username and "." in parsed.username:
             user_parts = parsed.username.split(".")
             if len(user_parts) >= 2 and user_parts[0] == "postgres":
                 return f"https://{user_parts[1]}.supabase.co"
 
-        # Case B: Direct connection (host is db.<project_ref>.supabase.co or <project_ref>.supabase.co)
+        # Direct format: db.<project_ref>.supabase.co or <project_ref>.supabase.co
         if parsed.hostname:
             parts = parsed.hostname.split(".")
             if len(parts) >= 4 and parts[0] == "db" and "supabase.co" in parsed.hostname:
@@ -54,15 +47,11 @@ def resolve_supabase_url() -> Optional[str]:
     return None
 
 def get_supabase_client():
-    """
-    Returns (client, error_message).
-    Initializes Supabase client singleton, or returns detailed error message if initialization fails.
-    """
+    """Return a cached (Supabase client, error) tuple."""
     global _supabase_client
     if _supabase_client is not None:
         return _supabase_client, None
 
-    # Load .env if present (useful for local development)
     try:
         from dotenv import load_dotenv
         load_dotenv()
@@ -99,10 +88,7 @@ def get_supabase_client():
 class StorageService:
     @staticmethod
     def get_subtopic_pdf_path(subtopic_id: str) -> str:
-        """
-        Returns the predefined object storage path for a subtopic's PDF.
-        Predefined path format: subtopics/<subtopic_id>/basic.pdf
-        """
+        """Return the storage path for a subtopic's PDF."""
         clean_id = str(subtopic_id).strip()
         return f"subtopics/{clean_id}/basic.pdf"
 
@@ -112,36 +98,29 @@ class StorageService:
         bucket: Optional[str] = None,
         expires_in: int = 3600
     ) -> Dict[str, Any]:
-        """
-        Generates a secure presigned URL for a given file path in Supabase Storage.
-        Returns:
-            {"url": str | None, "error": str | None}
-        """
+        """Generate a presigned URL for a file in Supabase Storage."""
         if not file_path:
             return {"url": None, "error": None}
 
-        # If already an absolute HTTP/HTTPS URL, return as is
         if file_path.startswith("http://") or file_path.startswith("https://"):
             return {"url": file_path, "error": None}
 
         configured_bucket = (os.getenv("SUPABASE_STORAGE_BUCKET") or DEFAULT_BUCKET).strip().strip('"').strip("'")
         target_bucket = bucket or configured_bucket
 
-        # Check for Supabase credentials
         client, init_error = get_supabase_client()
         if not client:
             logger.warning(init_error)
             return {"url": None, "error": init_error}
 
         try:
-            # Clean file path (strip leading slashes or bucket name if mistakenly prefixed)
+            # Strip leading slashes and redundant bucket prefix
             clean_path = file_path.strip("/")
             if clean_path.startswith(f"{target_bucket}/"):
                 clean_path = clean_path[len(target_bucket) + 1:]
 
             res = client.storage.from_(target_bucket).create_signed_url(clean_path, expires_in)
             
-            # The client returns {"signedURL": "...", "signedUrl": "..."}
             signed_url = None
             if isinstance(res, dict):
                 signed_url = res.get("signedURL") or res.get("signedUrl")
@@ -160,23 +139,18 @@ class StorageService:
 
     @staticmethod
     def check_subtopic_has_pdf(subtopic_id: str) -> bool:
-        """
-        Checks whether a single subtopic has a PDF uploaded.
-        """
+        """Return True if the subtopic has an uploaded PDF."""
         pdf_path = StorageService.get_subtopic_pdf_path(subtopic_id)
         res = StorageService.generate_presigned_url(pdf_path)
         return bool(res.get("url") and not res.get("error"))
 
     @staticmethod
     def get_subtopics_with_pdf() -> set:
-        """
-        Returns a set of subtopic_ids (strings) that have a PDF file available.
-        Checks PostgreSQL storage.objects first for performance, then Supabase storage listing.
-        """
+        """Return subtopic IDs that have an available PDF."""
         configured_bucket = (os.getenv("SUPABASE_STORAGE_BUCKET") or DEFAULT_BUCKET).strip().strip('"').strip("'")
         found_subtopic_ids = set()
 
-        # Step 1: Check PostgreSQL storage.objects if available
+        # Query storage.objects directly in PostgreSQL first
         conn = None
         try:
             from db.session import get_db_connection
@@ -209,7 +183,7 @@ class StorageService:
                 except Exception:
                     pass
 
-        # Step 2: Check via Supabase client if available
+        # Fallback to Supabase Storage API listing
         client, init_error = get_supabase_client()
         if client:
             try:

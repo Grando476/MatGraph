@@ -23,7 +23,6 @@ class LessonService:
             if not lesson:
                 return {"error": "Lesson not found"}
 
-            # Predefined PDF path in object storage: subtopics/<subtopic_id>/basic.pdf
             pdf_path = StorageService.get_subtopic_pdf_path(lesson_id)
             storage_res = StorageService.generate_presigned_url(pdf_path)
             pdf_url = storage_res.get("url")

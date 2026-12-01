@@ -4,7 +4,6 @@ from datetime import datetime
 from dotenv import load_dotenv
 from supabase import create_client, Client
 
-# Look for .env in current directory, parent dirs or root
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env"))
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 load_dotenv()
@@ -48,12 +47,10 @@ def create_dynamic_backup():
         start = 0
         try:
             while True:
-                # Range pagination [start, start + PAGE_SIZE - 1] inclusive
                 res = supabase.table(table).select("*").range(start, start + PAGE_SIZE - 1).execute()
                 rows = res.data or []
                 table_rows.extend(rows)
                 
-                # If returned less than PAGE_SIZE, we have reached the end
                 if len(rows) < PAGE_SIZE:
                     break
                 start += PAGE_SIZE

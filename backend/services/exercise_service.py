@@ -30,7 +30,7 @@ class ExerciseService:
             )
             tasks = cur.fetchall()
 
-            # Sanitize tasks for client to prevent exposing true answers before submission
+            # Strip correct answers before sending tasks to the client
             for t in tasks:
                 t["difficulty_level"] = str(t.get("difficulty_level") or "Medium")
                 content = t.get("content")
@@ -45,7 +45,6 @@ class ExerciseService:
                         for s in stmts
                     ]
 
-            # Fetch attempt statistics and history if user is authenticated
             attempts_stats = {
                 "attempts_count": 0,
                 "failed_attempts_count": 0,
@@ -205,10 +204,7 @@ class ExerciseService:
 
     @staticmethod
     def submit_test(task_group_id: str, user_id: str, answers: dict):
-        """
-        Weryfikuje zestaw odpowiedzi z egzaminu dla grupy zadań,
-        wylicza procent i zapisuje podejście do public.task_group_test_attempts.
-        """
+        """Verify exam answers for a task group and record the attempt."""
         if not answers:
             return {"error": "Brak odpowiedzi do sprawdzenia"}
 
@@ -258,7 +254,6 @@ class ExerciseService:
 
             conn.commit()
 
-            # Pobierz zaktualizowane statystyki
             cur.execute(
                 """
                 SELECT 
@@ -295,9 +290,7 @@ class ExerciseService:
 
     @staticmethod
     def admin_quick_pass(task_group_id: str, user_id: str):
-        """
-        Natychmiastowe zaliczenie grupy zadań przez administratora (100%).
-        """
+        """Mark a task group as passed with 100% score for an admin."""
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
         try:

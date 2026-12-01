@@ -68,7 +68,6 @@ class NodeService:
                 cur.execute(query)
             nodes = cur.fetchall()
 
-            # Always fetch all edges for all users
             cur.execute("SELECT parent_id as source, child_id as target FROM public.topic_edges;")
             edges = cur.fetchall()
 
@@ -123,16 +122,11 @@ class NodeService:
 
     @staticmethod
     def hide_nodes_without_pdf():
-        """
-        Hides all nodes (topics) that do not have a PDF uploaded to at least one of their lessons (subtopics).
-        Unhides nodes that do have at least one lesson with a PDF.
-        Hidden nodes are not visible to regular users, but remain visible in admin mode.
-        """
+        """Hide topics without lesson PDFs and unhide topics that have at least one."""
         NodeService.ensure_is_hidden_column()
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
         try:
-            # 1. Fetch all topics with their subtopics
             cur.execute("""
                 SELECT 
                     t.id as topic_id,
@@ -157,10 +151,9 @@ class NodeService:
                 if row["subtopic_id"]:
                     topics_map[t_id]["subtopic_ids"].append(str(row["subtopic_id"]))
 
-            # 2. Collect subtopics that have a PDF
             subtopics_with_pdf = StorageService.get_subtopics_with_pdf()
 
-            # If storage bulk listing returned empty, verify subtopics individually via presigned url
+            # Fallback to individual presigned URL checks if bulk listing is empty
             if not subtopics_with_pdf:
                 for t_id, data in topics_map.items():
                     for s_id in data["subtopic_ids"]:
@@ -168,7 +161,6 @@ class NodeService:
                             subtopics_with_pdf.add(s_id)
                             break
 
-            # 3. Categorize topics
             topics_to_hide = []
             topics_to_show = []
 
@@ -179,7 +171,6 @@ class NodeService:
                 else:
                     topics_to_show.append({"id": t_id, "name": data["name"]})
 
-            # 4. Update topics in DB
             if topics_to_hide:
                 hide_ids = [t["id"] for t in topics_to_hide]
                 cur.execute(
@@ -211,9 +202,7 @@ class NodeService:
 
     @staticmethod
     def unhide_all_nodes():
-        """
-        Unhides all nodes (topics), making all nodes visible to regular users.
-        """
+        """Make all topic nodes visible."""
         NodeService.ensure_is_hidden_column()
         conn = get_db_connection()
         cur = conn.cursor()
@@ -227,9 +216,7 @@ class NodeService:
 
     @staticmethod
     def set_node_visibility(node_id: str, is_hidden: bool):
-        """
-        Manually sets is_hidden status for an individual node.
-        """
+        """Set visibility status for a single node."""
         NodeService.ensure_is_hidden_column()
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
@@ -247,7 +234,6 @@ class NodeService:
             cur.close()
             conn.close()
 
-    # Aliases for backwards compatibility
     @staticmethod
     def block_nodes_without_pdf():
         return NodeService.hide_nodes_without_pdf()

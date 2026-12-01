@@ -10,7 +10,7 @@ from core.auth import get_current_user
 router = APIRouter(prefix="/api/v1/tutor", tags=["Tutor Panel"])
 
 def generate_join_code(cur) -> str:
-    """Generates an 8-character unique alphanumeric join code."""
+    """Generate a unique 8-character class join code."""
     alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     for _ in range(15):
         code = "".join(random.choices(alphabet, k=8))
@@ -24,8 +24,8 @@ def generate_join_code(cur) -> str:
 class CreateClassRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=255)
     description: Optional[str] = Field(None, max_length=1000)
-    schedule: Optional[str] = Field(None, max_length=255) # np. "Wtorki i Czwartki 17:00 - 18:30"
-    meet_link: Optional[str] = Field(None, max_length=500) # np. "https://meet.google.com/abc-defg-hij"
+    schedule: Optional[str] = Field(None, max_length=255)
+    meet_link: Optional[str] = Field(None, max_length=500)
 
 class UpdateClassRequest(BaseModel):
     name: Optional[str] = Field(None, min_length=2, max_length=255)
@@ -40,9 +40,7 @@ class AssignTaskGroupRequest(BaseModel):
 
 @router.get("/classes")
 def get_tutor_classes(current_user: dict = Depends(get_current_user)):
-    """
-    Returns all classes created by the logged-in tutor, along with schedule, meet_link, student count, members list, and assigned task groups.
-    """
+    """Return classes created by the tutor with students and assignments."""
     if current_user.get("role") not in ("tutor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -78,7 +76,6 @@ def get_tutor_classes(current_user: dict = Depends(get_current_user)):
         for cls in classes:
             class_id = cls["id"]
             
-            # Fetch members
             cur.execute(
                 """
                 SELECT 
@@ -97,7 +94,6 @@ def get_tutor_classes(current_user: dict = Depends(get_current_user)):
             )
             members = cur.fetchall()
 
-            # Fetch assignments for this class
             cur.execute(
                 """
                 SELECT 
@@ -123,7 +119,6 @@ def get_tutor_classes(current_user: dict = Depends(get_current_user)):
             )
             assignments_rows = cur.fetchall()
 
-            # Fetch test attempts stats for all assignments in this class
             cur.execute(
                 """
                 SELECT 
@@ -185,7 +180,6 @@ def get_tutor_classes(current_user: dict = Depends(get_current_user)):
                 full_name = f"{first} {last}".strip() or m.get("email") or "Uczeń"
                 s_id = str(m["id"])
 
-                # Check each assignment's completion status for this student
                 student_assignments = []
                 for a in assignment_list:
                     stats = attempts_map.get((s_id, a["id"]), {
@@ -246,9 +240,7 @@ def get_tutor_classes(current_user: dict = Depends(get_current_user)):
 
 @router.post("/classes")
 def create_tutor_class(body: CreateClassRequest, current_user: dict = Depends(get_current_user)):
-    """
-    Creates a new classroom with schedule, meet_link, and an auto-generated unique join code.
-    """
+    """Create a new class with a unique join code."""
     if current_user.get("role") not in ("tutor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -311,9 +303,7 @@ def create_tutor_class(body: CreateClassRequest, current_user: dict = Depends(ge
 
 @router.put("/classes/{class_id}")
 def update_tutor_class(class_id: str, body: UpdateClassRequest, current_user: dict = Depends(get_current_user)):
-    """
-    Updates classroom details (name, description, schedule, meet_link).
-    """
+    """Update class details."""
     if current_user.get("role") not in ("tutor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -390,9 +380,7 @@ def update_tutor_class(class_id: str, body: UpdateClassRequest, current_user: di
 @router.get("/task-groups")
 @router.get("/available-task-groups")
 def get_available_task_groups(current_user: dict = Depends(get_current_user)):
-    """
-    Returns all task groups grouped with chapter, topic and subtopic context for assigning.
-    """
+    """Return all task groups with chapter, topic, and subtopic context."""
     if current_user.get("role") not in ("tutor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -443,9 +431,7 @@ def get_available_task_groups(current_user: dict = Depends(get_current_user)):
 
 @router.post("/classes/{class_id}/assignments")
 def assign_task_group_to_class(class_id: str, body: AssignTaskGroupRequest, current_user: dict = Depends(get_current_user)):
-    """
-    Assigns a task group to an entire class.
-    """
+    """Assign a task group to a class."""
     if current_user.get("role") not in ("tutor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -460,19 +446,16 @@ def assign_task_group_to_class(class_id: str, body: AssignTaskGroupRequest, curr
     conn = get_db_connection()
     cur = conn.cursor(cursor_factory=RealDictCursor)
     try:
-        # Check that class belongs to tutor
         cur.execute("SELECT id, name FROM public.classes WHERE id = %s AND tutor_id = %s;", (class_id, tutor_id))
         cls = cur.fetchone()
         if not cls:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Klasa nie istnieje lub brak uprawnień.")
 
-        # Check task group exists
         cur.execute("SELECT id, name FROM public.task_groups WHERE id = %s;", (task_group_id,))
         tg = cur.fetchone()
         if not tg:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Nie znaleziono grupy zadań.")
 
-        # Check if already assigned
         cur.execute("SELECT id FROM public.class_assignments WHERE class_id = %s AND task_group_id = %s;", (class_id, task_group_id))
         if cur.fetchone():
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Ta grupa zadań jest już przypisana do tej klasy.")
@@ -513,9 +496,7 @@ def assign_task_group_to_class(class_id: str, body: AssignTaskGroupRequest, curr
 
 @router.delete("/assignments/{assignment_id}")
 def delete_assignment(assignment_id: str, current_user: dict = Depends(get_current_user)):
-    """
-    Deletes an assigned task group from a class.
-    """
+    """Remove an assignment from a class."""
     if current_user.get("role") not in ("tutor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

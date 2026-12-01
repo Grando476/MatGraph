@@ -11,9 +11,7 @@ async def get_exercises(
     task_group_id: str, 
     current_user: Optional[dict] = Depends(get_optional_user)
 ):
-    """
-    Pulls exercises (tasks) for a specific task group along with user's test history if authenticated.
-    """
+    """Return tasks and user test history for a task group."""
     try:
         user_id = current_user.get("user_id") if current_user else None
         res = ExerciseService.get_exercises_for_group(task_group_id, user_id=user_id)
@@ -31,10 +29,7 @@ async def submit_test(
     payload: SubmitTestRequest,
     current_user: dict = Depends(get_current_user)
 ):
-    """
-    Submits and verifies an exam test (10 questions or dynamic pool) for a task group.
-    Records the test attempt in public.task_group_test_attempts with pass/fail status (>=80%).
-    """
+    """Grade exam answers for a task group and record the attempt."""
     try:
         user_id = current_user.get("user_id")
         if not user_id:
@@ -54,9 +49,7 @@ async def admin_quick_pass(
     task_group_id: str,
     current_user: dict = Depends(get_current_user)
 ):
-    """
-    Umożliwia administratorowi natychmiastowe zaliczenie grupy zadań ze 100% wynikiem.
-    """
+    """Allow an admin to mark a task group as passed with 100% score."""
     try:
         if current_user.get("role") != "admin":
             raise HTTPException(status_code=403, detail="Tylko administrator może natychmiast zaliczyć grupę zadań.")
@@ -78,9 +71,7 @@ async def admin_quick_pass(
 @router.post("/verify")
 @router.post("/{task_id}/verify")
 async def verify_exercise(payload: VerifyExerciseRequest, task_id: Optional[str] = None):
-    """
-    Verifies user answers for a task (e.g. TRUE_FALSE, MCQ, OPEN).
-    """
+    """Verify user answers for a single task."""
     try:
         target_task_id = task_id or payload.task_id
         if not target_task_id:

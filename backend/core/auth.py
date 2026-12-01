@@ -5,7 +5,6 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from db.session import get_db_connection
 from psycopg2.extras import RealDictCursor
 
-# Supabase JWT Secret for HS256 verification
 SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET", "your-supabase-jwt-secret-key-change-in-production")
 ALGORITHM = "HS256"
 
@@ -13,9 +12,7 @@ security = HTTPBearer()
 security_optional = HTTPBearer(auto_error=False)
 
 def get_optional_user(credentials: HTTPAuthorizationCredentials = Depends(security_optional)) -> dict | None:
-    """
-    Optional auth dependency. Returns user dict if valid Bearer token provided, None otherwise.
-    """
+    """Return authenticated user dict if a valid Bearer token is provided, otherwise None."""
     if not credentials:
         return None
     try:
@@ -25,18 +22,14 @@ def get_optional_user(credentials: HTTPAuthorizationCredentials = Depends(securi
 
 
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> dict:
-    """
-    FastAPI dependency to verify Supabase Bearer JWT token (HS256)
-    and return authenticated user details and profile.
-    """
+    """Verify Supabase JWT (HS256) and return user and profile data."""
     token = credentials.credentials
     try:
-        # Decode and verify JWT
         payload = jwt.decode(
             token,
             SUPABASE_JWT_SECRET,
             algorithms=[ALGORITHM],
-            options={"verify_aud": False}  # Supabase tokens use aud="authenticated"
+            options={"verify_aud": False}  # Skip audience check for Supabase tokens
         )
         
         user_id = payload.get("sub")
@@ -49,7 +42,6 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
                 headers={"WWW-Authenticate": "Bearer"},
             )
 
-        # Fetch profile information from public.profiles
         profile = None
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
