@@ -1,0 +1,229 @@
+{
+  "id": "84399fb0-75e7-495f-8eea-44fbbedcf2fd",
+  "chapter_id": "d5f28100-c339-46c8-92ab-709e01b41fb2",
+  "name": "Liczby Naturalne i Całkowite",
+  "created_at": "2026-04-07T18:14:11.03098+00:00",
+  "content_tex": null,
+  "ui_x": 651,
+  "ui_y": 606,
+  "subtopics": [
+    {
+      "id": "46f08a3d-2563-4f73-ba15-7aeb17714c88",
+      "topic_id": "84399fb0-75e7-495f-8eea-44fbbedcf2fd",
+      "name": "Rozkład na czynniki pierwsze",
+      "importance": 3,
+      "created_at": "2026-04-07T18:18:29.713118+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "daf10dea-bdfb-45f0-aff6-18e87c8819f4",
+          "subtopic_id": "46f08a3d-2563-4f73-ba15-7aeb17714c88",
+          "name": "Przeprowadzanie rozkładu na czynniki pierwsze",
+          "created_at": "2026-04-07T18:21:49.717847+00:00",
+          "exercise": {
+            "id": "9b9745a4-6e94-4759-a4bf-e896f984414e",
+            "task_group_id": "daf10dea-bdfb-45f0-aff6-18e87c8819f4",
+            "content": {
+              "options": [
+                "$2 \\cdot 2 \\cdot 3$",
+                "$3 \\cdot 4$",
+                "$2 \\cdot 6$",
+                "$1 \\cdot 2 \\cdot 2 \\cdot 3$"
+              ],
+              "question": "Wskaż poprawny rozkład liczby $12$ na czynniki pierwsze:",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-27T19:43:45.085244+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Rozkład na czynniki pierwsze polega na rozbiciu liczby na same liczby pierwsze. Dla liczby $12$ wykonujemy dzielenie:\n$$ 12 : 2 = 6 \\\\ 6 : 2 = 3 \\\\ 3 : 3 = 1 $$\nZostają nam liczby $2$, $2$ oraz $3$. Mnożymy je: $2 \\cdot 2 \\cdot 3$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "5aa23d6c-90ea-4e20-a5bb-ba56a599cac6",
+          "subtopic_id": "46f08a3d-2563-4f73-ba15-7aeb17714c88",
+          "name": "Szukanie ilości dzielników",
+          "created_at": "2026-04-07T18:22:02.183912+00:00",
+          "exercise": {
+            "id": "b0387ec0-973c-46e7-9259-72fd8bcfcbc9",
+            "task_group_id": "5aa23d6c-90ea-4e20-a5bb-ba56a599cac6",
+            "content": {
+              "options": [
+                "$1$",
+                "$2$",
+                "$3$",
+                "$4$"
+              ],
+              "question": "Ile dzielników naturalnych ma liczba $7$, będąca liczbą pierwszą?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-27T19:48:41.119986+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Liczba $7$ jest liczbą pierwszą. Z definicji liczby pierwszej wynika, że dzieli się ona tylko przez $1$ oraz przez samą siebie.\nZatem dzielnikami liczby $7$ są $1$ oraz $7$.\nLiczba wszystkich dzielników wynosi zatem $2$.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "eb6c16b4-07f4-4f96-bcc1-e1c3de833ca3",
+      "topic_id": "84399fb0-75e7-495f-8eea-44fbbedcf2fd",
+      "name": "Definicja liczb naturalnych, całkowitych,  wielokrotności, podzielności, parzystości, liczby pierwsze, cechy podzielności",
+      "importance": 5,
+      "created_at": "2026-04-07T18:18:08.633345+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "b72f700f-749d-4c74-8775-55496422195c",
+          "subtopic_id": "eb6c16b4-07f4-4f96-bcc1-e1c3de833ca3",
+          "name": "Wyznaczanie wielokrotności",
+          "created_at": "2026-04-07T18:20:29.579737+00:00",
+          "exercise": {
+            "id": "4f9bea54-3673-4f7e-a6d3-c7461ddb27db",
+            "task_group_id": "b72f700f-749d-4c74-8775-55496422195c",
+            "content": {
+              "options": [
+                "$2$",
+                "$6$",
+                "$24$",
+                "$40$"
+              ],
+              "question": "Wskaż liczbę, która jest wielokrotnością liczby $12$.",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-02T08:16:59.215995+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Wielokrotność liczby $12$ to wynik mnożenia $12$ przez dowolną liczbę naturalną. Sprawdzam opcje:\n$$ 12 \\cdot 0 = 0 \\\\ 12 \\cdot 1 = 12 \\\\ 12 \\cdot 2 = 24 $$\nLiczba $24$ znajduje się w opcjach, więc jest poprawna.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "48e1a113-181c-487a-98dc-fb1f7ca13c9c",
+          "subtopic_id": "eb6c16b4-07f4-4f96-bcc1-e1c3de833ca3",
+          "name": "Wyznaczanie dzielników",
+          "created_at": "2026-04-07T18:21:01.769674+00:00",
+          "exercise": {
+            "id": "a12667df-5ce3-42dd-8a12-a9522e497daf",
+            "task_group_id": "48e1a113-181c-487a-98dc-fb1f7ca13c9c",
+            "content": {
+              "options": [
+                "$\\{1, 6\\}$",
+                "$\\{1, 2, 3\\}$",
+                "$\\{1, 2, 3, 6\\}$",
+                "$\\{0, 1, 2, 3, 6\\}$"
+              ],
+              "question": "Wskaż zbiór wszystkich dzielników naturalnych liczby $6$.",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-02T08:21:37.972533+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Dzielniki naturalne liczby $6$ to wszystkie liczby naturalne, przez które $6$ dzieli się bez reszty. Sprawdzamy:\n$$ 6 \\div 1 = 6 \\\\ 6 \\div 2 = 3 \\\\ 6 \\div 3 = 2 \\\\ 6 \\div 6 = 1 $$\nZbiór dzielników to $\\{1, 2, 3, 6\\}$. Poprawna jest trzecia opcja (indeks $2$).",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "58b1711d-5359-4797-9530-d59cfef8c766",
+          "subtopic_id": "eb6c16b4-07f4-4f96-bcc1-e1c3de833ca3",
+          "name": "Wyznaczanie Liczb pierwszych",
+          "created_at": "2026-04-07T18:21:17.109004+00:00",
+          "exercise": {
+            "id": "0d495400-5ab1-4a85-8160-7e1dd0a3e232",
+            "task_group_id": "58b1711d-5359-4797-9530-d59cfef8c766",
+            "content": {
+              "options": [
+                "$1$",
+                "$9$",
+                "$13$",
+                "$15$"
+              ],
+              "question": "Która z poniższych liczb jest liczbą pierwszą?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-02T08:33:47.120949+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Liczba pierwsza to taka, która posiada dokładnie dwa dzielniki: $1$ oraz samą siebie.\n- $1$ nie jest liczbą pierwszą (z definicji musi mieć dwa różne dzielniki).\n- $9$ dzieli się przez $3$ ($3 \\times 3 = 9$), zatem jest liczbą złożoną.\n- $13$ dzieli się wyłącznie przez $1$ i $13$ – jest to liczba pierwsza.\n- $15$ dzieli się przez $3$ oraz $5$, więc nie jest liczbą pierwszą.\nPoprawna odpowiedź to $13$.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "84c53730-d651-4057-9969-bc0d5b28318e",
+      "topic_id": "84399fb0-75e7-495f-8eea-44fbbedcf2fd",
+      "name": "Definicja i sposób liczenia NWW, NWD.",
+      "importance": 2,
+      "created_at": "2026-04-07T18:19:01.252275+00:00",
+      "video_url": null,
+      "sort_order": 2,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "7f645c0d-35d1-4156-83d8-ea1276a49d65",
+          "subtopic_id": "84c53730-d651-4057-9969-bc0d5b28318e",
+          "name": "Obliczanie NWW",
+          "created_at": "2026-04-07T18:22:40.287799+00:00",
+          "exercise": {
+            "id": "30a6a1c1-59d9-4fd1-a37f-21a165185790",
+            "task_group_id": "7f645c0d-35d1-4156-83d8-ea1276a49d65",
+            "content": {
+              "options": [
+                "$2$",
+                "$10$",
+                "$12$",
+                "$24$"
+              ],
+              "question": "Najmniejsza wspólna wielokrotność ($NWW$) liczb $4$ oraz $6$ wynosi:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-02T08:40:46.936225+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Wypisujemy wielokrotności liczb:\n$$ NWW(4) = \\{4, 8, 12, 16, \\dots\\} \\\\ NWW(6) = \\{6, 12, 18, \\dots\\} $$\nPierwsza wspólna liczba, która się powtarza, to $12$. Zatem $NWW(4, 6) = 12$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "4c15d51b-3648-4045-afd3-c48f1b23b0d7",
+          "subtopic_id": "84c53730-d651-4057-9969-bc0d5b28318e",
+          "name": "Obliczanie NWD",
+          "created_at": "2026-04-07T18:22:46.281771+00:00",
+          "exercise": {
+            "id": "073a5004-6fa1-40f1-95b7-d3a6b999a093",
+            "task_group_id": "4c15d51b-3648-4045-afd3-c48f1b23b0d7",
+            "content": {
+              "options": [
+                "$2$",
+                "$3$",
+                "$6$",
+                "$9$"
+              ],
+              "question": "Ile wynosi największy wspólny dzielnik ($NWD$) liczb $12$ oraz $18$?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-02T08:46:41.192025+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Szukamy największego wspólnego dzielnika ($NWD$) dla $12$ i $18$. Wypiszmy dzielniki obu liczb:\n$$ D_{12} = \\{1, 2, 3, 4, 6, 12\\} \\\\ D_{18} = \\{1, 2, 3, 6, 9, 18\\} $$\nWspólne dzielniki to $1, 2, 3$ oraz $6$. Największym z nich jest $6$.",
+            "human_validated": true
+          }
+        }
+      ]
+    }
+  ]
+}

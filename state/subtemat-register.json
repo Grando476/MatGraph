@@ -1,0 +1,2956 @@
+{
+  "$schema_note": "Content progress register — the system-of-record for how far each subtemat has travelled through the authoring workflow (docs/authoring-workflow.md). Lifecycle: (absent = not started) -> 'authored' (/author-subtemat produced .tex + .pdf + answers sidecar and the machine gates are green; awaiting the independent checker) -> 'evaluated_pass' | 'evaluated_fail' (the /evaluate verdict) -> 'accepted' (human sign-off after a PASS). A failed document is fixed by a new authoring round: bump 'revision', set status back to 'authored', drop the stale 'evaluation'. Only work that HAPPENED is recorded — a subtemat with no entry is not started, derived by diffing against input/*.json, never pre-populated. Required per entry: series (input/<file>.json), temat, subtemat (the Polish names, exactly as in the series), stem (build path without extension — DERIVED from the output-naming contract and re-checked on validation), status, authored {date, by}; for evaluated_* also evaluation {date, by, verdict, report} where verdict matches the status and 'by' is NOT the author (maker/checker separation, CLAUDE.md constraint 5). Optional: revision (int >= 1, default 1); human_notes [{date, source: author-session|evaluation-session, kind: decision|change_request|feedback, revision (<= the entry's), note}] — the human's voice, written by the agents (a change_request is OPEN until a fix round bumps revision); status 'accepted' (a PASS the human signed off in the /evaluate human-review step) additionally requires acceptance {date, by} and no open change requests. Evaluation reports live under gitignored build/, so the report path is recorded but its existence is not asserted. Validated by src/mathpdf/qa/subtemat_register.py; report progress with scripts/subtemat_register.py.",
+  "entries": [
+    {
+      "series": "input/liczby_naturalne_i_calkowite.json",
+      "temat": "Liczby Naturalne i Całkowite",
+      "subtemat": "Rozkład na czynniki pierwsze",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/detail/rozklad-na-czynniki-pierwsze",
+      "status": "accepted",
+      "revision": 7,
+      "authored": {
+        "date": "2026-10-05",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-09-28",
+          "kind": "change_request",
+          "note": "Zgoda z werdyktem FAIL: poprawić ustalenia z raportu (findings 1, 4, 5, 6, 7) w rundzie poprawek."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-09-28",
+          "kind": "change_request",
+          "note": "Problem: złożoność drugiej definicji (Zapis potęgowy rozkładu). Takie specyficzne, formalne definicje odstraszają osoby uczące się na poziomie podstawowym."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-09-29",
+          "kind": "change_request",
+          "note": "Nie podoba mi się to, że wskazówka o tym, jak rozkładać na czynniki pierwsze, jest tak daleka od rzeczywistego przykładu pokazującego ten sposób w praktyce."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-09-29",
+          "kind": "feedback",
+          "note": "Doprecyzowanie: nie jestem pewien, czy ten konkretny przykład kwalifikuje się jako „wskazówka” — to po prostu standardowy sposób działania (metoda), nie tip."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-09-29",
+          "kind": "change_request",
+          "note": "Mam problem z fragmentem dotyczącym tego, kiedy przestać szukać dzielników. Ten dowód w tym miejscu jest niepotrzebny i niepotrzebnie komplikuje przekaz. Lepszy byłby obrazowy przykład, np. na liczbie 100: pokazujemy, że dzielniki łączą się w pary — gdy znajdziemy dzielnik 2, to po drugiej stronie jest też 50; przy 5 będzie 20; a osią symetrii jest właśnie sqrt(100), czyli 10, dlatego nie warto szukać dalej, bo dochodząc do 10 jesteśmy w stanie znaleźć wszystkie dzielniki. Powinien tu się pojawić także przypadek szczególny, np. liczba 25."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-09-29",
+          "kind": "change_request",
+          "note": "Lepiej byłoby stworzyć grafikę: 2 5 10 20 50, i przez 10 zrobić przerywaną linię i pokazać, że jest osią, a pozostałe pary połączyć: 2 z 50, 5 z 20 i 10 z 10."
+        },
+        {
+          "date": "2026-10-05",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 6,
+          "note": "Nie można zrobić słowo w słowo ze złotych bloków. To ma być reprezentacyjny wytwór pipeline'u, a nie kopia złotych bloków (złote bloki są wzorem stylu)."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 6,
+          "date": "2026-10-05",
+          "kind": "change_request",
+          "note": "Generalnie jest okej. Kiedy w obrębie jednego PDF-a wprowadzane są 2 pojęcia, które brzmią podobnie i mogłyby być pomylone, np. dzielnik naturalny oraz dzielnik pierwszy, wyraźnie pokaż, czym się różnią. Zastosować od razu w tym dokumencie."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-05",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/detail/rozklad-na-czynniki-pierwsze.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-05",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/liczby_naturalne_i_calkowite.json",
+      "temat": "Liczby Naturalne i Całkowite",
+      "subtemat": "Definicja liczb naturalnych, całkowitych, wielokrotności, podzielności, parzystości, liczby pierwsze, cechy podzielności",
+      "stem": "liczby-naturalne-i-calkowite/definicja-liczb-naturalnych-calkowitych/detail/definicja-liczb-naturalnych-calkowitych",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-05",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Option A: 0 jest liczbą naturalną (N = {0, 1, 2, ...}). Zatwierdzony plan: 5 sekcji, 7 zadań, bez diagramów z rejestru."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-05",
+          "kind": "change_request",
+          "note": "Zgoda z werdyktem FAIL (Agree, go to a fix round): poprawić ustalenia 1 i 2 z raportu w rundzie poprawek. Ustalenia 3-8 (uwagi, nie blokują) zostawione do uznania autora."
+        },
+        {
+          "date": "2026-10-05",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 2,
+          "note": "I accept it as it is. Zostawić bez zmian: brak osobnego zadania z dzielników (ustalenie 4) i ex6/ex7 (ustalenie 5)."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Napraw te trzy dokumenty (answer to: co dalej po przeniesieniu build? Dokument w nowym stylu nie przechodzi obecnych bramek QA: bramka page_breaks: strona 2 kończy się zdaniem wprowadzającym \"Trzy fakty, o które zadania lubią pytać:\" oddzielonym od tego, co wprowadza). Bez zmian merytorycznych treści, tylko naprawa układu lub formatowania."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-naturalne-i-calkowite/definicja-liczb-naturalnych-calkowitych/detail/definicja-liczb-naturalnych-calkowitych.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human",
+        "comment": "Ponowna akceptacja po poprawce układu (bramki QA w nowym stylu)."
+      }
+    },
+    {
+      "series": "input/liczby_naturalne_i_calkowite.json",
+      "temat": "Liczby Naturalne i Całkowite",
+      "subtemat": "Definicja i sposób liczenia NWW, NWD.",
+      "stem": "liczby-naturalne-i-calkowite/definicja-i-sposob-liczenia-nww-nwd/detail/definicja-i-sposob-liczenia-nww-nwd",
+      "status": "accepted",
+      "revision": 6,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-05",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Bez algorytmu Euklidesa. Autoryzować od razu, bez /compare-blocks. Zatwierdzony plan: 4 sekcje (NWD, NWW, NWD i NWW razem, zadania tekstowe), 5 zadań, bez diagramów z rejestru."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-05",
+          "kind": "change_request",
+          "note": "Zgoda z werdyktem FAIL (Agree, go to a fix round): poprawić ustalenie 1 z raportu (zapis potęgowy bez jawnego zwinięcia czynników i bez wyjaśnienia wykładnika). Ustalenia 2-6 (uwagi, nie blokują) zostawione do uznania autora."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Nie podoba mi się pomysł wielkiej tabeli porównującej jednocześnie NWW i NWD (tabela porównawcza NWD/NWW, § 3)."
+        },
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 4,
+          "note": "Uważam ze ta tabela z NWW i NWD w jednym jest niepotrzbna i powinna zostac usunięta (tabela wykładników dla 360 i 84 w § 3)."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Zgoda z werdyktem FAIL (Agree, go to a fix round): poprawić ustalenie 1 z raportu (§ 3: „jest dzielone przez obie liczby” zamiast „jest podzielne przez obie liczby”). Ustalenia 2-6 (uwagi, nie blokują) zostawione do uznania autora."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 5,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Napraw te trzy dokumenty (answer to: co dalej po przeniesieniu build? Dokument w nowym stylu nie przechodzi obecnych bramek QA: bramka kompilacji: 2 ostrzeżenia overfull/underfull (limit 0)). Bez zmian merytorycznych treści, tylko naprawa układu lub formatowania."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-naturalne-i-calkowite/definicja-i-sposob-liczenia-nww-nwd/detail/definicja-i-sposob-liczenia-nww-nwd.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human",
+        "comment": "Ponowna akceptacja po poprawce układu (bramki QA w nowym stylu)."
+      }
+    },
+    {
+      "series": "input/zbiory.json",
+      "temat": "Zbiory",
+      "subtemat": "Działania na Zbiorach",
+      "stem": "zbiory/dzialania-na-zbiorach/detail/dzialania-na-zbiorach",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-06",
+          "kind": "feedback",
+          "note": "I really like it generally"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "But why you didn't tried the vienns diagrams for visual clue? ... YEs add vienn diagrams but save this version too"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Napraw te trzy dokumenty (answer to: co dalej po przeniesieniu build? Dokument w nowym stylu nie przechodzi obecnych bramek QA: bramka kompilacji: 1 ostrzeżenie overfull/underfull (limit 0)). Bez zmian merytorycznych treści, tylko naprawa układu lub formatowania."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/zbiory/dzialania-na-zbiorach/detail/dzialania-na-zbiorach.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human",
+        "comment": "Ponowna akceptacja po poprawce układu (bramki QA w nowym stylu)."
+      }
+    },
+    {
+      "series": "input/zbiory.json",
+      "temat": "Zbiory",
+      "subtemat": "Działania na Przedziałach",
+      "stem": "zbiory/dzialania-na-przedzialach/detail/dzialania-na-przedzialach",
+      "status": "accepted",
+      "revision": 7,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Mam uwagę do wstępu. Nie chcę żeby tutaj na początku było pytanie (ten schemat nie musi się powtarzać za każdym razem) (answer to: uwagi do wstępu, sekcja 1)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Zapis czterech przedziałów w punktach (<−2,3>: −2 ≤ x ≤ 3, oba końce należą (nawiasy kątowe, koniec domknięty) itd.) jest bardzo nieczytelny, nie wiadomo, w którym momencie sam zapis się zaczyna. Zamiast tego poświęć czas na słowne opisanie, np. „Uwzględniamy zarówno 2 na początku, jak i 3 na końcu - przedział obustronnie domknięty:” i dopiero wzór (answer to: uwagi do wstępu, lista zapisów w sekcji 1)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Pudełko method zamiast „Metoda.” (answer to: które z ulepszeń robimy?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Przykład z ∞ (answer to: które z ulepszeń robimy?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Zadanie 5 bez rozcięcia (answer to: które z ulepszeń robimy?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "feedback",
+          "note": "Po poprawkach ten dokument ma zostać zapisany jako złoty przykład całego dokumentu (answer to: w jakiej formie zapisać „Działania na przedziałach” jako złoty przykład?: Cały dokument jako wzór). Akceptacja rewizji 1 z 2026-10-06 cofnięta na czas tych zmian."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Trochę za dużo plain text na początku i we fragmencie o nieskończoności (answer to: decyzja po rewizji 3: akceptuję / chcę zmian / zdejmijmy \\newpage)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Poproś o zmiany: podmienić sekcję 1 na złoty blok zapis-i-os z rundy 3 (golden_blocks/zbiory/dzialania-na-przedzialach/zapis-i-os.tex), poprawić zdanie z uwagi 2 (answer to: decyzja po rewizji 4: zaakceptuj / poproś o zmiany / zdecyduj później)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 6,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Nagłówek sekcji Suma przedziałów jest pozostawiony sam na końcu strony mimo że zmieściłby się na początku następnej (answer to: co zmienić w rewizji 6?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 6,
+          "date": "2026-10-08",
+          "kind": "decision",
+          "note": "Pytanie na początku sekcji 1 zostaje (answer to: czy pytanie na początku sekcji 1 ma zostać, mimo uwagi z rewizji 1?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/zbiory/dzialania-na-przedzialach/detail/dzialania-na-przedzialach.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/zbiory.json",
+      "temat": "Zbiory",
+      "subtemat": "Oś liczbowa",
+      "stem": "zbiory/os-liczbowa/detail/os-liczbowa",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-06",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Merge ex2 into section 1 as a number example (4 exercises instead of 5)"
+        },
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Use as it is (answer to: use the number-line component as it is, or first add a variant with a single-point marker, shift arrow and tick step)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-06",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/zbiory/os-liczbowa/detail/os-liczbowa.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-06",
+        "by": "human",
+        "comment": "Zaakceptowano rewizję 3 bez zmian."
+      }
+    },
+    {
+      "series": "input/liczby_wymierne.json",
+      "temat": "Liczby Wymierne",
+      "subtemat": "Definicja liczb wymiernych",
+      "stem": "liczby-wymierne/definicja-liczb-wymiernych/detail/definicja-liczb-wymiernych",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-06",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Leave it out (answer to: also show how to turn a periodic decimal back into a fraction (the 0,(3) = 1/3 trick)?)"
+        },
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Nested-sets picture (answer to: does the document get a picture (none, a nested-sets picture, or a number line with points)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-06",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-wymierne/definicja-liczb-wymiernych/detail/definicja-liczb-wymiernych.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-06",
+        "by": "human",
+        "comment": "Zaakceptowano rewizję 1 bez zmian."
+      }
+    },
+    {
+      "series": "input/liczby_wymierne.json",
+      "temat": "Liczby Wymierne",
+      "subtemat": "Działania na liczbach wymiernych",
+      "stem": "liczby-wymierne/dzialania-na-liczbach-wymiernych/detail/dzialania-na-liczbach-wymiernych",
+      "status": "accepted",
+      "revision": 7,
+      "authored": {
+        "date": "2026-10-06",
+        "by": "/author-subtemat session"
+      },
+      "evaluation": {
+        "date": "2026-10-06",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-wymierne/dzialania-na-liczbach-wymiernych/detail/dzialania-na-liczbach-wymiernych.evaluation.md"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Leave out (answer to: include a short remark on mixed numbers (liczby mieszane) under addition?)"
+        },
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "No diagrams (answer to: does the document get any picture?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Jest za ciasno w tabelach. 1. Tak wizualnie za ciasno"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "2. Jest w komórkach za dużo treści, nie jestem przekonany że to dobry sposób."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "2. Kiedy wprowadzasz takie błędną intuicję jak w pierwszym zdaniu, wyraźnie ją zaneguj bezpośrednio"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Skracanie jest idealnym przykładem na używanie skręśleń. TO ma byc stała zasada"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 6,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Czy nie dało by się tego skracania zrobic porzadnie tzn tak zeby wygladało tak jak w zeszytach uczniów czyli po skreśleniu pojawia sie mała liczba która to zastąpiła"
+        }
+      ],
+      "acceptance": {
+        "date": "2026-10-06",
+        "by": "human",
+        "comment": "Zaakceptowano rewizję 7 (skracanie jak w zeszycie ucznia)."
+      }
+    },
+    {
+      "series": "input/wartosc_bezwzgledna_wprowadznie.json",
+      "temat": "Wartość bezwzględna - wprowadznie",
+      "subtemat": "Definicja Wartości bezwzględnej",
+      "stem": "wartosc-bezwzgledna-wprowadznie/definicja-wartosci-bezwzglednej/detail/definicja-wartosci-bezwzglednej",
+      "status": "accepted",
+      "revision": 6,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/wartosc-bezwzgledna-wprowadznie/definicja-wartosci-bezwzglednej/detail/definicja-wartosci-bezwzglednej.evaluation.md"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Nie nie zaczynaj od błednego założenia z wyrzuacaneim minusa. Po prostu wytłumacz czym jest wartośc bezwzględna i ze wtedy to naturalne ze nie moze byc ujemna (answer to: what to change in the first plan)"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (answer to: approve the second plan? The \"kreski\" wording in the text is to be replaced by the term \"wartość bezwzględna\"; three exercises stay) [approval of the plan only]"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Drop it (answer to: include the optional 4th section (matura-style tasks, how to choose a distractor)?) [from rev 2]"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Keep it out (answer to: keep the distance between two points |a - b| out, or add one short example?) [from rev 2]"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Number line only (answer to: anything else visual besides the number-line picture?) [from rev 2]"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Odległości jako punkty i odcinki odległości (\\mgnlpoint, \\mgnldist), nie jako wiersze przedziałów na osi liczbowej [from rev 2 change request: \"Użyty został styl przedziałów na osi liczbowej, jendak no nie jest to zdecydowanie to samo i powinno zostac to przedstawione w inny sposob\"]"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "sementy \"na liczbach\" są zbyt zbite i za dużo liczb w tekście tam jest. Należy starac się aby zapisy liczbowe były przedstawione w ciekawszy niż w ciągłym tekściesposó (answer to: co zmienić w rewizji 1?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "feedback",
+          "note": "Tak dodaj regułę ale ją przeformułuj, osobne linie jest wystarczające po co mi rysunki w sekcji na liczbach (answer to: zapisać jako regułę stałą?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Cały dział 3 jest niepotrzebny, można jedynie zostawić zadanie o tym która liczba jest dalej od zera i w obrębie tego zadania krótko wyjaśnić. (answer to: co zmienić w rewizji 2?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "W miejscu „Odległość nie może być ujemna: nie ma punktu, który leży −3 jednostki od zera. Skoro wartość bezwzględna jest odległością, to |a| ≥ 0 dla każdej liczby a, a zero otrzymujemy tylko dla a = 0, bo tylko punkt 0 leży w odległości 0 od zera. Na liczbach: |−3| = 3 > 0, |3| = 3 > 0”: po pierwsze ten zapis z a powinien być w ramce Twierdzenie. (answer to: co zmienić w rewizji 2?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "W tym samym miejscu: po drugie przykład na liczbach jest tutaj bardzo karkołomny (nie należy bezwzględnie wprowadzać przykładu na liczbach, jeśli miałoby to tak wyglądać). (answer to: co zmienić w rewizji 2?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Fragment „Wartość bezwzględna sumy to nie suma wartości bezwzględnych. Dla a = 3 i b = −5: |3 + (−5)| = |−2| = 2, ale |3| + |−5| = 3 + 5 = 8. Wyniki są różne, więc |a + b| nie jest tym samym co |a| + |b|: wartość bezwzględna nie rozdziela się na składniki.” To powinno być przecież twierdzenie. Taka konstrukcja też jest dozwolona, to znaczy najpierw opracowany przykład, a potem wprowadzamy twierdzenie, które na nim widać. (answer to: co zmienić w rewizji 4?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-08",
+          "kind": "feedback",
+          "note": "Może być tak sformułowane jak powiedziałeś jednak (answer to: zapisać jako regułę stałą? Tak, ale inaczej)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 5,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Ta zasada że najpierw przykład a potem twierdzenie jeśli przykład naturalnie pojawi się wcześniej tak że \"na liczbach\" jest już niepotrzebne. W tym przypadku kolejność powinna być standardowa albo w ogóle można pominąć całą tę część (answer to: co zmienić w rewizji 5?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 5,
+          "date": "2026-10-08",
+          "kind": "feedback",
+          "note": "Zawęź regułę (answer to: zmienić też regułę stałą z poprzedniej rundy? Ma to być wyjątek, a nie wzór)"
+        }
+      ],
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/liczby_niewymierne.json",
+      "temat": "Liczby Niewymierne",
+      "subtemat": "Definicja Pierwiastka",
+      "stem": "liczby-niewymierne/definicja-pierwiastka/detail/definicja-pierwiastka",
+      "status": "accepted",
+      "revision": 6,
+      "authored": {
+        "date": "2026-10-07",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "In (answer to: section 3 and ex5, estimating a root between two integers (e.g. 3 < √10 < 4) with one number-line picture: in or out?)"
+        },
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "No, table of squares only (answer to: a picture of a square with its area is the natural image of a square root but is not a registered component; do you want it built?)"
+        },
+        {
+          "date": "2026-10-06",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "One sentence only (answer to: roots of other degrees (cube root and so on) are left to the separate temat „Pierwiastki”; should this document mention them at all?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Na jakiej podstwie uznaje się zaktualnie że coś jest \"wskazówką\". sekcja W S K A Z Ó W K A | Pierwiastek nie rozdziela się na sumę nie ma nic wspolnego ze wskazówką."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "Usuwamy pomsyl z typowym bledem nie podoba mi sie"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "decision",
+          "note": "Drop the whole idea (answer to: how far does „usuwamy pomysł z typowym błędem” go: only in this document, or the whole idea removed from the class, the author skill and the standing rules?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-06",
+          "kind": "decision",
+          "note": "Keep as plain text (answer to: what happens to the content of the two TYPOWY BŁĄD boxes in this document, the √(9+16) trap and the ±9 versus 9 point: keep as plain text, or remove entirely?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-06",
+          "kind": "change_request",
+          "note": "I dont like it It will be done once again"
+        },
+        {
+          "date": "2026-10-07",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 4,
+          "note": "Approve with defaults (answer to: How do you want to proceed with the plan for „Definicja Pierwiastka”?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-07",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-niewymierne/definicja-pierwiastka/detail/definicja-pierwiastka.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-07",
+        "by": "human",
+        "comment": "Accept as it is (rev 6); no further opinions"
+      }
+    },
+    {
+      "series": "input/liczby_niewymierne.json",
+      "temat": "Liczby Niewymierne",
+      "subtemat": "Definicja Liczby niewymiernej",
+      "stem": "liczby-niewymierne/definicja-liczby-niewymiernej/detail/definicja-liczby-niewymiernej",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-07",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-07",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Yes, use it (answer to: Section 1: use a nested-sets picture (ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, with ℚ and the irrational numbers as the two parts of ℝ)?)"
+        },
+        {
+          "date": "2026-10-07",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Yes, use it (answer to: Section 3: use a number-line picture placing rational and irrational numbers (fractions and √ values) between 1/5 and 1/4 style examples?)"
+        },
+        {
+          "date": "2026-10-07",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Only π (answer to: Name π and e as the well-known examples of irrational numbers, or only π? The plan leaves out e as beyond podstawowa.)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-07",
+          "kind": "change_request",
+          "note": "WYrkes przedstaijacy zbioty iczb jest nie poprawny liczby nie wymierne powinny byc obok liczb wymiernych a nie w okól nich"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-07",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-niewymierne/definicja-liczby-niewymiernej/detail/definicja-liczby-niewymiernej.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-07",
+        "by": "human",
+        "comment": "Accepted at rev 4, no further opinions."
+      }
+    },
+    {
+      "series": "input/wartosc_bezwzgledna_wprowadznie.json",
+      "temat": "Wartość bezwzględna - wprowadznie",
+      "subtemat": "Szacowanie wartości i opuszczanie znaku",
+      "stem": "wartosc-bezwzgledna-wprowadznie/szacowanie-wartosci-i-opuszczanie-znaku/detail/szacowanie-wartosci-i-opuszczanie-znaku",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam jak jest (answer to: approve the plan, which opens section 1 with the false intuition negated in the next sentence, and carries over three earlier decisions: short root estimate in section 3, no multi-bar exercise, |a-b| only as a calculation of the sign?)"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Short root estimate (answer to: include a short root estimate in section 3, e.g. 2 < √5 < 3, or keep strictly to rational numbers as the input says?)"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Cut ex4 (answer to: keep all four exercises, or cut ex4 (two bars combined, e.g. |−2,4| − |1,5 − 3,2|) for a shorter document?)"
+        },
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "As a calculation only (answer to: the distance |a − b| was kept out of the sibling; here it appears only as a calculation (deciding the sign of a difference), hinted by the number-line picture; confirm?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "pogrób \"To błąd\" w zaprzeczeniu błędnej intuicji. (answer to: co zmienić w rewizji 1?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-08",
+          "kind": "feedback",
+          "note": "Reszta OK (answer to: co zmienić w rewizji 1?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Pogrub (answer to: co miałeś na myśli przy \"pogrób 'To błąd'\"? Przywróć zdanie „To błąd: wartość bezwzględna nigdy nie jest ujemna, więc wynik −4 nie może być poprawny.” i pogrub słowa „To błąd”; autor błędnie usunął je w rewizji 2)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/wartosc-bezwzgledna-wprowadznie/szacowanie-wartosci-i-opuszczanie-znaku/detail/szacowanie-wartosci-i-opuszczanie-znaku.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Definicja potęgi o wykładniku naturalnym",
+      "stem": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym/detail/definicja-potegi-o-wykladniku-naturalnym",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (answer to: approve the plan for the subtemat \"Definicja potęgi o wykładniku naturalnym\"? It had five sections, three exercises and no diagrams)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-08",
+          "kind": "change_request",
+          "note": "Początek ostatniej strony jest niepoprawny - ostatnia linijka zapisu cyfrowego jest tam sama (answer to: co zmienić w rewizji 3?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym/detail/definicja-potegi-o-wykladniku-naturalnym.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Wzory na Potęgach, mnożenie, dzielenie, potęgowanie, wykładnik ujemny",
+      "stem": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie/detail/wzory-na-potegach-mnozenie-dzielenie-potegowanie",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (answer to: approve the plan for the subtemat \"Wzory na Potęgach, mnożenie, dzielenie, potęgowanie, wykładnik ujemny\"? It had six sections, nine exercises and no diagrams)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie/detail/wzory-na-potegach-mnozenie-dzielenie-potegowanie.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Notacja wykładnicza",
+      "stem": "potegi-o-wykladniku-calkowitym/notacja-wykladnicza/detail/notacja-wykladnicza",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam, z sześcioma zadaniami (answer to: approve the plan for the subtemat \"Notacja wykładnicza\"? It had six sections, six exercises (ex1 and ex2 split large and small numbers, so more than one per data category) and no diagrams)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/notacja-wykladnicza/detail/notacja-wykladnicza.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Lokaty",
+      "stem": "potegi-o-wykladniku-calkowitym/lokaty/detail/lokaty",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-08",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-08",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (answer to: approve the plan for the subtemat \"Lokaty\"? It had four sections, six exercises (ex3 and ex4 are close: value versus power notation) and no diagrams)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-08",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/lokaty/detail/lokaty.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-08",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/logarytmy.json",
+      "temat": "Logarytmy",
+      "subtemat": "Definicja Logarytmu",
+      "stem": "logarytmy/definicja-logarytmu/detail/definicja-logarytmu",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-09",
+        "by": "/author-subtemat session"
+      },
+      "evaluation": {
+        "date": "2026-10-09",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/logarytmy/definicja-logarytmu/detail/definicja-logarytmu.evaluation.md"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-09",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Osobne zadanie (answer to: Czy zostawić ex4 (porównywanie wartości logarytmów) jako osobne zadanie, czy włączyć je do ex1?)"
+        },
+        {
+          "date": "2026-10-09",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Nie (answer to: Czy dodać obrazek „logarytm = wykładnik” (strzałka od 2^3 = 8 do log_2 8 = 3, rysowana w samym wzorze)?)"
+        }
+      ],
+      "acceptance": {
+        "date": "2026-10-09",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/logarytmy.json",
+      "temat": "Logarytmy",
+      "subtemat": "Wzory na Logarytmy - Dodawanie i Odejmowanie",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/detail/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-09",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, ale musi byc to tez wytłumaczone w odpowidniej skecji (answer to: Czy ex4 (rozbijanie logarytmu iloczynu lub ilorazu na sumę lub różnicę, kierunek odwrotny) ma być osobnym zadaniem?)"
+        },
+        {
+          "date": "2026-10-09",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak (answer to: Czy sekcja „Wzór w drugą stronę” (rozbijanie log(xy) na sumę) ma być pełnoprawną sekcją teorii?)"
+        },
+        {
+          "date": "2026-10-09",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Cały wstęp jest bardo zagmatwany z całkowicie całkowicie całkowice nie potrzbnym pytanie. Jaką role pełni to pytannie???? (answer to: Co dokładnie ma zostać zmienione w tym dokumencie?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 3,
+          "note": "Osobno (Recommended) (answer to: Sekcje 3 (\"Wzór w drugą stronę\") i 4 (\"Kilka działań naraz\"): zostawić osobno czy połączyć w jedną?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 3,
+          "note": "Tak, bez zmian (Recommended) (answer to: Sekcja 1: użyć złotego bloku „Suma logarytmów” słowo w słowo?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 4,
+          "note": "Poprawić też złoty blok (answer to: Zdanie w sekcji 1 (\"dla żadnej z tych podstaw\") jest matematycznie nieścisłe, a pochodzi ze złotego bloku, który kazałeś zostawić bez zmian. Błędów poprawności nie można pominąć. Jak poprawić?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/detail/wzory-na-logarytmy-dodawanie-i-odejmowanie.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/logarytmy.json",
+      "temat": "Logarytmy",
+      "subtemat": "Wzory na Logarytmy - Wyciąganie potęgi z podstawy i liczby logarytmowanej",
+      "stem": "logarytmy/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i/detail/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, z własnym zadaniem (answer to: Potęga w PODSTAWIE logarytmu, log_{a^n} x = (1/n)·log_a x (tytuł subtematu o niej mówi, zadania z bazy dotyczą tylko liczby logarytmowanej): uwzględnić?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Osobna sekcja i ex3 (Recommended) (answer to: Sekcja 3 (logarytm z ułamka) i zadanie ex3: osobna sekcja z własnym zadaniem czy złożona w sekcję 2?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/logarytmy/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i/detail/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Pierwiastki stopnia parzystego",
+      "stem": "pierwiastki/pierwiastki-stopnia-parzystego/detail/pierwiastki-stopnia-parzystego",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostać tutaj (Recommended) (answer to: Wzór ⁿ√(xⁿ) = |x| dla parzystego n (to jest właśnie rozwiązanie przykładu z bazy dla tego subtematu): zostać tutaj czy zostawić dla „Wzory na pierwiastkach”?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, jedno zdanie (Recommended) (answer to: Wspomnieć w jednym zdaniu o pierwiastkach 6. i 8. stopnia (np. √[6]{64}=2)?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, jedna oś liczbowa (answer to: Oś liczbowa w sekcji 3 (pokazuje, że 2−√5 leży na lewo od 0, więc |2−√5| = √5−2): dodać obrazek?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/pierwiastki-stopnia-parzystego/detail/pierwiastki-stopnia-parzystego.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Pierwiastki stopnia nieparzystego",
+      "stem": "pierwiastki/pierwiastki-stopnia-nieparzystego/detail/pierwiastki-stopnia-nieparzystego",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostać tutaj (Recommended) (answer to: Sekcja 4 (ⁿ√(xⁿ) = x dla nieparzystego n) i zadanie ex3 (kontrast z wartością bezwzględną): zostać tutaj czy zostawić dla „Wzory na pierwiastkach”?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, jedna oś liczbowa (answer to: Oś liczbowa w sekcji 2 (pokazuje ∛(−8) = −2 i ∛8 = 2 po przeciwnych stronach zera): dodać obrazek?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/pierwiastki-stopnia-nieparzystego/detail/pierwiastki-stopnia-nieparzystego.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Wzory na pierwiastkach, mnożenie, dzielenie, potęgowanie",
+      "stem": "pierwiastki/wzory-na-pierwiastkach-mnozenie-dzielenie/detail/wzory-na-pierwiastkach-mnozenie-dzielenie",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Nie, pominąć (Recommended) (answer to: Pierwiastek z pierwiastka, √[m]{√[n]{a}} = √[mn]{a} (nie ma go w wskazówkach z bazy, graniczy z serią o potęgach niecałkowitych): uwzględnić?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Odesłanie i jeden składnik w ex3 (Recommended) (answer to: „Redukcja pierwiastków z potęgami” (√(a²) = |a|, grupa 3 z bazy): jak traktować, skoro wzór jest w dokumencie o pierwiastkach parzystych?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, tylko wyniki wymierne (Recommended) (answer to: Wzory czytane od prawej do lewej (np. √(16/25) = 4/5, √50·√2 = 10): ograniczyć do wyników wymiernych, żeby nie wchodzić w wyciąganie czynnika (siostrzany subtemat)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/wzory-na-pierwiastkach-mnozenie-dzielenie/detail/wzory-na-pierwiastkach-mnozenie-dzielenie.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Wyciąganie niewymierności (pojedyczne)",
+      "stem": "pierwiastki/wyciaganie-niewymiernosci-pojedyczne/detail/wyciaganie-niewymiernosci-pojedyczne",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Nie, tylko odesłanie (answer to: Twoje pytanie: czy pierwiastek to potęga i można używać wzorów na potęgi? Plan tylko kończy jednym zdaniem odsyłającym do tematu o potęgach. Czy dodać tu osobną krótką sekcję „pierwiastek jako potęga o wykładniku 1/n”?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Jedno zdanie przez analogię z 2x + 2x (answer to: ex4 wymaga redukcji wyrazów podobnych (2√3 + 2√3 = 4√3), której nie uczy żaden zaakceptowany dokument ani siostrzany subtemat. Jak?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Osobny podrozdział z zadaniem (answer to: Wprowadzanie czynnika pod pierwiastek (2√3 = √12): w planie tylko jedna uwaga jako sprawdzenie w sekcji 1, bez zadania. Zostawić tak?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 2,
+          "note": "Usuń ostatnie zdanie: „Pierwiastki można zapisywać także jako potęgi, a to jest już temat „Potęgi o wykładniku nie-całkowitym”” (answer to: Co dokładnie ma zostać zmienione w tym dokumencie?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/wyciaganie-niewymiernosci-pojedyczne/detail/wyciaganie-niewymiernosci-pojedyczne.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/podstawy_statystyki.json",
+      "temat": "Podstawy Statystyki",
+      "subtemat": "Średnia arytmetyczna i ważona",
+      "stem": "podstawy-statystyki/srednia-arytmetyczna-i-wazona/detail/srednia-arytmetyczna-i-wazona",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Osobna sekcja i ex2 (Recommended) (answer to: Brakujący element zbioru (sekcja 2, ex2): osobna sekcja z własnym zadaniem czy złożyć w sekcję 1?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostać tutaj (Recommended) (answer to: Średnia z tabeli liczebności (sekcja 4, ex4): zostać tutaj czy zostawić do kolejnych subtematów (tabela wróci przy medianie i dominancie)?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 2,
+          "note": "Przecież to jest tak życiowy temat, że aż prosi się o jakieś praktyczne przykłady wprowadzające (answer to: Co dokładnie ma zostać zmienione w tym dokumencie?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "evaluation-session",
+          "kind": "decision",
+          "revision": 2,
+          "note": "Przed definicją w każdej sekcji (Recommended) (answer to: Gdzie ma stanąć praktyczny przykład wprowadzający? (Dla tego dokumentu zastępuje to regułę „twierdzenie przed przykładem”.))"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/podstawy-statystyki/srednia-arytmetyczna-i-wazona/detail/srednia-arytmetyczna-i-wazona.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/podstawy_statystyki.json",
+      "temat": "Podstawy Statystyki",
+      "subtemat": "Procenty i Punkty Procentowe",
+      "stem": "podstawy-statystyki/procenty-i-punkty-procentowe/detail/procenty-i-punkty-procentowe",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostawić siedem sekcji (Recommended) (answer to: Długość: siedem sekcji i siedem zadań to około 12–14 stron (poprzedni dokument miał 9). Co zrobić?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostawić, krótka sekcja i ex6 (Recommended) (answer to: Sekcja 6 (wagi w procentach): nie jest osobną grupą z bazy, ale poprzedni subtemat przekazał ją tutaj. Zostawić?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/podstawy-statystyki/procenty-i-punkty-procentowe/detail/procenty-i-punkty-procentowe.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human",
+        "comment": ""
+      }
+    },
+    {
+      "series": "input/podstawy_statystyki.json",
+      "temat": "Podstawy Statystyki",
+      "subtemat": "Mediana i Dominanta",
+      "stem": "podstawy-statystyki/mediana-i-dominanta/detail/mediana-i-dominanta",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-10",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "I generally like the plan but make sure the format is not copy-paste of previous topic (answer to: Czy zatwierdzasz ten plan do fazy pisania (siedem sekcji, siedem zadań, bez diagramów)?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostawić krótką, bez zadania (Recommended) (answer to: Sekcja 7 (którą miarę wybrać: średnia, mediana czy dominanta): nie ma jej w zadaniach z bazy i w planie jest bez zadania. Co zrobić?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostawić osobną sekcję i ex2 (Recommended) (answer to: Mediana dla parzystej liczby elementów jako osobna umiejętność z własnym zadaniem (ex2, sekcja 2; baza podaje ją tylko pośrednio): zostawić?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostawić siedem sekcji (Recommended) (answer to: Długość: siedem sekcji to około 11–13 stron. Zostawić?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostawić n = 16 (Recommended) (answer to: ex6 (mediana z tabeli): plan zmienia liczbę elementów z 15 na 16, żeby dwa środkowe miejsca wpadły w tę samą kolumnę (bez uśredniania). Zostawić, czy wrócić do nieparzystej liczby?)"
+        },
+        {
+          "date": "2026-10-10",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Ostatnia sekcja \"Którą miarę wybrać\" powinna przede wszystkim mówić, że w zadaniach i na maturze wybieramy taką miarę, o jaką pytają, a w realnym życiu możemy przyjąć takie zasady, jak są opisane. (answer to: Co dokładnie ma zostać zmienione w tym dokumencie?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-10",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/podstawy-statystyki/mediana-i-dominanta/detail/mediana-i-dominanta.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-10",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Definicja potęgi o wykładniku naturalnym",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym/lite/definicja-potegi-o-wykladniku-naturalnym",
+      "status": "accepted",
+      "revision": 8,
+      "authored": {
+        "date": "2026-10-15",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 2,
+          "note": "Historia jest nieintuicyjna, \"Na liczbach\" jest całkowicie nie związane z definicją do której nawiązuję - nie jest tu potrzebne."
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 2,
+          "note": "W obliczeniu (-2)^6 = -2 * -2 * -2 * -2 * -2 * -2 powinno pojawić się etap: 4 * 4 * 4 żeby pokazać że faktycznie minusy znikają"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "decision",
+          "revision": 2,
+          "note": "Możesz opowiedzieć o potędze jako o skróconej formie mnożenia (answer to: which of the review remarks should become standing rules; free-text steering for the opening of section 1)"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 3,
+          "note": "Wszystko jest prawidło z wyjątkiem tego fragmetu: Beznawiasu, 5 22 ,dopotęgipodnosimytylkomianownik.Liczbadziesiętnadziałataksamo: W tym miejscu powinnino byc porównanie (5/2)^2 z 5^2/2 bo to jest częstszy powód pomyłek niż 5/2^2"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 4,
+          "note": "Fragment Tosąróżneliczby.Liczbadziesiętnadziałataksamo: jest niejasny tzn nie potrzebnie połączona jest kontynuacja ułamków zwykłym z rozpoczęciem ułamków dzisiętnc. I co to jest za zwrot \"działa tak samo\"?"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 4,
+          "note": "Dodatkowo usuń Wersja skrócona z Tytułu"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 5,
+          "note": "Rozdziel te linijke: \"Przykład:3 ⋅ 3 ⋅ 3 ⋅ 3 ⏟⏟⏟⏟⏟ 34 = 81.Toniejest3 ⋅ 4 = 12:wykładnikmówi,ilerazymnożymy,anieprzezile.\" na 2 elementy. 1. Przykład na liczbach 2. Częsty błąd. Utwórz desygnowaną sekcję \"Częsty błąd\" zaproponuj kilka wersji nowej skecji"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "decision",
+          "revision": 5,
+          "note": "D (answer to: which version of the new section „Częsty błąd” to use). Text of version D: „Wykładnik to nie mnożnik: 3^4 nie jest równe 3 · 4 = 12, tylko 3 · 3 · 3 · 3 = 81.” Placement: a separate section „Częsty błąd” right after „Co to jest potęga”; „Przykład na liczbach” stays in the first section."
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 6,
+          "note": "Wyrzuc całkowicie sekcję częsty błąd"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 7,
+          "note": "Uwazaj na wrzucanie obliczen w srodku zdania Nawiasmaznaczenie:(−3)4 = 81,ale−34 = −81,botudopotęgipodnosimytylko3.Tonie jesttosamo. Lepiej aby równania były bardziej widoczne"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-15",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym/lite/definicja-potegi-o-wykladniku-naturalnym.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-15",
+        "by": "human",
+        "comment": "rev 8, lite edition, first accepted lite document"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Notacja wykładnicza",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-calkowitym/notacja-wykladnicza/lite/notacja-wykladnicza",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-15",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-15",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam, ale 5 zadań (answer to: Czy zatwierdzasz ten plan wersji lite „Notacja wykładnicza”?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-15",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/notacja-wykladnicza/lite/notacja-wykladnicza.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-15",
+        "by": "human",
+        "comment": "rev 1, lite edition, accepted without changes"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Wzory na Potęgach, mnożenie, dzielenie, potęgowanie, wykładnik ujemny",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie/lite/wzory-na-potegach-mnozenie-dzielenie-potegowanie",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-15",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-15",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (6 zadań) (answer to: Czy zatwierdzasz ten plan wersji lite „Wzory na potęgach”?)"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Wzory powinny byc w ramkach definicji"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 3,
+          "note": "Sekcja \"5 Wspólna podstawa\" (Wzory działają tylko wtedy, gdy podstawy są takie same. DEFINICJA | Wspólna podstawa: Gdy podstawy są różne, często da się je sprowadzić do wspólnej, bo 4 = 2^2, 8 = 2^3, 9 = 3^2, 27 = 3^3. Przykłady: 2^5 · 4^2 = 2^5 · (2^2)^2 = 2^5 · 2^4 = 2^9, 27^2 / 3^5 = (3^3)^2 / 3^5 = 3^6 / 3^5 = 3^(6-5) = 3) nie zasługuje na ramkę definicji"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-15",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie/lite/wzory-na-potegach-mnozenie-dzielenie-potegowanie.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-15",
+        "by": "human",
+        "comment": "rev 4, lite edition"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_calkowitym.json",
+      "temat": "Potęgi o wykładniku całkowitym",
+      "subtemat": "Lokaty",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-calkowitym/lokaty/lite/lokaty",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-15",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-15",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (5 zadań) (answer to: Czy zatwierdzasz ten plan wersji lite „Lokaty”?)"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Praktycznie cała 3 strona jest pusta. Nie zwarłeś żadnego przykładu ani wzoru z doliczaniem odsetek rzadziej niż co rok"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Częściej niż raz w roku (answer to: „Doliczanie odsetek rzadziej niż co rok”: co dokładnie ma dojść? Options: rzadziej niż raz w roku / częściej niż raz w roku / obie). Meaning: add a formula and an example for interest added more often than once a year (e.g. every quarter or month)."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-15",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-calkowitym/lokaty/lite/lokaty.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-15",
+        "by": "human",
+        "comment": "rev 2, lite edition"
+      }
+    },
+    {
+      "series": "input/zbiory.json",
+      "temat": "Zbiory",
+      "subtemat": "Działania na Zbiorach",
+      "edition": "lite",
+      "stem": "zbiory/dzialania-na-zbiorach/lite/dzialania-na-zbiorach",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-15",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-15",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (answer to: Czy zatwierdzasz ten plan wersji lite „Działania na Zbiorach”?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-15",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/zbiory/dzialania-na-zbiorach/lite/dzialania-na-zbiorach.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-15",
+        "by": "human",
+        "comment": "rev 1, lite edition"
+      }
+    },
+    {
+      "series": "input/zbiory.json",
+      "temat": "Zbiory",
+      "subtemat": "Oś liczbowa",
+      "edition": "lite",
+      "stem": "zbiory/os-liczbowa/lite/os-liczbowa",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-15",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-15",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zatwierdzam (answer to: Czy zatwierdzasz ten plan wersji lite „Oś liczbowa”?)"
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Liczba−3niejestwiększaod−1tylkodlatego,że3jestwiększeod1.Leżydalejwlewo,więc jestmniejsza. to zdanie jest mylace usun je."
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Usun sekcje z przedziałem to będzie potem."
+        },
+        {
+          "date": "2026-10-15",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Zastoswany w sekcji Prsuwanie sekcji po osi obrazek jest nieodpowiedni. Proponuje utworzyc bardzo podobny obrazek przeznaczony czysto do tego który w miejsu odicnków na tym obazku będzie miał strzałkę"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-15",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/zbiory/os-liczbowa/lite/os-liczbowa.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-15",
+        "by": "human",
+        "comment": "rev 2, lite edition"
+      }
+    },
+    {
+      "series": "input/zbiory.json",
+      "temat": "Zbiory",
+      "subtemat": "Działania na Przedziałach",
+      "edition": "lite",
+      "stem": "zbiory/dzialania-na-przedzialach/lite/dzialania-na-przedzialach",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-16",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Do you approve this plan as it stands (sections 1-5, 4 exercises, one per skill)?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Yes, one per worked example (answer to: Number-line pictures: one for each worked example (sections 1-4), as planned?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Yes, in one worked example (answer to: Should one worked example or exercise use an unbounded interval (with ∞)? The plan only mentions a one-line note about round brackets at ∞.)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-16",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/zbiory/dzialania-na-przedzialach/lite/dzialania-na-przedzialach.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-16",
+        "by": "human",
+        "comment": "Accept as it is, no further opinions"
+      }
+    },
+    {
+      "series": "input/liczby_naturalne_i_calkowite.json",
+      "temat": "Liczby Naturalne i Całkowite",
+      "subtemat": "Rozkład na czynniki pierwsze",
+      "edition": "lite",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/lite/rozklad-na-czynniki-pierwsze",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-16",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Do you approve this plan as it stands (4 sections, 2 exercises, no diagrams)?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Ladder only, no tree (answer to: The plan leaves out the factor tree and uses only the division ladder. Is that right? (Earlier you rejected a factor-tree component, so a tree would be a hand-drawn tikz.))"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Yes, one section (answer to: Keep the divisor-count rule (add 1 to each exponent) as its own section in lite?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Two (one per skill) (answer to: How many exercises?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-16",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/lite/rozklad-na-czynniki-pierwsze.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-16",
+        "by": "human",
+        "comment": "Accept as it is, no further opinions"
+      }
+    },
+    {
+      "series": "input/liczby_naturalne_i_calkowite.json",
+      "temat": "Liczby Naturalne i Całkowite",
+      "subtemat": "Definicja liczb naturalnych, całkowitych, wielokrotności, podzielności, parzystości, liczby pierwsze, cechy podzielności",
+      "edition": "lite",
+      "stem": "liczby-naturalne-i-calkowite/definicja-liczb-naturalnych-calkowitych/lite/definicja-liczb-naturalnych-calkowitych",
+      "status": "accepted",
+      "revision": 8,
+      "authored": {
+        "date": "2026-10-16",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Do you approve this plan as it stands (6 sections, 5 exercises)?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Yes, 0 is natural (answer to: Do the natural numbers include 0 (N = {0, 1, 2, ...}, the Polish matura convention)?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "No picture (answer to: Add a nested-sets picture (naturals inside integers) to section 1?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Keep all six (answer to: Length: six sections may reach 4 pages. How to handle it?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "No, five exercises (answer to: Add a sixth exercise on even/odd numbers? The plan has none, because that section has a worked example only.)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 3,
+          "note": "Skoro wprowadzasz te ziory liczbowe jak liczby cłkiwite i n tauralne to dodaj diagram. (pasted text, typos are the human's; meaning: since the document introduces the number sets of integers and naturals, add a diagram)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 3,
+          "note": "Usun te zdanie: Niemylwięcpojęć:parzystanieznaczypierwsza,bo4jestparzystaizłożona,a7jestpierwsza i nieparzysta. (pasted from the PDF with run-together words; the sentence is the one that says not to confuse the concepts: even does not mean prime, because 4 is even and composite and 7 is prime and odd)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 3,
+          "note": "Dodaj przykłady dla każdej z wymienionych cech podzielności (możesz pominąc 9)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 5,
+          "note": "Nagłówek lekcji jest zbyt rozległy. Nie może tak byc"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 7,
+          "note": "Framgent z przykłądami podzielności dla 3 i 4 jest niejsany"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-16",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-naturalne-i-calkowite/definicja-liczb-naturalnych-calkowitych/lite/definicja-liczb-naturalnych-calkowitych.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-16",
+        "by": "human",
+        "comment": "Accept as it is at rev 8"
+      }
+    },
+    {
+      "series": "input/liczby_naturalne_i_calkowite.json",
+      "temat": "Liczby Naturalne i Całkowite",
+      "subtemat": "Definicja i sposób liczenia NWW, NWD.",
+      "edition": "lite",
+      "stem": "liczby-naturalne-i-calkowite/definicja-i-sposob-liczenia-nww-nwd/lite/definicja-i-sposob-liczenia-nww-nwd",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Do you approve this plan as it stands (title „NWW i NWD”, 5 sections)?)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Four (drop ex3) (answer to: How many exercises? Last time five exercises plus six sections ran past 4 pages.)"
+        },
+        {
+          "date": "2026-10-16",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "No picture (answer to: Add a Venn picture of the divisors of 12 and 18 (with the common ones in the overlap) for the NWD?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Zdecydowanie musisz roziwnąc sposób znajdowania NWW i NWD z rozkładu. To powinno byc w ramce metoda a metoda z sekcji 2 jest troche bez sensu bo jest taka mega prosta. Zaznaacz generalnie ze mozna odpowiadac na pytanie przez wypisanie ale dla wiekszych liczb potrzbujemy innej metody"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 3,
+          "note": "rozdziel liczenie z rozkładu na nwd i nww"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-naturalne-i-calkowite/definicja-i-sposob-liczenia-nww-nwd/lite/definicja-i-sposob-liczenia-nww-nwd.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_nie_calkowitym.json",
+      "temat": "Potęgi o wykładniku nie-całkowitym",
+      "subtemat": "Zamiana Pierwiastków na potęgi",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-nie-calkowitym/zamiana-pierwiastkow-na-potegi/lite/zamiana-pierwiastkow-na-potegi",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Trzy (ex1, ex3, ex5) (answer to: Ile ćwiczeń ma mieć ten dokument lite?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Pierwiastek jako potęga”, 3 sekcje, bez diagramów)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "spójrz na pierwsze 3 akapity. Mamy tam przykład, definicje, i znowu ten sam przykład! ten drugi przykład jest całkkecie nie potrzbny skoro powtarza to co jest we wstępie"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 2,
+          "note": "Potęgępierwiastkamożnateżwciągnąćpodpierwiastek:\n(√𝑎)𝑘 = 𝑎𝑘\n2 = √𝑎𝑘 to powinno byc w rame deifnicja skoro zawiera literki"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-nie-calkowitym/zamiana-pierwiastkow-na-potegi/lite/zamiana-pierwiastkow-na-potegi.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_nie_calkowitym.json",
+      "temat": "Potęgi o wykładniku nie-całkowitym",
+      "subtemat": "Potęgi o wykładniku wymiernym",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-nie-calkowitym/potegi-o-wykladniku-wymiernym/lite/potegi-o-wykladniku-wymiernym",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Ramka method (Metoda) (answer to: W sekcji 2 „Jak liczyć” (sposób liczenia 8^{2/3} przez zapis podstawy jako potęgi) jakiej ramki użyć?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Potęgi o wykładniku wymiernym”, 3 sekcje i zadania, 2 ćwiczenia, bez diagramów)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-nie-calkowitym/potegi-o-wykladniku-wymiernym/lite/potegi-o-wykladniku-wymiernym.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/potegi_o_wykladniku_nie_calkowitym.json",
+      "temat": "Potęgi o wykładniku nie-całkowitym",
+      "subtemat": "Potęgi o wykładniku rzeczywistym",
+      "edition": "lite",
+      "stem": "potegi-o-wykladniku-nie-calkowitym/potegi-o-wykladniku-rzeczywistym/lite/potegi-o-wykladniku-rzeczywistym",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Nie, dwa ćwiczenia (answer to: Czy dodać opcjonalne ćwiczenie ex3 ((7^√5)^√5 : 7^3 = 49)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Bez wykresu (answer to: Czy dodać wykres funkcji 2^x (np. komponent line-graph), żeby pokazać, że większy wykładnik daje większą potęgę?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Potęgi o wykładniku rzeczywistym”, 3 sekcje i zadania)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/potegi-o-wykladniku-nie-calkowitym/potegi-o-wykladniku-rzeczywistym/lite/potegi-o-wykladniku-rzeczywistym.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/liczby_wymierne.json",
+      "temat": "Liczby Wymierne",
+      "subtemat": "Definicja liczb wymiernych",
+      "edition": "lite",
+      "stem": "liczby-wymierne/definicja-liczb-wymiernych/lite/definicja-liczb-wymiernych",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tylko nested-sets (N ⊂ C ⊂ W) (answer to: Jakie obrazki ma mieć dokument?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Pięć sekcji, rozdzielone (answer to: Co zrobić z liczbą sekcji (plan ma 5, górna granica dla 4 stron)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Liczby wymierne”, 4 ćwiczenia)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-wymierne/definicja-liczb-wymiernych/lite/definicja-liczb-wymiernych.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/liczby_wymierne.json",
+      "temat": "Liczby Wymierne",
+      "subtemat": "Działania na liczbach wymiernych",
+      "edition": "lite",
+      "stem": "liczby-wymierne/dzialania-na-liczbach-wymiernych/lite/dzialania-na-liczbach-wymiernych",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Cztery (po jednym na sekcję) (answer to: Ile ćwiczeń ma mieć ten dokument lite?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Bez rysunku (answer to: Czy dodać oś liczbową ze skokiem, żeby pokazać dodawanie liczby ujemnej?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Działania na liczbach wymiernych”, 4 sekcje)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-wymierne/dzialania-na-liczbach-wymiernych/lite/dzialania-na-liczbach-wymiernych.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/liczby_niewymierne.json",
+      "temat": "Liczby Niewymierne",
+      "subtemat": "Definicja Pierwiastka",
+      "edition": "lite",
+      "stem": "liczby-niewymierne/definicja-pierwiastka/lite/definicja-pierwiastka",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, krótka sekcja 3 (answer to: Czy pierwiastek trzeciego stopnia ma być w tym dokumencie lite?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Jedno zdanie (answer to: Co zrobić z pierwiastkiem z liczby, która nie jest kwadratem (np. √2)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Definicja pierwiastka”, 3 sekcje i zadania, bez rysunków)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-niewymierne/definicja-pierwiastka/lite/definicja-pierwiastka.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/liczby_niewymierne.json",
+      "temat": "Liczby Niewymierne",
+      "subtemat": "Definicja Liczby niewymiernej",
+      "edition": "lite",
+      "stem": "liczby-niewymierne/definicja-liczby-niewymiernej/lite/definicja-liczby-niewymiernej",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Pomiń (zgodnie z planem) (answer to: Czy dokument ma obejmować dodawanie, odejmowanie, mnożenie i dzielenie liczb niewymiernych (np. 2√3+5√3, √2·√8)? Są w danych wejściowych tego subtematu.)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Bez osi (answer to: Czy dokładać oś liczbową do rozwiązania ćwiczenia 3 (0,20, x, 0,25)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Liczby niewymierne”, 3 sekcje i zadania, split-set w sekcji 1, 3 ćwiczenia)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/liczby-niewymierne/definicja-liczby-niewymiernej/lite/definicja-liczby-niewymiernej.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/logarytmy.json",
+      "temat": "Logarytmy",
+      "subtemat": "Definicja Logarytmu",
+      "edition": "lite",
+      "stem": "logarytmy/definicja-logarytmu/lite/definicja-logarytmu",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Dwie linie w sekcji 1 (answer to: Co zrobić z sekcją o dozwolonych liczbach w logarytmie (podstawa dodatnia i różna od 1, liczba logarytmowana dodatnia)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostaw krótką sekcję (answer to: Czy zostać przy sekcji o dwóch szczególnych logarytmach (log_a 1 = 0 i log_a a = 1)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Definicja logarytmu”, 3 ćwiczenia, bez diagramów)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/logarytmy/definicja-logarytmu/lite/definicja-logarytmu.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/logarytmy.json",
+      "temat": "Logarytmy",
+      "subtemat": "Wzory na Logarytmy - Dodawanie i Odejmowanie",
+      "edition": "lite",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/lite/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/lite/wzory-na-logarytmy-dodawanie-i-odejmowanie.evaluation.md"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Cztery (bez ex4) (answer to: Ile ćwiczeń ma mieć ten dokument lite? Plan proponuje pięć.)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Dodawanie i odejmowanie logarytmów”, 3 sekcje i zadania, bez diagramów)?)"
+        }
+      ],
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/logarytmy.json",
+      "temat": "Logarytmy",
+      "subtemat": "Wzory na Logarytmy - Wyciąganie potęgi z podstawy i liczby logarytmowanej",
+      "edition": "lite",
+      "stem": "logarytmy/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i/lite/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, osobna sekcja 3 (answer to: Czy sekcja 3 (pierwiastek pod logarytmem jako ułamkowy wykładnik) ma być w dokumencie?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Potęga w logarytmie”, 3 sekcje i zadania, 3 ćwiczenia, bez diagramów)?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "evaluation-session",
+          "kind": "change_request",
+          "revision": 1,
+          "note": "Nie wprowadzaj tego z pierwiastiem jako nowego wzoru a raczej pokaż że to jest dokładnie taka sama sytuacja jak z potęgą. Dodaj jeden krok tak żeby przedstawic ten pierwiastek jako potege"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/logarytmy/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i/lite/wzory-na-logarytmy-wyciaganie-potegi-z-podstawy-i.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Pierwiastki stopnia parzystego",
+      "edition": "lite",
+      "stem": "pierwiastki/pierwiastki-stopnia-parzystego/lite/pierwiastki-stopnia-parzystego",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, ramka Metoda (answer to: Czy sekcja 3 (pierwiastek z wyrażenia ze znakiem) ma mieć ramkę Metoda z 2–3 krokami?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Bez rysunku (answer to: Czy dodać oś liczbową do sprawdzenia znaku liczby 1 − √2?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Approve (answer to: Czy zatwierdzasz plan (tytuł „Pierwiastki parzystego stopnia”, 3 sekcje i zadania, 4 ćwiczenia)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/pierwiastki-stopnia-parzystego/lite/pierwiastki-stopnia-parzystego.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human"
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Pierwiastki stopnia nieparzystego",
+      "edition": "lite",
+      "stem": "pierwiastki/pierwiastki-stopnia-nieparzystego/lite/pierwiastki-stopnia-nieparzystego",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, ramka method (answer to: Czy sekcja 3 ma mieć ramkę `method`?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostaw drugi przykład (answer to: Czy zostawić drugi przykład w sekcji 3 (−∛64 + ∛(−8)), czy tylko w ex4?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/pierwiastki-stopnia-nieparzystego/lite/pierwiastki-stopnia-nieparzystego.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Wzory na pierwiastkach, mnożenie, dzielenie, potęgowanie",
+      "edition": "lite",
+      "stem": "pierwiastki/wzory-na-pierwiastkach-mnozenie-dzielenie/lite/wzory-na-pierwiastkach-mnozenie-dzielenie",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/wzory-na-pierwiastkach-mnozenie-dzielenie/lite/wzory-na-pierwiastkach-mnozenie-dzielenie.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/pierwiastki.json",
+      "temat": "Pierwiastki",
+      "subtemat": "Wyciąganie niewymierności (pojedyczne)",
+      "edition": "lite",
+      "stem": "pierwiastki/wyciaganie-niewymiernosci-pojedyczne/lite/wyciaganie-niewymiernosci-pojedyczne",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Jednak mam pretencje do planu powinno znalezc się też samo wyciąganie niewymienrosci"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/pierwiastki/wyciaganie-niewymiernosci-pojedyczne/lite/wyciaganie-niewymiernosci-pojedyczne.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/podstawy_statystyki.json",
+      "temat": "Podstawy Statystyki",
+      "subtemat": "Średnia arytmetyczna i ważona",
+      "edition": "lite",
+      "stem": "podstawy-statystyki/srednia-arytmetyczna-i-wazona/lite/srednia-arytmetyczna-i-wazona",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "„Średnia arytmetyczna i ważona” (answer to: Jaki tytuł dla tego dokumentu?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Krótki przykład z życia (answer to: Jak otwierać sekcje: przykładem z życia (reguła statystyczna z 2026-10-10) czy samą ideą (reguła lite z 2026-10-15)?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "W sekcji brakujacy element powinnien znalezc sie jakiś x. Oraz rownanie typu 3 + 4 + 5 + x = 15."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Przykład dla śreniej ważonej może byc z ocenami i srednią ważoną ocen."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "W przypadku średneij z tabeli zrób faktyczną tabelę."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/podstawy-statystyki/srednia-arytmetyczna-i-wazona/lite/srednia-arytmetyczna-i-wazona.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/podstawy_statystyki.json",
+      "temat": "Podstawy Statystyki",
+      "subtemat": "Procenty i Punkty Procentowe",
+      "stem": "podstawy-statystyki/procenty-i-punkty-procentowe/lite/procenty-i-punkty-procentowe",
+      "edition": "lite",
+      "status": "accepted",
+      "revision": 4,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Nie wprowadzaj skąplikowanej definicjy punktu procentowego. Zamaist tego którtko powiedz żeby uważa ze to nie jest to samo np na przykładzie poparcie parti a Wzroslło o 10 pp a wzrosło o 10%"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/podstawy-statystyki/procenty-i-punkty-procentowe/lite/procenty-i-punkty-procentowe.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/podstawy_statystyki.json",
+      "temat": "Podstawy Statystyki",
+      "subtemat": "Mediana i Dominanta",
+      "edition": "lite",
+      "stem": "podstawy-statystyki/mediana-i-dominanta/lite/mediana-i-dominanta",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostaje (Recommended) (answer to: Czy przypadek parzystej liczby wartości (mediana jako średnia dwóch środkowych) zostaje w lite jako akapit w sekcji 1 plus ex2?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Usuń powtarzające się przykłady, 1 pod finicji mediany i 1 po definicji dominaty. Usun fragment o danych z tabeli liczbenosci. Usun ostatnie zadanie (answer to: Dokument „Mediana i dominanta” ma 6 stron (cel lite: do 4). Jak go skrócić?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "decision",
+          "note": "Finding 1 waived: Aktualna froma jest okej"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "decision",
+          "note": "Finding 2 waived: Aktualna froma jest okej"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 3,
+          "date": "2026-10-18",
+          "kind": "decision",
+          "note": "Finding 3 waived: Aktualna froma jest okej"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/podstawy-statystyki/mediana-i-dominanta/lite/mediana-i-dominanta.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/wartosc_bezwzgledna_wprowadznie.json",
+      "temat": "Wartość bezwzględna - wprowadznie",
+      "subtemat": "Definicja Wartości bezwzględnej",
+      "edition": "lite",
+      "stem": "wartosc-bezwzgledna-wprowadznie/definicja-wartosci-bezwzglednej/lite/definicja-wartosci-bezwzglednej",
+      "status": "accepted",
+      "revision": 1,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Cztery (answer to: Ile zadań w „Definicja wartości bezwzględnej” (lite)?)"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/wartosc-bezwzgledna-wprowadznie/definicja-wartosci-bezwzglednej/lite/definicja-wartosci-bezwzglednej.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/wartosc_bezwzgledna_wprowadznie.json",
+      "temat": "Wartość bezwzględna - wprowadznie",
+      "subtemat": "Szacowanie wartości i opuszczanie znaku",
+      "edition": "lite",
+      "stem": "wartosc-bezwzgledna-wprowadznie/szacowanie-wartosci-i-opuszczanie-znaku/lite/szacowanie-wartosci-i-opuszczanie-znaku",
+      "status": "accepted",
+      "revision": 3,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Trzy (bez ex2) (answer to: Ile zadań w „Opuszczanie wartości bezwzględnej” (lite)?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Usun os liczbowa z piersze sekjci"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/wartosc-bezwzgledna-wprowadznie/szacowanie-wartosci-i-opuszczanie-znaku/lite/szacowanie-wartosci-i-opuszczanie-znaku.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/kombinatoryka.json",
+      "temat": "Kombinatoryka",
+      "subtemat": "Podstawy kombinatoryki",
+      "edition": "lite",
+      "stem": "kombinatoryka/podstawy-kombinatoryki/lite/podstawy-kombinatoryki",
+      "status": "accepted",
+      "revision": 2,
+      "authored": {
+        "date": "2026-10-18",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostaje, pięć zadań (answer to: Czy ex2 (7!/5!, drugie zadanie o silni) zostaje, czy ma być ściśle jedno zadanie na umiejętność?)"
+        },
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Tak, zamów komponent (answer to: Czy zamówić komponent drzewka możliwości? Nie jest potrzebny w tym dokumencie, przydałby się w „Metody zliczania”.)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 1,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Symbol newtona wymaga jakiegoś real life exampple"
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-18",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/kombinatoryka/podstawy-kombinatoryki/lite/podstawy-kombinatoryki.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-18",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    },
+    {
+      "series": "input/kombinatoryka.json",
+      "temat": "Kombinatoryka",
+      "subtemat": "Metody zliczania",
+      "edition": "lite",
+      "stem": "kombinatoryka/metody-zliczania/lite/metody-zliczania",
+      "status": "accepted",
+      "revision": 6,
+      "authored": {
+        "date": "2026-10-19",
+        "by": "/author-subtemat session"
+      },
+      "human_notes": [
+        {
+          "date": "2026-10-18",
+          "source": "author-session",
+          "kind": "decision",
+          "revision": 1,
+          "note": "Zostaje, pięć zadań (Recommended) (answer to: Czy ex5 (wybór właściwej metody, 7·6·5 = 210) zostaje, czy odpada jako powtórka ex2?)"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 2,
+          "date": "2026-10-18",
+          "kind": "change_request",
+          "note": "Potrzeba bardziej wytłumaczonych przykładów"
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-19",
+          "kind": "change_request",
+          "note": "Potrzebne są konkretne przykłady do wariacji z powtórzeniami i bez powtórzeń."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-19",
+          "kind": "change_request",
+          "note": "Rozbudowanie pierwszej sekcji."
+        },
+        {
+          "source": "evaluation-session",
+          "revision": 4,
+          "date": "2026-10-19",
+          "kind": "change_request",
+          "note": "W przypadku permutacji należy dać jakieś przykłady."
+        }
+      ],
+      "evaluation": {
+        "date": "2026-10-19",
+        "by": "/evaluate session",
+        "verdict": "pass",
+        "report": "build/kombinatoryka/metody-zliczania/lite/metody-zliczania.evaluation.md"
+      },
+      "acceptance": {
+        "date": "2026-10-24",
+        "by": "human",
+        "comment": "Accept as it is"
+      }
+    }
+  ]
+}

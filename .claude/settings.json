@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "permissions": {
+    "allow": [
+      "Bash(./init.sh)",
+      "Bash(make:*)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(.venv/bin/python:*)",
+      "Bash(pytest:*)",
+      "Bash(.venv/bin/pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(.venv/bin/ruff:*)",
+      "Bash(mypy:*)",
+      "Bash(.venv/bin/mypy:*)",
+      "Bash(pdflatex:*)",
+      "Bash(pip install:*)",
+      "Bash(python -m pip install:*)",
+      "Bash(python3 -m pip install:*)",
+      "Bash(python -m venv:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat >/dev/null; echo '{\"systemMessage\": \"Harness clean-state reminder: update state/PROGRESS.md, then run make check (Tier 1) and make qa (Tier 2) before finishing. See state/clean-state-checklist.md.\"}'"
+          }
+        ]
+      }
+    ]
+  }
+}

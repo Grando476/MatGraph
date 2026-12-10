@@ -1,0 +1,243 @@
+{
+  "id": "01ba66c7-ce10-4b83-bf9d-abec3b03b94f",
+  "chapter_id": "d5f28100-c339-46c8-92ab-709e01b41fb2",
+  "name": "Liczby Wymierne",
+  "created_at": "2026-04-07T18:30:21.402466+00:00",
+  "content_tex": null,
+  "ui_x": 889,
+  "ui_y": 380,
+  "subtopics": [
+    {
+      "id": "1e502002-50db-40a8-8460-d6c8d6c48c54",
+      "topic_id": "01ba66c7-ce10-4b83-bf9d-abec3b03b94f",
+      "name": "Definicja liczb wymiernych",
+      "importance": 3,
+      "created_at": "2026-04-07T18:33:55.01749+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "96a9d561-dca1-421e-b29f-9bf0040648d5",
+          "subtopic_id": "1e502002-50db-40a8-8460-d6c8d6c48c54",
+          "name": "Wyznaczanie liczb wymiernych",
+          "created_at": "2026-04-07T18:35:00.368685+00:00",
+          "exercise": {
+            "id": "2fc1889f-347e-45a8-bef1-621ecd0520ce",
+            "task_group_id": "96a9d561-dca1-421e-b29f-9bf0040648d5",
+            "content": {
+              "options": [
+                "Suma liczby $2$ i liczby, która nie jest wymierna",
+                "Iloraz liczby $7$ przez liczbę $0$",
+                "Wynik dzielenia liczby $5$ przez liczbę $2$",
+                "Wszystkie powyższe odpowiedzi są poprawne"
+              ],
+              "question": "Wskaż liczbę, która jest liczbą wymierną:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-02T08:50:14.764693+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Analizujemy opcje:\n1. Suma liczby wymiernej i niewymiernej jest zawsze niewymierna.\n2. Iloraz $\\frac{7}{0}$ jest niewykonalny, więc nie tworzy liczby.\n3. Dzielenie $\\frac{5}{2}$ daje wynik $2,5$, co można zapisać jako $\\frac{5}{2}$.\nLiczba $\\frac{5}{2}$ spełnia definicję, więc jest wymierna.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "52343b69-3753-4de5-973e-25bd4285a498",
+          "subtopic_id": "1e502002-50db-40a8-8460-d6c8d6c48c54",
+          "name": "Zmiana ułamka zwykłego na dziesiętny",
+          "created_at": "2026-04-07T18:38:02.690338+00:00",
+          "exercise": {
+            "id": "8a58907c-65c6-4b62-a995-acdb980befab",
+            "task_group_id": "52343b69-3753-4de5-973e-25bd4285a498",
+            "content": {
+              "options": [
+                "$0,3125$",
+                "$0,516$",
+                "$0,625$",
+                "$0,325$"
+              ],
+              "question": "Po zamianie ułamka zwykłego $\\frac{5}{16}$ na postać dziesiętną otrzymujemy wynik. Wskaż go spośród podanych wartości, pamiętając, że licznik tego ułamka należy do zbioru liczb pierwszych.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-06-02T20:12:25.375938+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Dzielimy $5$ przez $16$:\n$$ 5 : 16 = 0,3125 $$\nSprawdzenie poprawności:\n$$ 0,3125 \\cdot 16 = \\frac{3125}{10000} \\cdot 16 = \\frac{50000}{10000} = 5 $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "9bf187bc-6045-4997-9323-087fba8ea627",
+          "subtopic_id": "1e502002-50db-40a8-8460-d6c8d6c48c54",
+          "name": "Zmiana ułamka dziesiętnego na zwykły",
+          "created_at": "2026-04-07T18:38:18.063922+00:00",
+          "exercise": {
+            "id": "178e8df4-cd62-49b2-b942-fd836875a747",
+            "task_group_id": "9bf187bc-6045-4997-9323-087fba8ea627",
+            "content": {
+              "options": [
+                "$\\frac{7}{5}$",
+                "$\\frac{75}{10}$",
+                "$\\frac{3}{4}$",
+                "$\\frac{4}{3}$"
+              ],
+              "question": "Który z ułamków zwykłych jest równy liczbie dziesiętnej $0,75$?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-10T16:33:22.421644+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Liczba $0,75$ to siedemdziesiąt pięć setnych, czyli $\\frac{75}{100}$.\nTeraz skracamy ułamek, dzieląc licznik i mianownik przez $25$:\n$$ \\frac{75 : 25}{100 : 25} = \\frac{3}{4} $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "ef495aa1-36f4-4c3a-a446-564521e6f8b3",
+          "subtopic_id": "1e502002-50db-40a8-8460-d6c8d6c48c54",
+          "name": "Zaokrąglanie",
+          "created_at": "2026-04-07T18:38:28.880545+00:00",
+          "exercise": {
+            "id": "ff118fee-851a-4e72-a9cf-598c2d62b069",
+            "task_group_id": "ef495aa1-36f4-4c3a-a446-564521e6f8b3",
+            "content": {
+              "options": [
+                "$3,14$",
+                "$3,15$",
+                "$3,141$",
+                "$3,142$"
+              ],
+              "question": "Liczba $3,14159$ zaokrąglona do części setnych to:",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-10T16:44:11.388338+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy liczbę $3,14159$. Chcemy zaokrąglić ją do części setnych, czyli zostawiamy dwa miejsca po przecinku. Patrzymy na trzecią cyfrę po przecinku, czyli $1$. Ponieważ $1 < 5$, zaokrąglamy w dół, czyli po prostu odcinamy resztę. Otrzymujemy:\n$$3,14$$",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "0684f2dd-a211-4492-b1e5-e500048f750a",
+      "topic_id": "01ba66c7-ce10-4b83-bf9d-abec3b03b94f",
+      "name": "Działania na liczbach wymiernych",
+      "importance": 5,
+      "created_at": "2026-04-07T18:34:26.898929+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "147a140e-3e2a-424a-a674-d7c112922d1a",
+          "subtopic_id": "0684f2dd-a211-4492-b1e5-e500048f750a",
+          "name": "Dodawanie i Odejmowanie Liczb wymiernych",
+          "created_at": "2026-04-07T18:35:55.721532+00:00",
+          "exercise": {
+            "id": "fee1577f-8356-40ea-81f2-c97518059c17",
+            "task_group_id": "147a140e-3e2a-424a-a674-d7c112922d1a",
+            "content": {
+              "options": [
+                "$-1$",
+                "$1$",
+                "$4$",
+                "$-4$"
+              ],
+              "question": "Jaki jest wynik odejmowania liczby $-2{,}5$ od liczby $1{,}5$?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-10T17:01:41.329855+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Treść polecenia wymaga obliczenia różnicy $1{,}5 - (-2{,}5)$. Ponieważ dwa minusy obok siebie dają plus, zadanie sprowadza się do dodawania:\n$$1{,}5 - (-2{,}5) = 1{,}5 + 2{,}5 = 4$$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "151b0c03-40ab-4dcd-a9c9-5d59541aa1f9",
+          "subtopic_id": "0684f2dd-a211-4492-b1e5-e500048f750a",
+          "name": "Mnożenie liczb wymiernych",
+          "created_at": "2026-04-07T18:36:11.276898+00:00",
+          "exercise": {
+            "id": "79e6413d-6d73-4338-a82d-3ac1834899c7",
+            "task_group_id": "151b0c03-40ab-4dcd-a9c9-5d59541aa1f9",
+            "content": {
+              "options": [
+                "$-\\frac{2}{3}$",
+                "$\\frac{2}{3}$",
+                "$-\\frac{24}{36}$",
+                "$-\\frac{27}{32}$"
+              ],
+              "question": "Ile wynosi iloczyn liczb $ -\\frac{3}{4} $ oraz $ \\frac{8}{9} $?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-10T17:39:00.891817+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mnożymy ułamki:\n$$ -\\frac{3}{4} \\cdot \\frac{8}{9} = \\frac{-3 \\cdot 8}{4 \\cdot 9} \\\\[15pt] = \\frac{-24}{36} $$\nPo skróceniu ułamka przez $12$ otrzymujemy wynik:\n$$ -\\frac{24 : 12}{36 : 12} = -\\frac{2}{3} $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "e53442ea-7d2f-428e-af26-30fff2cd0ca3",
+          "subtopic_id": "0684f2dd-a211-4492-b1e5-e500048f750a",
+          "name": "Dzielenie liczb wymiernych",
+          "created_at": "2026-04-07T18:36:21.589873+00:00",
+          "exercise": {
+            "id": "816fcaa8-fb65-4bcc-85d2-e657cf0e29a4",
+            "task_group_id": "e53442ea-7d2f-428e-af26-30fff2cd0ca3",
+            "content": {
+              "options": [
+                "$-3$",
+                "$0,3$",
+                "$3$",
+                "$-0,3$"
+              ],
+              "question": "Wynikiem dzielenia liczby $-1,5$ przez $-0,5$ jest liczba:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-10T17:42:14.792607+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Dzielimy $-1,5$ przez $-0,5$. \nMinus przez minus daje plus. Następnie dzielimy $1,5$ przez $0,5$:\n$$ \\frac{1,5}{0,5} = \\frac{15}{5} = 3 $$\nWynik działania to $3$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "69426bfa-7b83-4b3e-b552-1954e03d7730",
+          "subtopic_id": "0684f2dd-a211-4492-b1e5-e500048f750a",
+          "name": "Obliczanie skomplikowanych wyrażeń wymiernych",
+          "created_at": "2026-04-07T18:36:40.281322+00:00",
+          "exercise": {
+            "id": "53f34203-19cf-4211-ab33-93fec6a49596",
+            "task_group_id": "69426bfa-7b83-4b3e-b552-1954e03d7730",
+            "content": {
+              "options": [
+                "$\\frac{1}{5}$",
+                "$\\frac{1}{4}$",
+                "$\\frac{3}{5}$",
+                "$\\frac{2}{5}$"
+              ],
+              "question": "Wyznacz wartość wyrażenia: $$(1 - \\frac{1}{2}) \\cdot (1 - \\frac{1}{3}) \\cdot (1 - \\frac{1}{4}) \\cdot (1 - \\frac{1}{5})$$",
+              "correct_index": 0
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-06-10T18:15:51.878141+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Zapisujemy działanie w postaci ułamków:\n$$ \\left( \\frac{1}{2} \\right) \\cdot \\left( \\frac{2}{3} \\right) \\cdot \\left( \\frac{3}{4} \\right) \\cdot \\left( \\frac{4}{5} \\right) $$\nZauważamy, że licznik każdego ułamka skraca się z mianownikiem poprzedniego:\n$$ \\frac{\\cancel{1}}{2} \\cdot \\frac{\\cancel{2}}{\\cancel{3}} \\cdot \\frac{\\cancel{3}}{\\cancel{4}} \\cdot \\frac{\\cancel{4}}{5} = \\frac{1}{5} $$\nWynik to $\\frac{1}{5}$.",
+            "human_validated": true
+          }
+        }
+      ]
+    }
+  ]
+}

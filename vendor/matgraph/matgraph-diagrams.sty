@@ -1,0 +1,598 @@
+% =============================================================================
+% matgraph-diagrams.sty — MatGraph diagram / component library
+% =============================================================================
+% Engine: LuaLaTeX (loaded by matgraph.cls)
+% Author: MatGraph
+% Description: The *growing* visual-element layer of MatGraph — function plots,
+%              geometry diagrams, and number-line diagrams. Split out of
+%              matgraph.cls so the class stays a stable identity contract while
+%              this library expands. See docs/diagram-library.md.
+%
+% Contract:
+%   - Loaded by matgraph.cls AFTER its graphics packages (tikz, pgfplots,
+%     tcolorbox + the calc/positioning/shapes.geometric/decorations tikz
+%     libraries) and AFTER the Block 3 colour tokens (mgColor*). Do not load
+%     this package standalone — it assumes that environment.
+%   - Everything here consumes named colour tokens from the class; it never
+%     defines raw colours or hardcodes stroke widths outside these styles.
+% =============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{matgraph-diagrams}[2026/07/11 v0.1 MatGraph diagram/component library]
+
+% =============================================================================
+% BLOCK 5 — FUNCTION PLOTS (PGFPlots)
+% =============================================================================
+%
+% All PGFPlots configuration lives here. Pipeline-generated .tex files use
+% the named styles below — they never set colors or stroke widths directly.
+%
+% mg/axis    — default axis style (grid, ticks, labels, legend)
+% mg/plot1   — primary curve:   solid teal
+% mg/plot2   — secondary curve: charcoal dashed
+% mg/plot3   — tertiary curve:  slate dotted
+% mg/point   — key point marker (root, vertex, intersection)
+%
+% Curve colors are consumed from Block 3 tokens (mgColorPlot1/2/3).
+% To change a curve color, edit Block 3 — not here.
+
+\pgfplotsset{
+  compat = 1.18,
+  mg/axis/.style={
+    axis line style  = {color=mgColorTextPrimary, line width=1.2pt},
+    tick style       = {color=mgColorTextPrimary, line width=1pt},
+    tick label style = {font=\sffamily\small, color=mgColorTextSecondary},
+    label style      = {font=\sffamily\small,  color=mgColorTextSecondary},
+    grid             = both,
+    grid style       = {color=mgColorBorderSubtle, line width=0.4pt},
+    axis lines       = center,
+    enlargelimits    = 0.05,
+    legend pos       = outer north east,
+    legend style     = {
+      font            = \sffamily\small,
+      draw            = mgColorTextPrimary,
+      fill            = mgColorPlotFill,
+      rounded corners = 2pt,
+      row sep         = 1pt,
+    },
+  },
+  mg/plot1/.style = {color=mgColorPlot1, line width=2pt},
+  mg/plot2/.style = {color=mgColorPlot2, line width=2pt, dashed},
+  mg/plot3/.style = {color=mgColorPlot3, line width=2pt, dotted},
+  mg/point/.style = {only marks, mark=*, mark size=2.5pt, color=mgColorPlot1, mark options={draw=mgColorTextPrimary, line width=0.8pt}},
+}
+
+% =============================================================================
+% END OF BLOCK 5 — Function Plots
+% =============================================================================
+
+% =============================================================================
+% BLOCK 6 — GEOMETRY DIAGRAMS (TikZ)
+% =============================================================================
+%
+% Named TikZ styles for 2D geometry diagrams. Pipeline-generated .tex files
+% use these styles — they never hardcode colors or stroke widths.
+%
+% mg/geoline  — solid edge (triangle sides, polygon outlines)
+% mg/geodash  — dashed auxiliary (height, median, extension)
+% mg/geofill  — polygon interior fill (teal tint)
+% mg/geopoint — labeled vertex dot
+% mg/geolabel — vertex / side label text
+%
+% \mgrightangle[size]{vertex}{point-on-leg-1}{point-on-leg-2}
+%   Draws an orthogonal square mark at the right-angle vertex.
+%   Default size: 5mm. Override per diagram when scale differs.
+
+\tikzset{
+  mg/geoline/.style  = {color=mgColorTextPrimary, line width=1.8pt, line cap=round, line join=round},
+  mg/geodash/.style  = {color=mgColorTextPrimary, line width=1pt, dashed, line cap=round},
+  mg/geofill/.style  = {fill=mgColorAccentFill},
+  mg/geopoint/.style = {circle, draw=mgColorTextPrimary, line width=1pt, fill=mgColorAccentLight, inner sep=0pt, minimum size=6pt},
+  mg/geolabel/.style = {font=\sffamily\small, color=mgColorTextSecondary},
+}
+
+\newcommand{\mgrightangle}[4][5mm]{%
+  \draw[color=mgColorTextMuted, line width=0.8pt]
+    ($(#2)!#1!(#3)$) --
+    ($($(#2)!#1!(#3)$) + ($(#2)!#1!(#4)$) - (#2)$) --
+    ($(#2)!#1!(#4)$);
+}
+
+% =============================================================================
+% END OF BLOCK 6 — Geometry Diagrams
+% =============================================================================
+
+% =============================================================================
+% BLOCK 6b — NUMBER LINE DIAGRAMS
+% =============================================================================
+%
+% Named track heights for two-interval + result diagrams (union, intersection,
+% difference). Always positive — intervals are drawn above the axis.
+%
+%   \mgTrackA  — y for interval A (first operand)
+%   \mgTrackB  — y for interval B (second operand)
+%   \mgTrackR  — y for result row
+%
+% TikZ styles:
+%   mg/numline   — number line axis (inherits mg/geoline + arrow)
+%   mg/interval1 — interval A (charcoal, 2pt)
+%   mg/interval2 — interval B (slate, 2pt)
+%   mg/intervalR — result interval (teal, 2.5pt)
+
+\def\mgTrackA{0.45}
+\def\mgTrackB{0.85}
+\def\mgTrackR{1.30}
+
+\tikzset{
+  mg/numline/.style   = {mg/geoline, ->},
+  mg/interval1/.style = {color=mgColorPlot2, line width=2pt},
+  mg/interval2/.style = {color=mgColorPlot3, line width=2pt},
+  mg/intervalR/.style = {color=mgColorPlot1, line width=2.5pt},
+}
+
+% =============================================================================
+% END OF BLOCK 6b — Number Line Diagrams
+% =============================================================================
+
+% =============================================================================
+% COMPONENT: number-line  (registered — see registry.json)
+% =============================================================================
+%
+% First harvested/seeded high-level component. Builds on the Block 6b styles so
+% pipeline .tex never hand-draws the axis, ticks, endpoints, or tracks. Covers
+% set operations on intervals (union / intersection / difference).
+%
+%   \begin{mgnumberline}{<axis-xmin>}{<axis-xmax>}{<tick-from>}{<tick-to>}
+%       \mgintervalA{x1}{end1}{x2}{end2}{label}   % operand A (charcoal, track A)
+%       \mgintervalB{x1}{end1}{x2}{end2}{label}   % operand B (slate,    track B)
+%       \mgintervalR{x1}{end1}{x2}{end2}{label}   % result   (teal,      track R)
+%   \end{mgnumberline}
+%
+%   end1/end2 ∈ {closed, open, inf}   (anything other than "open"/"inf" is treated closed)
+%   inf = an unbounded end (−∞ / +∞): no dot, an arrow instead; the coordinate is where the
+%   arrow stops, so put it at the edge of the axis (inside [axis-xmin, axis-xmax]).
+%   label may be empty {}.  A two-piece result = two \mgintervalR calls
+%   (label the last one, leave the earlier one's label empty).
+%
+% Colours/tracks come from Block 3 tokens + Block 6b (\mgTrack*, mgColorPlot*);
+% change them there, never here.
+
+% Endpoint marker: filled dot (closed) or hollow ring (open).
+\newcommand{\mg@nlend}[3]{% #1 colour token  #2 (x,y) coord  #3 closed|open|inf
+  \ifstrequal{#3}{inf}{}{%
+  \ifstrequal{#3}{open}
+    {\filldraw[draw=mgColorTextPrimary, fill=white, line width=1.4pt] #2 circle (3.2pt);}
+    {\filldraw[draw=mgColorTextPrimary, fill=#1, line width=1.4pt] #2 circle (3.2pt);}}%
+}
+
+% Arrow tips of a row: an unbounded end ("inf") gets an arrow, a bounded one nothing.
+% Sets \mg@tips (TikZ options are not expanded, so this must be a plain macro).
+\newcommand{\mg@nltips}[2]{% #1 end1  #2 end2
+  \def\mg@tips{-}%
+  \ifstrequal{#1}{inf}{\def\mg@tips{<-}}{}%
+  \ifstrequal{#2}{inf}{\ifstrequal{#1}{inf}{\def\mg@tips{<->}}{\def\mg@tips{->}}}{}%
+}
+
+% One interval row: segment + both endpoints + optional right-hand label.
+\newcommand{\mgnlrow}[8]{% #1 colour #2 linewidth #3 y #4 x1 #5 end1 #6 x2 #7 end2 #8 label
+  \mg@nltips{#5}{#7}%
+  \draw[color=#1, line width=#2, \mg@tips] (#4,#3) -- (#6,#3);%
+  \mg@nlend{#1}{(#4,#3)}{#5}%
+  \mg@nlend{#1}{(#6,#3)}{#7}%
+  \ifblank{#8}{}{\node[right, font=\small, text=#1] at ($(#6,#3)+(0.12,0)$) {#8};}%
+}
+
+\newcommand{\mgintervalA}[5]{\mgnlrow{mgColorPlot2}{2pt}{\mgTrackA}{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\mgintervalB}[5]{\mgnlrow{mgColorPlot3}{2pt}{\mgTrackB}{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\mgintervalR}[5]{\mgnlrow{mgColorPlot1}{2.5pt}{\mgTrackR}{#1}{#2}{#3}{#4}{#5}}
+
+\NewDocumentEnvironment{mgnumberline}{m m m m}
+  {% #1 axis-xmin  #2 axis-xmax  #3 tick-from  #4 tick-to
+    \par\noindent\begin{tikzpicture}
+      \draw[mg/numline] (#1,0) -- (#2,0) node[right, mg/geolabel] {$x$};
+      \foreach \x in {#3,...,#4} {%
+        \draw[mg/geoline] (\x,0.07) -- (\x,-0.07) node[below, font=\small] {\x};%
+      }%
+  }
+  {%
+    \end{tikzpicture}\par%
+  }
+
+% -- Points and distances (added 2026-10-06 for wartość bezwzględna) --------------
+% An interval row (above) draws a SET of numbers. These two commands draw single
+% numbers and the distance between them, which is a different idea:
+%
+%   \mgnlpoint{x}{label}              % teal dot ON the axis at x; label above it, may be {}
+%   \mgnldist[track]{x1}{x2}{label}   % dimension line from x1 to x2 (bar ends), length label
+%                                      % centred above it. track = A, B (default) or R: the height.
+%
+% Example (|-4| and |4| are both 4 units from 0):
+%   \mgnlpoint{-4}{}  \mgnlpoint{0}{}  \mgnlpoint{4}{}
+%   \mgnldist{0}{-4}{$4$}  \mgnldist{0}{4}{$4$}
+
+\newcommand{\mgnlpoint}[2]{%
+  \filldraw[color=mgColorPlot1] (#1,0) circle (3pt);%
+  \ifblank{#2}{}{\node[above, font=\small, text=mgColorPlot1] at (#1,0.1) {#2};}%
+}
+
+\NewDocumentCommand{\mgnldist}{O{B} m m m}{%
+  \draw[color=mgColorPlot1, line width=1.4pt, |-|] (#2,\csname mgTrack#1\endcsname) -- (#3,\csname mgTrack#1\endcsname);%
+  \ifblank{#4}{}{\node[above, font=\small, text=mgColorPlot1] at ({(#2+#3)/2},\csname mgTrack#1\endcsname) {#4};}%
+}
+
+% -- Jump (added 2026-10-15 for „Przesuwanie punktu po osi") ---------------------
+% A MOVE of a point along the axis, not a distance and not a set: an arrow arcing
+% above the axis from x1 to x2 with the step written above it.
+%
+%   \mgnljump{x1}{x2}{label}   % arrow from x1 to x2 (either direction), label above the arc
+%
+% Example (-4 moved 7 to the right lands on 3):
+%   \mgnlpoint{-4}{}  \mgnlpoint{3}{}  \mgnljump{-4}{3}{$+7$}
+% Leave the point labels empty ({}): the arc starts and ends right above the dots, so a
+% label there would be crossed by it; the tick numbers under the axis already name the points.
+
+\newcommand{\mgnljump}[3]{%
+  \ifdim #2pt>#1pt\relax
+    \draw[color=mgColorPlot1, line width=1.4pt, ->] (#1,0.25) to[out=60, in=120] node[above, font=\small, text=mgColorPlot1] {#3} (#2,0.25);%
+  \else
+    \draw[color=mgColorPlot1, line width=1.4pt, ->] (#1,0.25) to[out=120, in=60] node[above, font=\small, text=mgColorPlot1] {#3} (#2,0.25);%
+  \fi
+}
+
+% =============================================================================
+% END OF COMPONENT: number-line
+% =============================================================================
+
+% =============================================================================
+% COMPONENT: parabola  (registered — see registry.json)
+% =============================================================================
+%
+% Quadratic function y = f(x) drawn on a centred coordinate system, with the key
+% points a matura problem cares about: roots (zeros), vertex, y-intercept, and
+% the axis of symmetry. Built on the Block 5 pgfplots styles (mg/axis, mg/plot1,
+% mg/point) + Block 6 mg/geodash; pipeline .tex never hand-writes the axis.
+%
+%   \begin{mgparabola}{<xmin>}{<xmax>}{<ymin>}{<ymax>}
+%       \mgsymmetry{h}                         % dashed axis of symmetry x = h (draw first)
+%       \mgparabolacurve{<expr in \x>}         % e.g. {-\x*\x + 2*\x + 3}
+%       \mgroot{x0}[label][placement]          % zero on the x-axis (teal dot)
+%       \mgvertex{h}{k}[label][placement]      % vertex (teal dot)
+%       \mgyintercept{y0}[label][placement]    % y-axis intercept (teal dot)
+%   \end{mgparabola}
+%
+% HOUSE STYLE — minimalist by default: draw the curve + a dot at each key point
+% and let the caption + axis ticks carry the numbers (no grid, no in-plot text).
+% This keeps label-overlap risk near zero. So the normal call is just a bare mark:
+%   \mgroot{-1}   \mgvertex{1}{4}
+% Each mark still ACCEPTS an optional label and node placement (a TikZ anchor such
+% as `above right`) for the rare diagram that genuinely needs on-graph annotation;
+% \mgsymmetry / \mgyintercept are likewise opt-in. Prefer the minimal form.
+%
+% The curve, marks, and labels are all author-supplied numbers: the component
+% renders faithfully; keeping them mutually consistent (roots/vertex actually on
+% the curve) is a content-correctness matter (rubric / symbolic check), not a
+% drawing one. Colours/styles come from Blocks 3/5/6.
+
+\NewDocumentEnvironment{mgparabola}{m m m m}
+  {% #1 xmin  #2 xmax  #3 ymin  #4 ymax
+    \def\mg@pymin{#3}\def\mg@pymax{#4}%
+    \par\noindent\begin{tikzpicture}
+      \begin{axis}[
+        mg/axis,
+        grid        = none,   % minimalist: shape + marked dots, no grid clutter
+        width       = 10cm,
+        height      = 7cm,
+        xmin        = #1, xmax = #2,
+        ymin        = #3, ymax = #4,
+        domain      = #1:#2,
+        samples     = 101,
+        restrict y to domain = #3:#4,
+      ]
+  }
+  {%
+      \end{axis}%
+    \end{tikzpicture}\par%
+  }
+
+\newcommand{\mgparabolacurve}[1]{\addplot[mg/plot1, samples=101] {#1};}
+
+\newcommand{\mgsymmetry}[1]{%
+  \draw[mg/geodash] (axis cs:#1,\mg@pymin) -- (axis cs:#1,\mg@pymax);%
+}
+
+\NewDocumentCommand{\mgvertex}{m m O{} O{above right}}{%
+  \addplot[mg/point] coordinates {(#1,#2)};%
+  \ifblank{#3}{}{\node[#4, font=\small, text=mgColorTextSecondary]
+    at (axis cs:#1,#2) {#3};}%
+}
+
+\NewDocumentCommand{\mgroot}{m O{} O{above right}}{%
+  \addplot[mg/point] coordinates {(#1,0)};%
+  \ifblank{#2}{}{\node[#3, font=\small, text=mgColorTextSecondary]
+    at (axis cs:#1,0) {#2};}%
+}
+
+\NewDocumentCommand{\mgyintercept}{m O{} O{left}}{%
+  \addplot[mg/point] coordinates {(0,#1)};%
+  \ifblank{#2}{}{\node[#3, font=\small, text=mgColorTextSecondary]
+    at (axis cs:0,#1) {#2};}%
+}
+
+% =============================================================================
+% END OF COMPONENT: parabola
+% =============================================================================
+
+% =============================================================================
+% COMPONENT: line-graph  (seeded 2026-07-12 — demand queue req-001)
+% =============================================================================
+%
+% Linear function y = ax + b drawn on a centred coordinate system, with the key
+% points a matura problem cares about: the zero (x-axis intersection), the
+% y-intercept, and optionally a marked lattice point. Supports up to three lines
+% in one plot (parallel / perpendicular problems) via the [series] option.
+% Built on the Block 5 pgfplots styles (mg/axis, mg/plot1..3, mg/point);
+% pipeline .tex never hand-writes the axis.
+%
+%   \begin{mglinegraph}{<xmin>}{<xmax>}{<ymin>}{<ymax>}
+%       \mgline{a}{b}[series]                  % y = a*x + b; series in 1..3 (default 1)
+%       \mgroot{x0}[label][placement]          % zero on the x-axis (teal dot; shared mark)
+%       \mgyintercept{y0}[label][placement]    % y-axis intercept (shared mark)
+%       \mglinepoint{x}{y}[label][placement]   % any marked point, e.g. a lattice point
+%   \end{mglinegraph}
+%
+% HOUSE STYLE — minimalist by default, same discipline as mgparabola: draw the
+% line(s) + a dot at each key point; the numbers live in the caption + axis
+% ticks (no grid, no in-plot text). Labels/placements stay opt-in escape
+% hatches. Steep lines are clipped to the y-range by the axis.
+%
+% The line and marks are author-supplied numbers: the component renders
+% faithfully; keeping them consistent (marks actually on the line) is a
+% content-correctness matter (rubric / symbolic check), not a drawing one.
+
+\NewDocumentEnvironment{mglinegraph}{m m m m}
+  {% #1 xmin  #2 xmax  #3 ymin  #4 ymax
+    \par\noindent\begin{tikzpicture}
+      \begin{axis}[
+        mg/axis,
+        grid        = none,   % minimalist: shape + marked dots, no grid clutter
+        width       = 10cm,
+        height      = 7cm,
+        xmin        = #1, xmax = #2,
+        ymin        = #3, ymax = #4,
+        domain      = #1:#2,
+        samples     = 101,
+        restrict y to domain = #3:#4,
+      ]
+  }
+  {%
+      \end{axis}%
+    \end{tikzpicture}\par%
+  }
+
+% y = a*x + b as a solid curve; optional [series] picks mg/plot1..3 so parallel /
+% perpendicular problems can show several lines with distinct colours.
+\NewDocumentCommand{\mgline}{m m O{1}}{%
+  \addplot[mg/plot#3, samples=101] {(#1)*\x + (#2)};%
+}
+
+% Generic marked point (e.g. a lattice point the caption talks about).
+% \mgroot / \mgyintercept from the parabola block are shared and work here too.
+\NewDocumentCommand{\mglinepoint}{m m O{} O{above right}}{%
+  \addplot[mg/point] coordinates {(#1,#2)};%
+  \ifblank{#3}{}{\node[#4, font=\small, text=mgColorTextSecondary]
+    at (axis cs:#1,#2) {#3};}%
+}
+
+% =============================================================================
+% END OF COMPONENT: line-graph
+% =============================================================================
+
+% =============================================================================
+% COMPONENT: venn  (registered — see registry.json)
+% =============================================================================
+%
+% Venn diagram of two or three sets, for operations on finite sets (union,
+% intersection, difference). Regions are named by the sets they lie in:
+%   2 sets: a  b  ab                      (a = only A, ab = A and B, ...)
+%   3 sets: a  b  c  ab  ac  bc  abc      (ab = A and B but not C)
+%
+%   \begin{mgvenn}{<2|3>}
+%       \mgvennshade{<region,region,...>}      % teal fill, e.g. A∪B = a,b,ab
+%       \mgvennitems{<region>}{<TeX>}          % elements written in a region
+%   \end{mgvenn}
+%
+% Circle outlines and the labels A, B, C are drawn by the environment; items
+% are queued and drawn last, so they are never covered by a shade.
+% Colours come from Block 3 tokens (mgColorPlot2/3, mgColorTextMuted,
+% mgColorAccentFill); change them there, never here.
+
+\tikzset{
+  mg/venn1/.style = {color=mgColorPlot2, line width=1.8pt},
+  mg/venn2/.style = {color=mgColorPlot3, line width=1.8pt},
+  mg/venn3/.style = {color=mgColorTextMuted, line width=1.8pt},
+  mg/vennshade/.style = {fill=mgColorAccent!35},
+}
+
+\def\mg@vr{1.3}
+
+% Shade the part of the plane inside the sets #1 (comma list) and outside #2.
+\newcommand{\mg@vfill}[2]{%
+  \begin{scope}[even odd rule]
+    \foreach \mg@s in {#1} {\clip (\csname mg@vc\mg@s\endcsname) circle (\mg@vr);}%
+    \ifblank{#2}{}{%
+      \foreach \mg@s in {#2} {%
+        \clip (-5,-5) rectangle (5,5) (\csname mg@vc\mg@s\endcsname) circle (\mg@vr);}}%
+    \fill[mg/vennshade] (-5,-5) rectangle (5,5);
+  \end{scope}%
+}
+
+% Region tables: in-sets / out-sets, and the spot where its items are written.
+\csdef{mg@vr@2@a}{\mg@vfill{a}{b}}
+\csdef{mg@vr@2@b}{\mg@vfill{b}{a}}
+\csdef{mg@vr@2@ab}{\mg@vfill{a,b}{}}
+\csdef{mg@vr@3@a}{\mg@vfill{a}{b,c}}
+\csdef{mg@vr@3@b}{\mg@vfill{b}{a,c}}
+\csdef{mg@vr@3@c}{\mg@vfill{c}{a,b}}
+\csdef{mg@vr@3@ab}{\mg@vfill{a,b}{c}}
+\csdef{mg@vr@3@ac}{\mg@vfill{a,c}{b}}
+\csdef{mg@vr@3@bc}{\mg@vfill{b,c}{a}}
+\csdef{mg@vr@3@abc}{\mg@vfill{a,b,c}{}}
+
+\csdef{mg@vp@2@a}{-1.45,0}
+\csdef{mg@vp@2@b}{1.45,0}
+\csdef{mg@vp@2@ab}{0,0}
+\csdef{mg@vp@3@a}{-1.45,0.9}
+\csdef{mg@vp@3@b}{1.45,0.9}
+\csdef{mg@vp@3@c}{0,-1.6}
+\csdef{mg@vp@3@ab}{0,1.0}
+\csdef{mg@vp@3@ac}{-0.75,-0.5}
+\csdef{mg@vp@3@bc}{0.75,-0.5}
+\csdef{mg@vp@3@abc}{0,0.1}
+
+\newcommand{\mgvennshade}[1]{\forcsvlist{\mg@vshade}{#1}}
+\newcommand{\mg@vshade}[1]{\csname mg@vr@\mg@vn @#1\endcsname}
+
+\newcommand{\mgvennitems}[2]{\appto\mg@vqueue{\mg@vitem{#1}{#2}}}
+\newcommand{\mg@vitem}[2]{%
+  \edef\mg@vpos{\csname mg@vp@\mg@vn @#1\endcsname}%
+  \node[align=center, font=\small, text=mgColorTextPrimary] at (\mg@vpos) {#2};%
+}
+
+\NewDocumentEnvironment{mgvenn}{m}
+  {% #1 number of sets (2 or 3)
+    \def\mg@vn{#1}\def\mg@vqueue{}%
+    \ifnum#1=2
+      \csdef{mg@vca}{-0.8,0}\csdef{mg@vcb}{0.8,0}\def\mg@vbox{(-2.3,-1.6) rectangle (2.3,1.9)}%
+    \else
+      \csdef{mg@vca}{-0.8,0.5}\csdef{mg@vcb}{0.8,0.5}\csdef{mg@vcc}{0,-0.85}%
+      \def\mg@vbox{(-2.3,-2.5) rectangle (2.3,2.2)}%
+    \fi
+    \par\noindent\begin{tikzpicture}[scale=1.15]
+    \useasboundingbox \mg@vbox;
+  }
+  {%
+    \draw[mg/venn1] (\mg@vca) circle (\mg@vr);
+    \draw[mg/venn2] (\mg@vcb) circle (\mg@vr);
+    \node[mg/geolabel, text=mgColorPlot2] at ($(\mg@vca)+(135:\mg@vr+0.3)$) {$A$};
+    \node[mg/geolabel, text=mgColorPlot3] at ($(\mg@vcb)+(45:\mg@vr+0.3)$) {$B$};
+    \ifnum\mg@vn=3
+      \draw[mg/venn3] (\mg@vcc) circle (\mg@vr);
+      \node[mg/geolabel, text=mgColorTextMuted] at ($(\mg@vcc)+(-45:\mg@vr+0.3)$) {$C$};
+    \fi
+    \mg@vqueue
+    \end{tikzpicture}\par%
+  }
+
+% =============================================================================
+% END OF COMPONENT: venn
+% =============================================================================
+
+% =============================================================================
+% COMPONENT: nested-sets  (registered — see registry.json)
+% =============================================================================
+%
+% Concentric rings for a chain of inclusions such as N ⊂ C ⊂ W (2 to 4 sets).
+% Layer 1 is the innermost set. A ring holds only the elements that are in its
+% set but not in the inner one, so write each ring's own elements.
+%
+%   \begin{mgnested}{<2|3|4>}
+%       \mgnestedset{1}{<label TeX>}{<elements TeX>}     % innermost
+%       \mgnestedset{2}{<label TeX>}{<elements TeX>}
+%       ...
+%   \end{mgnested}
+%
+% Fills run from teal (inner) to a lighter tint (outer); outlines use the
+% mgColorPlot2 token. Colours come from Block 3 tokens; change them there.
+
+\tikzset{
+  mg/nest1/.style = {fill=mgColorAccent!38, draw=mgColorPlot2, line width=1.8pt},
+  mg/nest2/.style = {fill=mgColorAccent!22, draw=mgColorPlot2, line width=1.8pt},
+  mg/nest3/.style = {fill=mgColorAccent!12, draw=mgColorPlot2, line width=1.8pt},
+  mg/nest4/.style = {fill=mgColorAccent!5,  draw=mgColorPlot2, line width=1.8pt},
+}
+
+\newcommand{\mgnestedset}[3]{% #1 layer (1 = innermost)  #2 label  #3 elements
+  \csdef{mg@nl@#1}{#2}\csdef{mg@ni@#1}{#3}%
+}
+
+\NewDocumentEnvironment{mgnested}{m}
+  {% #1 number of layers (2..4)
+    \def\mg@nn{#1}%
+    \ifcase\mg@nn\or\or\def\mg@nlist{2,1}\or\def\mg@nlist{3,2,1}\or\def\mg@nlist{4,3,2,1}\fi
+    \par\noindent\begin{tikzpicture}
+  }
+  {%
+    \pgfmathsetmacro{\mg@nrx}{1.15+1.6*(\mg@nn-1)}%
+    \pgfmathsetmacro{\mg@nry}{0.8+0.75*(\mg@nn-1)}%
+    \useasboundingbox (-\mg@nrx-0.1,-\mg@nry-0.1) rectangle (\mg@nrx+0.1,\mg@nry+0.1);
+    \foreach \k in \mg@nlist {%
+      \pgfmathsetmacro{\rx}{1.15+1.6*(\k-1)}%
+      \pgfmathsetmacro{\ry}{0.8+0.75*(\k-1)}%
+      \draw[mg/nest\k] (0,0) ellipse (\rx cm and \ry cm);%
+    }%
+    \foreach \k in \mg@nlist {%
+      \pgfmathsetmacro{\rx}{1.15+1.6*(\k-1)}%
+      \pgfmathsetmacro{\ry}{0.8+0.75*(\k-1)}%
+      \pgfmathsetmacro{\rxi}{1.15+1.6*(\k-2)}%
+      \pgfmathsetmacro{\ryi}{0.8+0.75*(\k-2)}%
+      \ifnum\k=1
+        \node[font=\small, text=mgColorPlot2] at (0,0.32) {\csname mg@nl@1\endcsname};
+        \node[font=\small, align=center, text=mgColorTextPrimary] at (0,-0.15) {\csname mg@ni@1\endcsname};
+      \else
+        \node[font=\small, text=mgColorPlot2] at (0,{(\ry+\ryi)/2}) {\csname mg@nl@\k\endcsname};
+        \node[font=\small, align=center, text=mgColorTextPrimary] at ({(\rx+\rxi)/2},0) {\csname mg@ni@\k\endcsname};
+      \fi
+    }%
+    \end{tikzpicture}\par%
+  }
+
+% =============================================================================
+% END OF COMPONENT: nested-sets
+% =============================================================================
+
+% =============================================================================
+% COMPONENT: split-set  (registered — see registry.json)
+% =============================================================================
+%
+% One whole set drawn as a rounded frame, split into two SEPARATE parts that sit
+% side by side and do not touch, e.g. R = Q + irrational numbers. Use it when two
+% sets are disjoint and together make up the whole (nested-sets would put one
+% set around the other, venn would overlap them).
+%
+%   \begin{mgsplit}
+%       \mgsplitset{whole}{<label TeX>}{}                    % the frame; elements unused
+%       \mgsplitset{left}{<label TeX>}{<elements TeX>}
+%       \mgsplitset{right}{<label TeX>}{<elements TeX>}
+%   \end{mgsplit}
+%
+% The left part is teal, the right part a neutral tint, so the two read as
+% different kinds of number. Colours come from Block 3 tokens; change them there.
+
+\tikzset{
+  mg/splitwhole/.style = {fill=mgColorAccent!5, draw=mgColorPlot2, line width=1.8pt, rounded corners=8pt},
+  mg/splitleft/.style  = {fill=mgColorAccent!30, draw=mgColorPlot2, line width=1.8pt},
+  mg/splitright/.style = {fill=mgColorPlot2!12, draw=mgColorPlot2, line width=1.8pt},
+}
+
+\newcommand{\mgsplitset}[3]{% #1 whole|left|right  #2 label  #3 elements
+  \csdef{mg@sl@#1}{#2}\csdef{mg@si@#1}{#3}%
+}
+
+\NewDocumentEnvironment{mgsplit}{}
+  {\par\noindent\begin{tikzpicture}}
+  {%
+    \useasboundingbox (-4.6,-2.2) rectangle (4.6,2.2);
+    \draw[mg/splitwhole] (-4.5,-2.1) rectangle (4.5,2.1);
+    \node[font=\small, text=mgColorPlot2] at (0,1.78) {\csname mg@sl@whole\endcsname};
+    \draw[mg/splitleft]  (-2.15,-0.15) ellipse (1.95cm and 1.3cm);
+    \draw[mg/splitright] ( 2.15,-0.15) ellipse (1.95cm and 1.3cm);
+    \node[font=\small, text=mgColorPlot2] at (-2.15,0.72) {\csname mg@sl@left\endcsname};
+    \node[font=\small, text=mgColorPlot2] at ( 2.15,0.72) {\csname mg@sl@right\endcsname};
+    \node[font=\small, align=center, text=mgColorTextPrimary] at (-2.15,-0.3) {\csname mg@si@left\endcsname};
+    \node[font=\small, align=center, text=mgColorTextPrimary] at ( 2.15,-0.3) {\csname mg@si@right\endcsname};
+    \end{tikzpicture}\par%
+  }
+
+% =============================================================================
+% END OF COMPONENT: split-set
+% =============================================================================

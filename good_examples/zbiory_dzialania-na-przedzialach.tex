@@ -1,0 +1,217 @@
+\documentclass{matgraph}
+
+\hypersetup{
+  pdftitle  = {Działania na przedziałach — MatGraph},
+  pdfsubject = {Zbiory},
+}
+
+\begin{document}
+
+\mgchapter{Działania na przedziałach}
+
+\section{Teoria}
+
+\begin{definition}[Przedział liczbowy]
+Przedział liczbowy to zbiór wszystkich liczb rzeczywistych spełniających pewien warunek nierówności. Wyróżniamy następujące rodzaje przedziałów:
+\begin{itemize}
+  \item \textbf{Przedział ograniczony:}
+    \begin{itemize}
+      \item $\langle a, b \rangle = \{x \in \mathbb{R} : a \leq x \leq b\}$ — obustronnie domknięty,
+      \item $(a, b) = \{x \in \mathbb{R} : a < x < b\}$ — obustronnie otwarty,
+      \item $\langle a, b) = \{x \in \mathbb{R} : a \leq x < b\}$ — lewostronnie domknięty,
+      \item $(a, b\rangle = \{x \in \mathbb{R} : a < x \leq b\}$ — prawostronnie domknięty.
+    \end{itemize}
+  \item \textbf{Przedział nieograniczony:}
+    \begin{itemize}
+      \item $\langle a, +\infty) = \{x \in \mathbb{R} : x \geq a\}$,
+      \item $(a, +\infty) = \{x \in \mathbb{R} : x > a\}$,
+      \item $(-\infty, b\rangle = \{x \in \mathbb{R} : x \leq b\}$,
+      \item $(-\infty, b) = \{x \in \mathbb{R} : x < b\}$,
+      \item $(-\infty, +\infty) = \mathbb{R}$.
+    \end{itemize}
+\end{itemize}
+Na osi liczbowej koniec domknięty zaznaczamy \textbf{wypełnionym} kółkiem~$\bullet$, a koniec otwarty — \textbf{pustym} kółkiem~$\circ$.
+\end{definition}
+
+\begin{definition}[Suma przedziałów]
+Suma dwóch przedziałów $A$ i $B$ to zbiór $A \cup B$ zawierający wszystkie elementy należące do $A$ lub do $B$ (lub do obu). Jeśli przedziały \textbf{nachodzą na siebie} lub są \textbf{sąsiednie} (mają wspólny koniec), wynik jest jednym przedziałem. Jeśli są \textbf{rozłączne i niesąsiednie}, sumy nie da się zapisać jako jednego przedziału.
+\end{definition}
+
+\begin{definition}[Część wspólna przedziałów]
+Część wspólna dwóch przedziałów $A$ i $B$ to zbiór $A \cap B$ zawierający wszystkie elementy należące jednocześnie do $A$ i do $B$. Jeśli przedziały nie mają żadnych wspólnych punktów, to $A \cap B = \emptyset$.
+\end{definition}
+
+\begin{definition}[Różnica przedziałów]
+Różnica przedziałów $A \setminus B$ to zbiór wszystkich elementów należących do $A$, które \textbf{nie należą} do $B$. Wynikiem może być przedział, suma dwóch przedziałów lub zbiór pusty.
+\end{definition}
+
+\begin{theorem}[Zasady wyznaczania końców wynikowego przedziału]
+Przy działaniach na przedziałach końcowość punktu granicznego w wynikowym zbiorze ustala się następująco:
+\begin{itemize}
+  \item \textbf{Suma} $A \cup B$: punkt graniczny należy do sumy, jeśli należy \textbf{do co najmniej jednego} z przedziałów.
+  \item \textbf{Część wspólna} $A \cap B$: punkt graniczny należy do części wspólnej, jeśli należy \textbf{do obu} przedziałów.
+  \item \textbf{Różnica} $A \setminus B$: punkt graniczny należy do różnicy, jeśli należy do $A$ \textbf{i nie należy} do $B$.
+\end{itemize}
+\end{theorem}
+
+\begin{tip}[Jak rysować?]
+Przy wyznaczaniu działań na przedziałach warto narysować oś liczbową i zaznaczyć oba przedziały na różnych wysokościach. Dzięki temu łatwo odczytać wynik „na oko", a dopiero potem zapisać go formalnie.
+\end{tip}
+
+\section{Przykłady}
+
+\subsection{Wyznaczanie sumy przedziałów}
+
+\begin{problem}[Poziom podstawowy]
+Wyznacz sumę przedziałów $A = \langle -2, 3 \rangle$ i $B = (1, 6)$.
+
+\begin{solution}
+\textbf{Krok 1. Narysujemy oba przedziały na osi liczbowej.}
+
+\begin{plot}[{Suma przedziałów $A = \langle -2, 3 \rangle$ i $B = (1, 6)$}]
+\begin{tikzpicture}
+  % axis
+  \draw[mg/geoline, ->] (-3.5,0) -- (7.5,0) node[right, mg/geolabel] {$x$};
+  % ticks
+  \foreach \x in {-3,-2,-1,0,1,2,3,4,5,6,7} {
+    \draw[mg/geoline] (\x,0.07) -- (\x,-0.07) node[below, font=\small] {\x};
+  }
+  % A at y=0.45
+  \draw[mgColorPlot2, line width=2pt] (-2,0.45) -- (3,0.45);
+  \filldraw[mgColorPlot2] (-2,0.45) circle (3pt);
+  \filldraw[mgColorPlot2]  (3,0.45) circle (3pt);
+  \node[right, font=\small, text=mgColorPlot2] at (3.1,0.45) {$A$};
+  % B at y=0.85
+  \draw[mgColorPlot3, line width=2pt] (1,0.85) -- (6,0.85);
+  \draw[mgColorPlot3, line width=1.5pt] (1,0.85) circle (3pt); \fill[white] (1,0.85) circle (2.3pt);
+  \draw[mgColorPlot3, line width=1.5pt] (6,0.85) circle (3pt); \fill[white] (6,0.85) circle (2.3pt);
+  \node[right, font=\small, text=mgColorPlot3] at (6.1,0.85) {$B$};
+  % result at y=1.30
+  \draw[mgColorPlot1, line width=2pt] (-2,1.30) -- (6,1.30);
+  \filldraw[mgColorPlot1] (-2,1.30) circle (3pt);
+  \draw[mgColorPlot1, line width=1.5pt] (6,1.30) circle (3pt); \fill[white] (6,1.30) circle (2.3pt);
+  \node[right, font=\small, text=mgColorPlot1] at (6.1,1.30) {$A \cup B$};
+\end{tikzpicture}
+\end{plot}
+
+\textbf{Krok 2. Ustalamy granice wynikowego przedziału.}
+
+Przedziały $A$ i $B$ nakładają się (mają wspólny odcinek $(1, 3\rangle$), więc ich suma jest jednym przedziałem.
+\begin{itemize}
+  \item Lewy koniec: $-2$ pochodzi z $A$, gdzie jest \textbf{domknięty} $\Rightarrow$ zaliczamy punkt $-2$.
+  \item Prawy koniec: $6$ pochodzi z $B$, gdzie jest \textbf{otwarty} $\Rightarrow$ nie zaliczamy punktu $6$.
+\end{itemize}
+
+\textbf{Krok 3. Zapisujemy wynik.}
+\[
+  A \cup B = \langle -2, 6 )
+\]
+\end{solution}
+\end{problem}
+
+\subsection{Wyznaczanie różnicy przedziałów}
+
+\begin{problem}[Poziom podstawowy]
+Wyznacz różnicę $A \setminus B$, gdzie $A = \langle -1, 5 \rangle$ i $B = \langle 2, 4)$.
+
+\begin{solution}
+\textbf{Krok 1. Narysujemy oba przedziały na osi liczbowej.}
+
+\begin{plot}[{Różnica przedziałów $A \setminus B$, gdzie $A = \langle -1, 5 \rangle$, $B = \langle 2, 4)$}]
+\begin{tikzpicture}
+  % axis
+  \draw[mg/geoline, ->] (-2.5,0) -- (7.0,0) node[right, mg/geolabel] {$x$};
+  % ticks
+  \foreach \x in {-2,-1,0,1,2,3,4,5,6} {
+    \draw[mg/geoline] (\x,0.07) -- (\x,-0.07) node[below, font=\small] {\x};
+  }
+  % A at y=0.45
+  \draw[mgColorPlot2, line width=2pt] (-1,0.45) -- (5,0.45);
+  \filldraw[mgColorPlot2] (-1,0.45) circle (3pt);
+  \filldraw[mgColorPlot2]  (5,0.45) circle (3pt);
+  \node[right, font=\small, text=mgColorPlot2] at (5.1,0.45) {$A$};
+  % B at y=0.85
+  \draw[mgColorPlot3, line width=2pt] (2,0.85) -- (4,0.85);
+  \filldraw[mgColorPlot3] (2,0.85) circle (3pt);
+  \draw[mgColorPlot3, line width=1.5pt] (4,0.85) circle (3pt); \fill[white] (4,0.85) circle (2.3pt);
+  \node[right, font=\small, text=mgColorPlot3] at (4.1,0.85) {$B$};
+  % result: two pieces at y=1.30
+  % piece 1: [-1, 2)
+  \draw[mgColorPlot1, line width=2pt] (-1,1.30) -- (2,1.30);
+  \filldraw[mgColorPlot1] (-1,1.30) circle (3pt);
+  \draw[mgColorPlot1, line width=1.5pt] (2,1.30) circle (3pt); \fill[white] (2,1.30) circle (2.3pt);
+  % piece 2: [4, 5]
+  \draw[mgColorPlot1, line width=2pt] (4,1.30) -- (5,1.30);
+  \filldraw[mgColorPlot1] (4,1.30) circle (3pt);
+  \filldraw[mgColorPlot1] (5,1.30) circle (3pt);
+  \node[right, font=\small, text=mgColorPlot1] at (5.1,1.30) {$A \setminus B$};
+\end{tikzpicture}
+\end{plot}
+
+\textbf{Krok 2. Usuwamy z $A$ tę część, którą pokrywa $B$.}
+
+$B = \langle 2, 4)$ leży wewnątrz $A = \langle -1, 5\rangle$, więc po usunięciu $B$ pozostają dwa odcinki:
+\begin{itemize}
+  \item Od $-1$ do $2$: lewy koniec $-1$ jest domknięty (pochodzi z $A$); prawy koniec $2$ należy do $B$, więc \textbf{nie należy} do różnicy $\Rightarrow$ otwarty.
+        Daje przedział $\langle -1, 2)$.
+  \item Od $4$ do $5$: lewy koniec $4$ nie należy do $B$ (bo $B$ jest otwarty od prawej), więc \textbf{należy} do różnicy $\Rightarrow$ domknięty; prawy koniec $5$ pochodzi z $A$, gdzie jest domknięty $\Rightarrow$ domknięty.
+        Daje przedział $\langle 4, 5\rangle$.
+\end{itemize}
+
+\textbf{Krok 3. Zapisujemy wynik.}
+\[
+  A \setminus B = \langle -1, 2) \cup \langle 4, 5\rangle
+\]
+\end{solution}
+\end{problem}
+
+\subsection{Wyznaczanie części wspólnej przedziałów}
+
+\begin{problem}[Poziom podstawowy]
+Wyznacz część wspólną przedziałów $A = (-3, 4\rangle$ i $B = \langle 1, 7)$.
+
+\begin{solution}
+\textbf{Krok 1. Narysujemy oba przedziały na osi liczbowej.}
+
+\begin{plot}[{Część wspólna przedziałów $A = (-3, 4\rangle$ i $B = \langle 1, 7)$}]
+\begin{tikzpicture}
+  % axis
+  \draw[mg/geoline, ->] (-4.0,0) -- (8.5,0) node[right, mg/geolabel] {$x$};
+  % ticks
+  \foreach \x in {-3,-2,-1,0,1,2,3,4,5,6,7,8} {
+    \draw[mg/geoline] (\x,0.07) -- (\x,-0.07) node[below, font=\small] {\x};
+  }
+  % A at y=0.45
+  \draw[mgColorPlot2, line width=2pt] (-3,0.45) -- (4,0.45);
+  \draw[mgColorPlot2, line width=1.5pt] (-3,0.45) circle (3pt); \fill[white] (-3,0.45) circle (2.3pt);
+  \filldraw[mgColorPlot2] (4,0.45) circle (3pt);
+  \node[right, font=\small, text=mgColorPlot2] at (4.1,0.45) {$A$};
+  % B at y=0.85
+  \draw[mgColorPlot3, line width=2pt] (1,0.85) -- (7,0.85);
+  \filldraw[mgColorPlot3] (1,0.85) circle (3pt);
+  \draw[mgColorPlot3, line width=1.5pt] (7,0.85) circle (3pt); \fill[white] (7,0.85) circle (2.3pt);
+  \node[right, font=\small, text=mgColorPlot3] at (7.1,0.85) {$B$};
+  % result at y=1.30
+  \draw[mgColorPlot1, line width=2pt] (1,1.30) -- (4,1.30);
+  \filldraw[mgColorPlot1] (1,1.30) circle (3pt);
+  \filldraw[mgColorPlot1] (4,1.30) circle (3pt);
+  \node[right, font=\small, text=mgColorPlot1] at (4.1,1.30) {$A \cap B$};
+\end{tikzpicture}
+\end{plot}
+
+\textbf{Krok 2. Wyznaczamy granice części wspólnej.}
+
+Część wspólna zaczyna się tam, gdzie zaczyna się \textbf{późniejszy} przedział, a kończy się tam, gdzie kończy się \textbf{wcześniejszy}.
+\begin{itemize}
+  \item Lewy koniec: $\max(-3,\, 1) = 1$. Punkt $1$ należy do $B$ (domknięty) i do $A$ (bo $1 \in (-3,4\rangle$). Oba warunki spełnione $\Rightarrow$ punkt $1$ \textbf{należy} do $A \cap B$ $\Rightarrow$ koniec domknięty.
+  \item Prawy koniec: $\min(4,\, 7) = 4$. Punkt $4$ należy do $A$ (domknięty) i do $B$ (bo $4 \in \langle 1, 7)$). Oba warunki spełnione $\Rightarrow$ punkt $4$ \textbf{należy} do $A \cap B$ $\Rightarrow$ koniec domknięty.
+\end{itemize}
+
+\textbf{Krok 3. Zapisujemy wynik.}
+\[
+  A \cap B = \langle 1, 4\rangle
+\]
+\end{solution}
+\end{problem}
+
+\end{document}

@@ -1,0 +1,283 @@
+\section{Jak rozkładać liczbę na czynniki pierwsze}
+
+\textbf{Trzy osoby, jedna liczba.} Ania, Bartek i Celina dostali tę samą liczbę $231$ i każde zaczęło ją rozbierać na mniejsze części po swojemu. Ania zauważyła, że $231 = 3 \cdot 77$, Bartek, że $231 = 21 \cdot 11$, a Celina, że $231 = 7 \cdot 33$. Każdą liczbę, którą da się jeszcze rozbić, rozbijali dalej. Liczby, których rozbić się już nie da, wzięli w ramkę.
+\[
+  \begin{array}{cccc}
+    & 231 & & \\
+    \swarrow & & \searrow & \\
+    \boxed{3} & & 77 & \\
+    & \swarrow & & \searrow \\
+    & \boxed{7} & & \boxed{11} \\[4pt]
+    \multicolumn{4}{c}{\text{Ania}}
+  \end{array}
+  \qquad\qquad
+  \begin{array}{cccc}
+    & & 231 & \\
+    & \swarrow & & \searrow \\
+    & 21 & & \boxed{11} \\
+    \swarrow & & \searrow & \\
+    \boxed{3} & & \boxed{7} & \\[4pt]
+    \multicolumn{4}{c}{\text{Bartek}}
+  \end{array}
+  \qquad\qquad
+  \begin{array}{cccc}
+    & 231 & & \\
+    \swarrow & & \searrow & \\
+    \boxed{7} & & 33 & \\
+    & \swarrow & & \searrow \\
+    & \boxed{3} & & \boxed{11} \\[4pt]
+    \multicolumn{4}{c}{\text{Celina}}
+  \end{array}
+\]
+Trzy różne drzewka, a w ramkach za każdym razem stoją te same liczby: $3$, $7$ i $11$. To nie przypadek. W ramkach lądują \textbf{liczby pierwsze}, czyli liczby mające dokładnie dwa dzielniki naturalne: $1$ i samą siebie ($2, 3, 5, 7, 11, 13, 17, 19, \dots$). Są jak cegiełki: każdą liczbę naturalną większą od $1$ da się z nich zbudować mnożeniem i zawsze z tego samego zestawu cegiełek.
+
+\begin{definition}[Rozkład na czynniki pierwsze]
+\textbf{Rozłożyć liczbę na czynniki pierwsze} to zapisać ją jako iloczyn samych liczb pierwszych, np. $231 = 3 \cdot 7 \cdot 11$.
+
+Gdy ten sam czynnik powtarza się kilka razy, zbieramy go w potęgę (\textbf{zapis potęgowy}). Na przykład $316 = 2 \cdot 2 \cdot 79$, więc
+\[
+  316 = \underbrace{2 \cdot 2}_{2^2} \cdot 79 = 2^2 \cdot 79 .
+\]
+Wykładnik mówi, ile razy dany czynnik pierwszy występuje w rozkładzie: $2^2$ oznacza, że dwójka jest dwa razy, a $79$ (czyli $79^1$) występuje raz.
+\end{definition}
+
+\begin{theorem}[Rozkład jest tylko jeden]
+Każdą liczbę naturalną większą od $1$ można rozłożyć na czynniki pierwsze. Ten rozkład jest \textbf{jedyny}: dwa rozkłady tej samej liczby mogą się różnić co najwyżej kolejnością czynników.
+\end{theorem}
+
+Dlatego Ania, Bartek i Celina musieli dojść do tego samego wyniku, a w zadaniu „rozłóż na czynniki pierwsze” jest tylko jedna poprawna odpowiedź. Dwie rzeczy warto zapamiętać od razu:
+\begin{itemize}
+  \item liczba $1$ \textbf{nie jest} liczbą pierwszą, więc nigdy nie wpisujemy jej do rozkładu;
+  \item jeśli liczba sama jest pierwsza, jej rozkład to ona sama, np. rozkład liczby $277$ to po prostu $277$.
+\end{itemize}
+
+\subsection{Metoda: zawsze odcinaj najmniejszą liczbę pierwszą}
+
+Drzewko pozwala zacząć od dowolnego iloczynu, ale przy większych liczbach łatwo zgubić gałąź. Zróbmy więc jedną zasadę: \textbf{w każdym kroku odcinamy najmniejszą liczbę pierwszą, która dzieli}. Wtedy drzewko rośnie zawsze w prawo i można je „wyprostować” w \textbf{drabinkę}. Oto liczba $316$ zapisana na oba sposoby:
+\[
+  \begin{array}{cccc}
+    & 316 & & \\
+    \swarrow & & \searrow & \\
+    \boxed{2} & & 158 & \\
+    & \swarrow & & \searrow \\
+    & \boxed{2} & & \boxed{79}
+  \end{array}
+  \qquad\Longrightarrow\qquad
+  \begin{array}{r|l}
+    316 & 2 \\
+    158 & 2 \\
+     79 & 79 \\
+      1 &
+  \end{array}
+\]
+Lewa kolumna drabinki to kolejne gałęzie drzewka, prawa kolumna to liczby w ramkach. Jak budować drabinkę:
+\begin{enumerate}
+  \item Po lewej stronie pionowej kreski wpisujemy liczbę.
+  \item Sprawdzamy po kolei liczby pierwsze $2, 3, 5, 7, 11, 13, 17, \dots$ i bierzemy \textbf{pierwszą, która dzieli}. Wpisujemy ją po prawej, a wynik dzielenia pod liczbą.
+  \item Z wynikiem robimy to samo. \textbf{Zostajemy przy tej samej liczbie pierwszej, dopóki dzieli}; dopiero gdy przestaje, idziemy do następnej. Do mniejszych liczb pierwszych nie wracamy: skoro nie dzieliły wcześniej, nie podzielą i teraz.
+  \item Kończymy, gdy po lewej stronie zostanie $1$. Rozkład to iloczyn prawej kolumny.
+\end{enumerate}
+Przy szukaniu dzielnika pomagają cechy podzielności: przez $2$, gdy ostatnia cyfra jest parzysta; przez $3$, gdy suma cyfr dzieli się przez $3$; przez $5$, gdy ostatnia cyfra to $0$ lub $5$. Przez $7$, $11$, $13$, \dots{} po prostu próbujemy dzielić.
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Rozłóż liczbę $2376$ na czynniki pierwsze. Wynik zapisz w postaci potęgowej.
+
+\begin{solution}
+\textbf{Krok 1. Drabinka z uzasadnieniem każdego szczebla.} Obok każdego dzielenia piszemy, skąd wiemy, że ono się udaje.
+\[
+  \begin{array}{r|l@{\qquad}l}
+    2376 & 2  & \text{ostatnia cyfra } 6 \text{ jest parzysta} \\
+    1188 & 2  & \text{ostatnia cyfra } 8 \text{, nadal parzysta} \\
+     594 & 2  & \text{ostatnia cyfra } 4 \text{, nadal parzysta} \\
+     297 & 3  & \text{nieparzysta; suma cyfr } 2+9+7=18 \\
+      99 & 3  & \text{suma cyfr } 9+9=18 \\
+      33 & 3  & \text{suma cyfr } 3+3=6 \\
+      11 & 11 & \text{liczba pierwsza} \\
+       1 &    & \text{koniec}
+  \end{array}
+\]
+Teraz to samo słowami, szczebel po szczeblu:
+\begin{itemize}
+  \item $2376$ kończy się cyfrą $6$, więc dzieli się przez $2$ (najmniejszą liczbę pierwszą): $2376 : 2 = 1188$.
+  \item Zostajemy przy dwójce, bo $1188$ też jest parzysta: $1188 : 2 = 594$. I jeszcze raz, bo $594$ kończy się na $4$: $594 : 2 = 297$.
+  \item $297$ kończy się cyfrą $7$, jest nieparzysta, więc dwójka już nie dzieli. Przechodzimy do następnej liczby pierwszej, czyli $3$. Suma cyfr $2 + 9 + 7 = 18$ dzieli się przez $3$, więc $297 : 3 = 99$.
+  \item Zostajemy przy trójce: suma cyfr $99$ to $18$, więc $99 : 3 = 33$; suma cyfr $33$ to $6$, więc $33 : 3 = 11$.
+  \item $11$ to liczba pierwsza, więc dzielimy ją przez nią samą: $11 : 11 = 1$. Po lewej została $1$, więc kończymy.
+\end{itemize}
+
+\textbf{Krok 2. Zbieramy prawą kolumnę w potęgi.}
+\[
+  2376 = \underbrace{2 \cdot 2 \cdot 2}_{2^3} \cdot \underbrace{3 \cdot 3 \cdot 3}_{3^3} \cdot 11 = 2^3 \cdot 3^3 \cdot 11 .
+\]
+Dwójka występuje trzy razy, trójka trzy razy, jedenastka raz.
+
+\textbf{Sprawdzenie:} $8 \cdot 27 \cdot 11 = 216 \cdot 11 = 2376$.
+\end{solution}
+\end{problem}
+
+Nie zawsze cechy podzielności od razu podpowiadają dzielnik. Wtedy po prostu dzielimy przez kolejne liczby pierwsze, aż któraś podzieli bez reszty.
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Rozłóż liczbę $2618$ na czynniki pierwsze.
+
+\begin{solution}
+\[
+  \begin{array}{r|l}
+    2618 & 2 \\
+    1309 & 7 \\
+     187 & 11 \\
+      17 & 17 \\
+       1 &
+  \end{array}
+\]
+\begin{itemize}
+  \item $2618$ kończy się cyfrą $8$, jest parzysta: $2618 : 2 = 1309$.
+  \item $1309$ kończy się cyfrą $9$, więc dwójka już nie dzieli. Trójka też nie: suma cyfr $1 + 3 + 0 + 9 = 13$ nie dzieli się przez $3$. Piątka nie, bo ostatnia cyfra to nie $0$ ani $5$. Próbujemy $7$: $7 \cdot 187 = 1309$, więc $1309 : 7 = 187$.
+  \item Czy $7$ dzieli jeszcze $187$? $7 \cdot 26 = 182$, reszta $5$, więc nie. Przechodzimy do $11$: $11 \cdot 17 = 187$, więc $187 : 11 = 17$.
+  \item $17$ jest liczbą pierwszą: $17 : 17 = 1$. Koniec.
+\end{itemize}
+Żaden czynnik się nie powtarza, więc nie ma czego zbierać w potęgi:
+\[
+  2618 = 2 \cdot 7 \cdot 11 \cdot 17 .
+\]
+\textbf{Sprawdzenie:} $2 \cdot 7 = 14$, $14 \cdot 11 = 154$, $154 \cdot 17 = 2618$.
+\end{solution}
+\end{problem}
+
+\subsection{Typowe błędy i jak je wyłapać}
+
+\begin{tip}[Cztery pytania kontrolne]
+Gotowy rozkład warto przepuścić przez cztery pytania. Przykłady dotyczą liczby $316 = 2^2 \cdot 79$ oraz $238$.
+\begin{enumerate}
+  \item \textbf{Czy nie ma jedynki?} $1 \cdot 2^2 \cdot 79$ to nie jest rozkład, bo $1$ nie jest liczbą pierwszą.
+  \item \textbf{Czy każdy czynnik jest pierwszy?} $316 = 4 \cdot 79$ to prawdziwa równość, ale nie rozkład: $4 = 2 \cdot 2$ trzeba rozbić dalej. Podobnie $238 = 2 \cdot 119$ wygląda na gotowe, a przecież $119 = 7 \cdot 17$, więc $238 = 2 \cdot 7 \cdot 17$.
+  \item \textbf{Czy nic nie zginęło?} Wymnóż odpowiedź: $2 \cdot 79 = 158$, a nie $316$, czyli zgubiono drugą dwójkę.
+  \item \textbf{Czy liczba nie jest sama pierwsza?} Jeśli żadna liczba pierwsza jej nie dzieli, nie szukaj na siłę: rozkład liczby pierwszej to ona sama.
+\end{enumerate}
+\end{tip}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Rozkładem liczby $588$ na czynniki pierwsze jest
+\begin{center}
+A.~$2 \cdot 6 \cdot 7^2$ \qquad
+B.~$2^2 \cdot 3 \cdot 7^2$ \qquad
+C.~$2^2 \cdot 3 \cdot 7$ \qquad
+D.~$1 \cdot 2^2 \cdot 3 \cdot 7^2$
+\end{center}
+
+\begin{solution}
+\textbf{Krok 1. Rozkładamy sami.}
+\[
+  \begin{array}{r|l}
+    588 & 2 \\
+    294 & 2 \\
+    147 & 3 \\
+     49 & 7 \\
+      7 & 7 \\
+      1 &
+  \end{array}
+\]
+$588$ i $294$ są parzyste, więc dwa razy dzielimy przez $2$. $147$ jest nieparzysta, ale suma cyfr $1 + 4 + 7 = 12$ dzieli się przez $3$: $147 : 3 = 49$. Suma cyfr $49$ to $13$, więc trójka już nie dzieli; piątka też nie (ostatnia cyfra $9$). $49 = 7 \cdot 7$, więc dwa razy dzielimy przez $7$ i zostaje $1$.
+\[
+  588 = \underbrace{2 \cdot 2}_{2^2} \cdot 3 \cdot \underbrace{7 \cdot 7}_{7^2} = 2^2 \cdot 3 \cdot 7^2 .
+\]
+
+\textbf{Krok 2. Sprawdzamy, co jest nie tak z pozostałymi.}
+\begin{itemize}
+  \item A. $2 \cdot 6 \cdot 49 = 588$, ale $6$ nie jest liczbą pierwszą (pytanie 2).
+  \item C. $4 \cdot 3 \cdot 7 = 84 \ne 588$, zgubiona jedna siódemka (pytanie 3).
+  \item D. Iloczyn się zgadza, ale w rozkładzie nie może być jedynki (pytanie 1).
+\end{itemize}
+\textbf{Odpowiedź: B.}
+\end{solution}
+\end{problem}
+
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Liczbą pierwszą jest
+\begin{center}
+A.~$231$ \qquad
+B.~$319$ \qquad
+C.~$277$ \qquad
+D.~$238$
+\end{center}
+
+\begin{solution}
+Najszybciej jest \textbf{odrzucić liczby złożone}: przy każdej wystarczy znaleźć jeden dzielnik inny niż $1$ i ona sama.
+\begin{itemize}
+  \item A. $231$: suma cyfr $2 + 3 + 1 = 6$, dzieli się przez $3$, więc $231 = 3 \cdot 7 \cdot 11$.
+  \item B. $319$: nie dzieli się przez $2$, $3$ (suma cyfr $13$), $5$ ani $7$ ($7 \cdot 45 = 315$, reszta $4$), ale $11 \cdot 29 = 319$, więc $319 = 11 \cdot 29$.
+  \item D. $238$: ostatnia cyfra $8$, parzysta, więc $238 = 2 \cdot 7 \cdot 17$.
+\end{itemize}
+Zostaje $277$. Dla pewności: $277$ nie dzieli się przez $2$, $3$ (suma cyfr $16$), $5$, $7$, $11$ ani $13$. Następna liczba pierwsza to $17$. Gdyby $277$ była iloczynem dwóch liczb, z których żadna nie jest mniejsza od $17$, ten iloczyn wynosiłby co najmniej $17 \cdot 17 = 289$, czyli za dużo. A dzielników mniejszych od $17$ już nie ma. Zatem $277$ jest liczbą pierwszą, a jej rozkład to po prostu $277$.
+
+Pułapką jest $319$: cechy podzielności przez $2$, $3$ i $5$ nic nie pokazują i łatwo uznać ją za pierwszą.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+\subsection{Gdy liczba jest podana jako iloczyn lub potęga}
+
+Nie wymnażamy! Każdy czynnik rozkładamy osobno, potęgę rozpisujemy jako powtórzone mnożenie, a na końcu zbieramy jednakowe liczby pierwsze. Na przykład $12 = 2 \cdot 2 \cdot 3$, więc
+\[
+  12^3 = \underbrace{(2 \cdot 2 \cdot 3)}_{12} \cdot \underbrace{(2 \cdot 2 \cdot 3)}_{12} \cdot \underbrace{(2 \cdot 2 \cdot 3)}_{12}
+       = \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{2^6} \cdot \underbrace{3 \cdot 3 \cdot 3}_{3^3} = 2^6 \cdot 3^3 .
+\]
+Każda z trzech dwunastek wnosi dwie dwójki, więc dwójek jest $3 \cdot 2 = 6$.
+
+% answers: ex5
+\begin{problem}[Poziom podstawowy]
+Rozkładem liczby $12^3 \cdot 15$ na czynniki pierwsze jest
+\begin{center}
+A.~$2^5 \cdot 3^4 \cdot 5$ \qquad
+B.~$2^6 \cdot 3^3 \cdot 5$ \qquad
+C.~$2^6 \cdot 3^4 \cdot 5$ \qquad
+D.~$2^6 \cdot 3^3 \cdot 15$
+\end{center}
+
+\begin{solution}
+\textbf{Krok 1. Rozkładamy podstawy.} $12 = 2^2 \cdot 3$ oraz $15 = 3 \cdot 5$.
+
+\textbf{Krok 2. Potęga.} Jak wyżej: $12^3 = 2^6 \cdot 3^3$.
+
+\textbf{Krok 3. Dokładamy $15 = 3 \cdot 5$.} Trójka z liczby $15$ dołącza do trzech trójek z $12^3$:
+\[
+  12^3 \cdot 15 = 2^6 \cdot \underbrace{3 \cdot 3 \cdot 3 \cdot 3}_{3^4} \cdot 5 = 2^6 \cdot 3^4 \cdot 5 .
+\]
+Pozostałe odpowiedzi to typowe potknięcia: w A dodano wykładniki $2 + 3 = 5$ zamiast je pomnożyć, w B zgubiono trójkę z liczby $15$, a w D zostawiono złożony czynnik $15$.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+% answers: ex6
+\begin{problem}[Poziom podstawowy]
+Uzupełnij brakujący wykładnik w rozkładzie na czynniki pierwsze:
+\[
+  4400 = 2^{\mdlgwhtsquare} \cdot 5^2 \cdot 11 .
+\]
+
+\begin{solution}
+\textbf{Sposób 1. Dzielimy przez to, co znamy.} Znane czynniki to $5^2 \cdot 11 = 25 \cdot 11 = 275$. Dzielimy: $4400 : 275 = 16$. Zostało $16 = 2 \cdot 2 \cdot 2 \cdot 2 = 2^4$, czyli dwójka występuje cztery razy.
+
+\textbf{Sposób 2. Liczymy dwójki w drabince.} Dzielimy przez $2$, dopóki się da:
+\[
+  \begin{array}{r|l}
+    4400 & 2 \\
+    2200 & 2 \\
+    1100 & 2 \\
+     550 & 2 \\
+     275 &
+  \end{array}
+\]
+Liczby $4400$, $2200$, $1100$ i $550$ kończą się zerem, więc są parzyste. $275$ kończy się piątką, jest nieparzysta, więc dwójek już nie ma: naliczyliśmy ich cztery. (Dalej $275 : 5 = 55$, $55 : 5 = 11$, co zgadza się z $5^2 \cdot 11$ z treści.)
+\[
+  4400 = \underbrace{2 \cdot 2 \cdot 2 \cdot 2}_{2^4} \cdot 5^2 \cdot 11 = 2^4 \cdot 5^2 \cdot 11 .
+\]
+\textbf{Odpowiedź:} w miejsce kratki wpisujemy $4$.
+\end{solution}
+\end{problem}

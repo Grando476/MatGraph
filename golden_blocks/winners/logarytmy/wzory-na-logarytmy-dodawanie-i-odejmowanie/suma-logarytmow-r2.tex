@@ -1,0 +1,58 @@
+\section{Suma logarytmów}
+
+Najpierw poznamy wzór na sumę logarytmów, a potem użyjemy go na liczbach. Wzór dotyczy logarytmów o \textbf{tej samej podstawie} i zamienia ich sumę na jeden logarytm.
+
+\begin{theorem}[Suma logarytmów]
+Dla $a > 0$, $a \ne 1$ oraz $x > 0$, $y > 0$:
+\[
+  \log_a x + \log_a y = \log_a (x \cdot y) .
+\]
+Suma logarytmów o tej samej podstawie jest logarytmem \textbf{iloczynu} liczb logarytmowanych.
+\end{theorem}
+
+Teraz liczby. Weźmy podstawę $2$ oraz liczby $4$ i $8$. Każdy z trzech logarytmów obliczamy z definicji, pytając: do jakiej potęgi trzeba podnieść $2$?
+\[
+  \log_2 4 = 2, \qquad \log_2 8 = 3, \qquad \log_2 32 = 5 .
+\]
+Suma logarytmów to $2 + 3 = 5$. Iloczyn liczb to $4 \cdot 8 = 32$, a jego logarytm to także $5$:
+\[
+  \log_2 4 + \log_2 8 = 2 + 3 = 5 = \log_2 \underbrace{(4 \cdot 8)}_{32} .
+\]
+Wykładniki się dodają, bo mnożenie potęg tej samej liczby dodaje wykładniki: $2^2 \cdot 2^3 = 2^{2+3} = 2^5$. Wzór na sumę logarytmów to ta sama zasada zapisana w innej formie.
+
+Drugi przykład, z inną podstawą:
+\[
+  \log_5 25 + \log_5 125 = 2 + 3 = 5 = \log_5 3125 ,
+  \qquad \text{bo } 25 \cdot 125 = 3125 = 5^5 .
+\]
+
+\begin{method}[Jak zastosować wzór]
+\begin{enumerate}
+  \item Sprawdź, czy oba logarytmy mają \textbf{tę samą podstawę}. Jeśli nie, wzoru jeszcze nie stosuj.
+  \item Zapisz jeden logarytm o tej podstawie, a pod nim \textbf{pomnóż} liczby logarytmowane.
+\end{enumerate}
+\end{method}
+
+\subsection{Logarytm sumy to nie suma logarytmów}
+
+Wzór łączy sumę \emph{logarytmów} z logarytmem \emph{iloczynu}. Kuszące jest przepisanie go na dodawanie liczb pod logarytmem, czyli $\log_a (x + y) = \log_a x + \log_a y$. To jest \textbf{nieprawda}. Sprawdźmy na tych samych liczbach, $x = 4$ i $y = 8$:
+\[
+  \log_2 (4 + 8) = \log_2 12 ,
+  \qquad
+  \log_2 4 + \log_2 8 = 5 .
+\]
+Ponieważ $2^3 = 8 < 12 < 16 = 2^4$, to $\log_2 12$ leży między $3$ a $4$, więc nie jest równy $5$. Zatem
+\[
+  \log_2 (4 + 8) \ne \log_2 4 + \log_2 8 .
+\]
+Pod logarytmem liczby się \textbf{mnoży}, a nie dodaje.
+
+\subsection{Wzór działa tylko dla tej samej podstawy}
+
+Wzór mówi o \textbf{jednej} podstawie $a$. Przy różnych podstawach nie wolno łączyć logarytmów w jeden. Sprawdźmy:
+\[
+  \log_2 8 + \log_3 9 = 3 + 2 = 5 ,
+  \qquad
+  \text{a } \log_2 72 \ne 5 ,
+\]
+bo $2^5 = 32 \ne 72$. Zatem $\log_2 8 + \log_3 9 \ne \log (8 \cdot 9)$ dla żadnej z tych podstaw. Warunki, przy których wzór ma sens, i dalsze obliczenia omawiamy w następnych częściach.

@@ -1,0 +1,83 @@
+{
+  "$schema_note": "Author→developer demand queue for diagram components (docs/diagram-library.md). The /author-subtemat session APPENDS a request (status 'open') when a subtemat needs a shape not in vendor/matgraph/registry.json, then stops. A Develop session builds the component (seed → register → golden) and closes the request: status 'done' + resolution.component = the registry id it became, or 'rejected' + resolution.reason. Required fields per request: id (unique, req-NNN), date (YYYY-MM-DD), requested_by (subtemat stem or series entry), title, needs (what the diagram must show, prose), example (a concrete instance from the exercise at hand); optional: suggested_params. Validated by src/mathpdf/qa/diagram_requests.py; list open ones with scripts/diagram_requests.py.",
+  "requests": [
+    {
+      "id": "req-001",
+      "date": "2026-07-12",
+      "requested_by": "input/funkcja_liniowa_series.json — subtemat „Wykres funkcji liniowej”",
+      "title": "Linear function graph (line on a coordinate plane)",
+      "needs": "Draw y = ax + b on a centred coordinate plane in the minimalist house style: the line plus teal dots at the key points (axis intersections, optionally a marked lattice point); numbers live in the caption and axis ticks, no grid, no in-plot labels. Same discipline as mgparabola.",
+      "example": "f(x) = 2x - 6: line through (3, 0) and (0, -6), both points marked; caption states the intersections.",
+      "suggested_params": "component like \\mglinegraph{xmin}{xmax}{ymin}{ymax} + \\mgline{a}{b} (mg/plot1) + reuse \\mgroot-style point marks for axis intersections; consider sharing the centred-axis setup with mgparabola per the pending mg/axis promotion decision.",
+      "status": "done",
+      "resolution": {
+        "component": "line-graph",
+        "note": "Seeded 2026-07-12: mglinegraph env + \\mgline{a}{b}[series] (up to 3 lines for parallel/perpendicular) + \\mglinepoint; shares \\mgroot/\\mgyintercept marks with the parabola component. mg/axis promotion deliberately deferred again: grid=none stays per-component because the shared mg/axis is used by hand-written blocks in the reference document (byte-identical render guarantee)."
+      }
+    },
+    {
+      "id": "req-002",
+      "date": "2026-09-28",
+      "requested_by": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "title": "Factor tree (drzewo rozkładu na czynniki pierwsze)",
+      "needs": "A binary tree that splits a natural number into two factors at each level until only primes remain. Composite nodes in a neutral colour, prime leaves marked in the teal accent (filled), so the student sees which nodes are final. Minimalist house style: no grid, no floating side labels; the numbers live in the nodes and the resulting product in the caption. Must handle depth up to ~5 levels and unbalanced trees (a prime leaf branching off early).",
+      "example": "84 -> 2 and 42; 42 -> 2 and 21; 21 -> 3 and 7. Prime leaves: 2, 2, 3, 7. Caption: 84 = 2^2 * 3 * 7.",
+      "suggested_params": "environment mgfactortree with nested \\mgsplit{n}{a}{b} calls or a single tree spec, e.g. \\mgftnode{84}{\\mgftprime{2}}{\\mgftnode{42}{\\mgftprime{2}}{\\mgftnode{21}{\\mgftprime{3}}{\\mgftprime{7}}}}; prime vs composite styling via mg/* styles and mgColor* tokens only.",
+      "status": "rejected",
+      "resolution": {
+        "reason": "A factor-tree component (mgfactortree) was built 2026-09-28 and removed the same day: the user did not like it. Not re-requested as-is; if the subtemat still needs a diagram, file a new request with a different design."
+      }
+    },
+    {
+      "id": "req-003",
+      "date": "2026-09-29",
+      "requested_by": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "title": "Divisor pairs mirrored around √n (pary dzielników względem osi symetrii)",
+      "needs": "A horizontal row of points/labels for the divisors of n that are ≤ some bound, in increasing order along a line, with a dashed vertical line through √n marked as the axis of symmetry. Complementary divisors (d and n/d, whose product is n) are joined by arcs above the line, so each pair is a mirror image about the dashed axis; the pair (√n, √n) collapses onto the axis itself. Distances need not be to scale (evenly spaced positions are fine) but pairs must be symmetric about the axis. Minimalist house style: numbers are the point labels, the meaning (products = n) lives in the caption, no grid, no floating side labels; arcs in a neutral colour, axis dashed, the axis point in the teal accent.",
+      "example": "n = 100: points 2, 5, 10, 20, 50 on a line; dashed axis through 10; arcs 2–50 and 5–20; the point 10 sits on the axis (10·10). Optionally a second instance n = 25 (points 1, 5, 25; axis through 5) for the special case.",
+      "suggested_params": "environment mgdivisorpairs with the list of pairs, e.g. \\mgdpair{2}{50}, \\mgdpair{5}{20}, \\mgdaxis{10}; symmetric placement computed from the ordering (or from log-scale), styled only via mg/* styles and mgColor* tokens.",
+      "status": "rejected",
+      "resolution": {
+        "reason": "A divisor-pairs component (mgdivisorpairs) was built 2026-09-29 and removed 2026-10-05: in Compare round 1 of liczba-dzielnikow all 5 variants used it and the human called it ugly and asked to remove it from the pool. Not re-requested as-is; a divisor-pairs idea, if still wanted, needs a new request with a different design."
+      }
+    },
+    {
+      "id": "req-004",
+      "date": "2026-10-06",
+      "requested_by": "zbiory/dzialania-na-zbiorach",
+      "title": "Venn diagram (diagram Venna) for operations on finite sets",
+      "needs": "Two or three overlapping circles labelled A, B (C) with named regions that can be shaded (union, intersection, difference) and with the elements of the sets written inside the regions. Minimalist house style: outlines in the set colours, a single teal tint for the shaded result, numbers inside the regions, the meaning in the caption, no grid.",
+      "example": "A = {2,3,5,7}, B = {3,5,8}: regions a = {2,7}, ab = {3,5}, b = {8}; A∪B shades all three. A = {1,2,3,4}, B = {3,4,5}: A\\B shades only region a.",
+      "suggested_params": "environment mgvenn{2|3} + \\mgvennshade{region list} + \\mgvennitems{region}{TeX}",
+      "status": "done",
+      "resolution": {
+        "component": "venn",
+        "note": "Requested by the human during the review of zbiory/dzialania-na-zbiorach rev 1 (change request: add Venn diagrams). Seeded 2026-10-06: mgvenn env (2 or 3 sets), \\mgvennshade (regions a,b,ab / a,b,c,ab,ac,bc,abc), \\mgvennitems. Items are queued and drawn after the outlines so shading never covers them; the picture has an explicit bounding box."
+      }
+    },
+    {
+      "id": "req-005",
+      "date": "2026-10-06",
+      "requested_by": "liczby-wymierne/definicja-liczb-wymiernych",
+      "title": "Nested sets picture (zbiory zagnieżdżone: N ⊂ C ⊂ W)",
+      "needs": "Concentric rings for a chain of inclusions of two to four sets, each ring labelled with its set symbol, with the elements that belong to that ring written inside it. Minimalist house style: one teal family of tints (darker inside), a single outline colour, numbers inside, the inclusion chain in the caption, no grid.",
+      "example": "N ⊂ C ⊂ W: ring N holds 0, 1, 2, 3; ring C holds −1, −2; ring W holds 1/2 and −3/4.",
+      "suggested_params": "environment mgnested{2|3|4} + \\mgnestedset{layer}{label}{elements}",
+      "status": "done",
+      "resolution": {
+        "component": "nested-sets",
+        "note": "Requested by the human at plan approval of liczby-wymierne/definicja-liczb-wymiernych (chose 'Nested-sets picture'); the registered venn component draws overlapping circles and cannot show nesting. Seeded 2026-10-06: mgnested env (2..4 layers) + \\mgnestedset; picture has an explicit bounding box."
+      }
+    },
+    {
+      "id": "req-006",
+      "date": "2026-10-18",
+      "requested_by": "kombinatoryka/podstawy-kombinatoryki/lite/podstawy-kombinatoryki",
+      "title": "Tree of possibilities (drzewko możliwości) for counting",
+      "needs": "A tree diagram with levels of choices: a root, one level per choice stage, labelled branches (the option chosen), and the leaves at the bottom counted/numbered so the total equals the product of the branch counts. Minimalist house style: black lines, pink for the counted leaves, small labels on branches, the meaning and the total in the caption, no grid. Two or three levels, two to four branches per node.",
+      "example": "Choose 1 of 2 fruits (jabłko, gruszka) and then 1 of 3 vegetables (marchewka, ogórek, pomidor): root, 2 branches, each splitting into 3, giving 6 leaves, 2 \\cdot 3 = 6. Also reusable in the sibling Metody zliczania (wariacje, permutacje).",
+      "suggested_params": "environment mgtree + \\mgtreelevel{labels} per stage, or \\mgtreenode{path}{label}; leaves counted automatically",
+      "status": "open"
+    }
+  ]
+}

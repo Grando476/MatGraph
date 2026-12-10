@@ -1,0 +1,164 @@
+\section{Ile liczba ma dzielników}
+
+\textbf{„Czy żeby wiedzieć, ile dzielników ma $224$, muszę je wszystkie wypisać?”} Nie musisz. Wystarczy rozkład na czynniki pierwsze, który już umiesz zrobić. Najpierw jednak wypiszemy je raz porządnie, bo czasem zadanie właśnie o to prosi, a potem zobaczymy, skąd tę liczbę da się wziąć bez wypisywania.
+
+\begin{definition}[Dzielnik naturalny]
+Liczba naturalna $d$ jest \textbf{dzielnikiem} liczby $n$, gdy $n : d$ jest liczbą naturalną (dzielenie bez reszty). Liczby $1$ i $n$ zawsze są dzielnikami $n$. Liczba $0$ nigdy nie jest dzielnikiem.
+\end{definition}
+
+Na liczbach: $7$ jest dzielnikiem $224$, bo $224 : 7 = 32$ bez reszty. Natomiast $6$ nie jest dzielnikiem $224$, bo $224 : 6 = 37$ reszty $2$.
+
+\subsection{Wypisywanie dzielników parami}
+
+Dzielniki chodzą parami: jeśli $d$ dzieli $n$, to $n : d$ też dzieli $n$, bo $d \cdot (n : d) = n$. Na liczbach: $7$ dzieli $224$, więc $224 : 7 = 32$ też dzieli $224$, bo $7 \cdot 32 = 224$.
+
+\textbf{Metoda.} Sprawdzamy kolejno $d = 1, 2, 3, \dots$ i przy każdym trafieniu zapisujemy od razu całą parę: $d$ w górnym wierszu, $n : d$ pod spodem. Górny wiersz rośnie, dolny maleje. \textbf{Kończymy, gdy $d \cdot d$ przekroczy $n$}: wtedy pary się spotkały i dalej byłyby już tylko te, które mamy.
+
+Dla $224$ wygląda to tak:
+\[
+  \begin{array}{c|cccccc}
+    d       & 1   & 2   & 4  & 7  & 8  & 14 \\
+    \hline
+    224 : d & 224 & 112 & 56 & 32 & 28 & 16
+  \end{array}
+\]
+Liczby $3$, $5$, $6$, $9$, $10$, $11$, $12$, $13$ nie dzielą $224$ (np. $11 \cdot 20 = 220$, $13 \cdot 17 = 221$). Następny kandydat to $15$, ale $15 \cdot 15 = 225 > 224$, więc kończymy. Liczba $224$ ma $6$ par, czyli $12$ dzielników.
+
+\subsection{Liczenie dzielników z rozkładu}
+
+Teraz ta sama liczba bez wypisywania. Rozkład:
+\[
+  224 = \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{2^5} \cdot 7 = 2^5 \cdot 7 .
+\]
+Każdy dzielnik $224$ jest zbudowany z tych samych cegiełek, ale żadnej nie może mieć więcej niż $224$. Budując dzielnik, decydujemy więc osobno:
+\begin{itemize}
+  \item ile wziąć dwójek: $0$, $1$, $2$, $3$, $4$ albo $5$, czyli $6$ możliwości;
+  \item ile wziąć siódemek: $0$ albo $1$, czyli $2$ możliwości.
+\end{itemize}
+Każdą parę decyzji wpisujemy w tabelę: kolumna mówi, ile dwójek, wiersz, ile siódemek.
+\[
+  \begin{array}{c|cccccc}
+          & 2^0 & 2^1 & 2^2 & 2^3 & 2^4 & 2^5 \\
+    \hline
+    7^0   & 1   & 2   & 4   & 8   & 16  & 32  \\
+    7^1   & 7   & 14  & 28  & 56  & 112 & 224
+  \end{array}
+\]
+To dokładnie te same $12$ liczb, które wyszły w tabeli par, tylko inaczej ułożone. A pól jest $6 \cdot 2 = 12$, bo $6$ kolumn i $2$ wiersze. Żeby policzyć dzielniki, wystarczy więc \textbf{pomnożyć liczby możliwości}, a liczba możliwości to zawsze wykładnik plus jeden.
+
+\begin{theorem}[Liczba dzielników]
+Jeśli $n = p^{a} \cdot q^{b} \cdot r^{c} \cdot \ldots$ jest rozkładem na czynniki pierwsze, to liczba dzielników naturalnych $n$ wynosi
+\[
+  (a+1) \cdot (b+1) \cdot (c+1) \cdot \ldots
+\]
+Jedynka w każdym nawiasie to możliwość „biorę zero kopii”.
+\end{theorem}
+
+Na liczbach: $224 = 2^5 \cdot 7^1$, więc $(5+1)(1+1) = 6 \cdot 2 = 12$. Przy trzech liczbach pierwszych tak samo: $360 = 2^3 \cdot 3^2 \cdot 5^1$, więc $(3+1)(2+1)(1+1) = 4 \cdot 3 \cdot 2 = 24$. Pojedynczy czynnik, np. $7$, to $7^1$ i daje nawias $(1+1)$; łatwo o nim zapomnieć.
+
+\textbf{Przypadki szczególne.}
+\begin{itemize}
+  \item Liczba pierwsza $p = p^1$ ma $1 + 1 = 2$ dzielniki: $1$ i $p$.
+  \item Liczba $1$ ma jeden dzielnik: samą siebie.
+  \item \textbf{Kwadrat liczby naturalnej} ma nieparzystą liczbę dzielników, bo w środkowej parze stoi dwa razy ta sama liczba. Dla $36$ pary to $1 \cdot 36$, $2 \cdot 18$, $3 \cdot 12$, $4 \cdot 9$ i $6 \cdot 6$, więc dzielników jest $4 \cdot 2 + 1 = 9$. Wzór daje to samo: $36 = 2^2 \cdot 3^2$, czyli $(2+1)(2+1) = 9$.
+\end{itemize}
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Liczba $348$ ma dokładnie
+\begin{center}
+A.~$3$ dzielniki naturalne \qquad
+B.~$4$ dzielniki naturalne \qquad
+C.~$7$ dzielników naturalnych \qquad
+D.~$12$ dzielników naturalnych
+\end{center}
+
+\begin{solution}
+\textbf{Krok 1. Rozkład drabinką.}
+\[
+  \begin{array}{r|l}
+    348 & 2 \\
+    174 & 2 \\
+     87 & 3 \\
+     29 & 29 \\
+      1 &
+  \end{array}
+\]
+$348$ i $174$ są parzyste, więc dwa razy dzielimy przez $2$. $87$ jest nieparzysta, ale suma cyfr $8 + 7 = 15$ dzieli się przez $3$: $87 : 3 = 29$. $29$ jest liczbą pierwszą.
+\[
+  348 = \underbrace{2 \cdot 2}_{2^2} \cdot 3 \cdot 29 = 2^2 \cdot 3^1 \cdot 29^1 .
+\]
+\textbf{Krok 2. Wzór.} Do każdego wykładnika dodajemy $1$ i mnożymy: $(2+1)(1+1)(1+1) = 3 \cdot 2 \cdot 2 = 12$.
+
+Pozostałe odpowiedzi to typowe błędy: A to liczba różnych czynników pierwszych, B to suma wykładników $2 + 1 + 1$ (czyli liczba szczebli drabinki), C to suma $3 + 2 + 2$ zamiast iloczynu.
+
+\textbf{Odpowiedź: D.}
+\end{solution}
+\end{problem}
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Zbiorem wszystkich dzielników naturalnych liczby $98$ jest
+\begin{center}
+A.~$\{2, 7, 14, 49\}$ \qquad
+B.~$\{0, 1, 2, 7, 14, 49, 98\}$ \\[4pt]
+C.~$\{1, 2, 7, 14, 49, 98\}$ \qquad
+D.~$\{1, 2, 7, 14, 98\}$
+\end{center}
+
+\begin{solution}
+Wypisujemy pary:
+\[
+  \begin{array}{c|ccc}
+    d      & 1  & 2  & 7  \\
+    \hline
+    98 : d & 98 & 49 & 14
+  \end{array}
+\]
+$3$ nie dzieli (suma cyfr $17$), $4$ nie dzieli ($98 : 2 = 49$ jest nieparzysta), $5$ nie dzieli (ostatnia cyfra $8$), $6$ nie dzieli, bo nie dzieli $3$. $7$ dzieli: $98 : 7 = 14$. $8$ i $9$ nie dzielą, a $10 \cdot 10 = 100 > 98$, więc kończymy. Dzielników jest $6$; zgadza się to ze wzorem, bo $98 = 2 \cdot 7^2$ i $(1+1)(2+1) = 6$.
+
+Błędne zbiory: w A brakuje $1$ i samej liczby $98$, w B dopisano $0$, który nie jest dzielnikiem, w D zgubiono $49$, czyli drugą liczbę z pary $2 \cdot 49$.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Ile dzielników naturalnych ma liczba $14^2 \cdot 7$?
+
+\begin{solution}
+$14$ nie jest liczbą pierwszą, więc nie wolno od razu wziąć wykładnika $2$. Rozkładamy: $14 = 2 \cdot 7$, więc każda z dwóch czternastek wnosi jedną dwójkę i jedną siódemkę, a na końcu dochodzi jeszcze jedna siódemka:
+\[
+  14^2 \cdot 7 = (2 \cdot 7) \cdot (2 \cdot 7) \cdot 7 = \underbrace{2 \cdot 2}_{2^2} \cdot \underbrace{7 \cdot 7 \cdot 7}_{7^3} = 2^2 \cdot 7^3 .
+\]
+Liczba dzielników: $(2+1)(3+1) = 3 \cdot 4 = 12$.
+
+Kto nie połączy siódemek i liczy z zapisu $2^2 \cdot 7^2 \cdot 7$, dostanie $3 \cdot 3 \cdot 2 = 18$, czyli za dużo: tę samą liczbę pierwszą trzeba zebrać w jedną potęgę.
+
+\textbf{Odpowiedź:} $12$ dzielników.
+\end{solution}
+\end{problem}
+
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Dokładnie dwa dzielniki naturalne ma liczba
+\begin{center}
+A.~$1$ \qquad
+B.~$329$ \qquad
+C.~$331$ \qquad
+D.~$361$
+\end{center}
+
+\begin{solution}
+Dokładnie dwa dzielniki mają tylko liczby pierwsze. Sprawdzamy pozostałe:
+\begin{itemize}
+  \item A. $1$ ma tylko jeden dzielnik i nie jest liczbą pierwszą.
+  \item B. $329 = 7 \cdot 47$, więc ma $(1+1)(1+1) = 4$ dzielniki.
+  \item D. $361 = 19 \cdot 19 = 19^2$ to kwadrat, więc ma $2 + 1 = 3$ dzielniki: $1$, $19$, $361$.
+\end{itemize}
+Zostaje $331$. Szukamy jej dzielników parami: $2$ nie dzieli (nieparzysta), $3$ nie (suma cyfr $7$), $5$ nie, $7$ nie ($7 \cdot 47 = 329$, reszta $2$), $11$ nie ($11 \cdot 30 = 330$), $13$ nie ($13 \cdot 25 = 325$), $17$ nie ($17 \cdot 19 = 323$). Pozostałe liczby do $18$ są złożone z już sprawdzonych, a $19 \cdot 19 = 361 > 331$, więc kończymy. Jedyna para to $1 \cdot 331$, czyli $331$ jest liczbą pierwszą.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}

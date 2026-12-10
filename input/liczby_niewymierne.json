@@ -1,0 +1,165 @@
+{
+  "id": "a7a6add1-1a56-4050-8d08-2271573246d1",
+  "chapter_id": "d5f28100-c339-46c8-92ab-709e01b41fb2",
+  "name": "Liczby Niewymierne",
+  "created_at": "2026-04-07T18:37:17.405289+00:00",
+  "content_tex": null,
+  "ui_x": 1075,
+  "ui_y": 84,
+  "subtopics": [
+    {
+      "id": "a5750012-632f-4dbd-860c-8051d48d5a25",
+      "topic_id": "a7a6add1-1a56-4050-8d08-2271573246d1",
+      "name": "Definicja Pierwiastka",
+      "importance": 4,
+      "created_at": "2026-04-07T18:58:31.370528+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "649ffe27-1210-4c94-9b9d-eb9db4cdd9cb",
+          "subtopic_id": "a5750012-632f-4dbd-860c-8051d48d5a25",
+          "name": "Obliczanie Podstawywych pierwiastków",
+          "created_at": "2026-04-07T18:58:51.475771+00:00",
+          "exercise": {
+            "id": "03a1df83-b738-40c6-ae78-57be73e2e900",
+            "task_group_id": "649ffe27-1210-4c94-9b9d-eb9db4cdd9cb",
+            "content": {
+              "options": [
+                "$7$",
+                "$8$",
+                "$9$",
+                "$10$"
+              ],
+              "question": "Wartość wyrażenia $\\sqrt{81}$ wynosi:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-12T09:28:58.84743+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Szukamy liczby, którą jeśli pomnożymy przez samą siebie, otrzymamy $81$. Sprawdzamy:\n$$ 7 \\cdot 7 = 49 \\\\[15pt] 8 \\cdot 8 = 64 \\\\[15pt] 9 \\cdot 9 = 81 $$\nZatem $\\sqrt{81} = 9$.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1fcce03-05ab-4c55-bb8c-1a4fd63d6b8b",
+      "topic_id": "a7a6add1-1a56-4050-8d08-2271573246d1",
+      "name": "Definicja Liczby niewymiernej",
+      "importance": 1,
+      "created_at": "2026-04-07T18:40:27.933659+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "fc8a0d55-284a-45e6-8cc8-f79cd57140b6",
+          "subtopic_id": "b1fcce03-05ab-4c55-bb8c-1a4fd63d6b8b",
+          "name": "Wyznaczanie liczb niewymiernych",
+          "created_at": "2026-04-07T18:40:39.312922+00:00",
+          "exercise": {
+            "id": "90c741d6-31fb-45bf-8c35-957bb5c0fb8f",
+            "task_group_id": "fc8a0d55-284a-45e6-8cc8-f79cd57140b6",
+            "content": {
+              "options": [
+                "skończone",
+                "nieskończone i okresowe",
+                "nieskończone i nieokresowe",
+                "zawsze ujemne"
+              ],
+              "question": "Zbiór liczb niewymiernych to liczby, których rozwinięcie dziesiętne jest:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-12T09:56:23.159415+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Liczby wymierne mają rozwinięcia skończone lub nieskończone okresowe. Liczby niewymierne to te, których nie da się zapisać w postaci ułamka, czyli ich rozwinięcie dziesiętne jest zawsze nieskończone i nieokresowe.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "07dfc25a-8c43-46cb-b2a3-9936faf718fa",
+          "subtopic_id": "b1fcce03-05ab-4c55-bb8c-1a4fd63d6b8b",
+          "name": "Porównywanie liczb wymiernych na osi liczbowej",
+          "created_at": "2026-04-07T18:41:42.035542+00:00",
+          "exercise": {
+            "id": "e82fc47b-4eac-4634-9339-dd571c188517",
+            "task_group_id": "07dfc25a-8c43-46cb-b2a3-9936faf718fa",
+            "content": {
+              "options": [
+                "$0,15$",
+                "$0,21$",
+                "$0,26$",
+                "$0,28$"
+              ],
+              "question": "Wiadomo, że liczba wymierna $x$ spełnia nierówność $\\frac{1}{5} < x < \\frac{1}{4}$. Która z poniższych liczb może być wartością $x$?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-06-12T10:05:06.12199+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Zamieniamy ułamki na liczby dziesiętne: \n$$ \\frac{1}{5} = 0,20 \\\\[15pt] \\frac{1}{4} = 0,25 $$ \nSzukamy liczby $x$ spełniającej $0,20 < x < 0,25$. Sprawdzamy opcje: \n- $0,15$ (za mała), \n- $0,21$ (pasuje, bo jest większa od $0,20$ i mniejsza od $0,25$), \n- $0,26$ (za duża), \n- $0,28$ (za duża). \nJedyną poprawną odpowiedzią jest $0,21$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "43fda55f-652c-46a6-8887-e881c5adb9bd",
+          "subtopic_id": "b1fcce03-05ab-4c55-bb8c-1a4fd63d6b8b",
+          "name": "Dodawanie i Odejmowanie Liczb niewymiernych",
+          "created_at": "2026-04-07T18:55:10.3548+00:00",
+          "exercise": {
+            "id": "a964212d-6b90-414c-afae-6e60f573af6f",
+            "task_group_id": "43fda55f-652c-46a6-8887-e881c5adb9bd",
+            "content": {
+              "options": [
+                "$7\\sqrt{6}$",
+                "$10\\sqrt{3}$",
+                "$7\\sqrt{3}$",
+                "$7$"
+              ],
+              "question": "Wskaż wynik działania sumowania liczb niewymiernych: $2\\sqrt{3} + 5\\sqrt{3}$.",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-12T10:10:07.527385+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy sumę: $2\\sqrt{3} + 5\\sqrt{3}$.\nPierwiastek $\\sqrt{3}$ traktujemy jak jabłka. Jeśli mamy $2$ jabłka i dodamy $5$ jabłek, otrzymujemy $7$ jabłek. Zatem:\n$$ 2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3} $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "bd348aec-888e-42c0-b58f-6f5a12ac9e2b",
+          "subtopic_id": "b1fcce03-05ab-4c55-bb8c-1a4fd63d6b8b",
+          "name": "Mnożenie i dzielenie liczb niewymiernych",
+          "created_at": "2026-04-07T18:55:19.157613+00:00",
+          "exercise": {
+            "id": "b955f9b4-1f28-4ecb-ae4d-e433cfe69d16",
+            "task_group_id": "bd348aec-888e-42c0-b58f-6f5a12ac9e2b",
+            "content": {
+              "options": [
+                "$4$",
+                "$\\sqrt{10}$",
+                "$2 \\cdot \\sqrt{8}$",
+                "$16$"
+              ],
+              "question": "Iloczyn dwóch liczb niewymiernych $\\sqrt{2} \\cdot \\sqrt{8}$ jest równy:",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-12T10:19:58.88922+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy obliczyć iloczyn $\\sqrt{2} \\cdot \\sqrt{8}$. Z własności pierwiastków wiemy, że $\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}$. Zatem:\n$$ \\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16} \\\\[15pt] \\sqrt{16} = 4 $$\nOtrzymujemy wynik $4$, ponieważ $4 \\cdot 4 = 16$. Opcja pierwsza jest poprawna.",
+            "human_validated": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "subtemat": "Działania na Przedziałach",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Na osi zaznaczono przedział z pustą kropką w -3 i strzałką w prawo. Który zapis jest poprawny?",
+      "final_answer_tex": "C. $(-3, +\\infty)$",
+      "answer_check": {"kind": "set_equiv", "expr": "Interval.open(-3, oo)", "expected": "Interval.open(-3, oo)"}
+    }
+  ]
+}

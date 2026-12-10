@@ -1,0 +1,255 @@
+{
+  "id": "85d3e08b-5d93-4a70-b491-4b2a965a393b",
+  "chapter_id": "d5f28100-c339-46c8-92ab-709e01b41fb2",
+  "name": "Zbiory",
+  "created_at": "2026-04-07T18:03:05.872833+00:00",
+  "content_tex": null,
+  "ui_x": 522,
+  "ui_y": 868,
+  "subtopics": [
+    {
+      "id": "b976431e-ac9a-4adf-8575-e2c22d0b6463",
+      "topic_id": "85d3e08b-5d93-4a70-b491-4b2a965a393b",
+      "name": "Działania na Zbiorach",
+      "importance": 3,
+      "created_at": "2026-04-07T18:04:01.422649+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "a7bfc861-0e89-48e5-8a92-0c27a5bbfbd7",
+          "subtopic_id": "b976431e-ac9a-4adf-8575-e2c22d0b6463",
+          "name": "Wyznaczanie Sumy Zbiorów",
+          "created_at": "2026-04-07T18:06:28.946658+00:00",
+          "exercise": {
+            "id": "19c57bea-9b28-47d6-ae45-59451d37bfc3",
+            "task_group_id": "a7bfc861-0e89-48e5-8a92-0c27a5bbfbd7",
+            "content": {
+              "options": [
+                "$A \\cup B = \\{3\\}$",
+                "$A \\cup B = \\{1, 2, 3, 4, 5\\}$",
+                "$A \\cup B = \\{1, 2, 4, 5\\}$",
+                "$A \\cup B = \\{1, 2, 3, 3, 4, 5\\}$"
+              ],
+              "question": "Dane są zbiory $A = \\{1, 2, 3\\}$ oraz $B = \\{3, 4, 5\\}$. Wyznacz sumę zbiorów $A \\cup B$.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-17T14:20:32.81811+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Suma zbiorów $A \\cup B$ to zbiór zawierający wszystkie elementy, które należą do zbioru $A$ lub do zbioru $B$. Mamy $A = \\{1, 2, 3\\}$ oraz $B = \\{3, 4, 5\\}$. Łącząc te elementy i pamiętając, że w zbiorach nie powtarzamy elementów, otrzymujemy: $\\{1, 2, 3, 4, 5\\}$.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "4ea06b35-c461-4e5e-bc07-58f7e4f29200",
+          "subtopic_id": "b976431e-ac9a-4adf-8575-e2c22d0b6463",
+          "name": "Wyznaczanie Różnicy Zbiorów",
+          "created_at": "2026-04-07T18:06:47.677864+00:00",
+          "exercise": {
+            "id": "7ec4d251-712e-4b47-ac55-90d4778216f5",
+            "task_group_id": "4ea06b35-c461-4e5e-bc07-58f7e4f29200",
+            "content": {
+              "options": [
+                "$A \\setminus B = \\{1, 2\\}$",
+                "$A \\setminus B = \\{5\\}$",
+                "$A \\setminus B = \\{1, 2, 5\\}$",
+                "$A \\setminus B = \\{3, 4\\}$"
+              ],
+              "question": "Dane są zbiory $A = \\{1, 2, 3, 4\\}$ oraz $B = \\{3, 4, 5\\}$. Wyznacz różnicę zbiorów $A \\setminus B$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-17T15:21:32.387505+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Różnica zbiorów $A \\setminus B$ to zbiór wszystkich elementów, które należą do zbioru $A$, ale nie należą do zbioru $B$. Dany jest zbiór $A = \\{1, 2, 3, 4\\}$ oraz $B = \\{3, 4, 5\\}$. Usuwamy ze zbioru $A$ te elementy, które występują w zbiorze $B$ (czyli $3$ oraz $4$). Pozostają elementy $1$ oraz $2$. Zatem $A \\setminus B = \\{1, 2\\}$.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "1a5d97b8-ddd3-4b1f-aa36-b669fceccfef",
+          "subtopic_id": "b976431e-ac9a-4adf-8575-e2c22d0b6463",
+          "name": "Wyznaczanie części wspólnej Zbiorów",
+          "created_at": "2026-04-07T18:07:07.268498+00:00",
+          "exercise": {
+            "id": "b36f60b1-7e62-492f-ab18-67bad78638bf",
+            "task_group_id": "1a5d97b8-ddd3-4b1f-aa36-b669fceccfef",
+            "content": {
+              "options": [
+                "$A \\cap B = \\{1, 2, 5, 6\\}$",
+                "$A \\cap B = \\{3, 4\\}$",
+                "$A \\cap B = \\{1, 2, 3, 4, 5, 6\\}$",
+                "$A \\cap B = \\{3\\}$"
+              ],
+              "question": "Dane są zbiory $A = \\{1, 2, 3, 4\\}$ oraz $B = \\{3, 4, 5, 6\\}$. Wyznacz część wspólną zbiorów $A$ i $B$, czyli $A \\cap B$.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-17T16:21:10.985566+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Część wspólna zbiorów (iloczyn zbiorów) $A \\cap B$ zawiera te elementy, które należą jednocześnie do zbioru $A$ oraz do zbioru $B$. Mamy $A = \\{1, 2, 3, 4\\}$ oraz $B = \\{3, 4, 5, 6\\}$. Sprawdzamy elementy zbioru $A$ pod kątem obecności w zbiorze $B$: $1$ nie należy do $B$, $2$ nie należy do $B$, $3$ należy do $B$, $4$ należy do $B$. Zatem $A \\cap B = \\{3, 4\\}$.",
+            "human_validated": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "32c9691e-32cc-42f1-91e3-967247496a5c",
+      "topic_id": "85d3e08b-5d93-4a70-b491-4b2a965a393b",
+      "name": "Oś liczbowa",
+      "importance": 3,
+      "created_at": "2026-04-07T18:28:30.154421+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "fe65d568-10d6-46fc-af5e-d048450fe121",
+          "subtopic_id": "32c9691e-32cc-42f1-91e3-967247496a5c",
+          "name": "Wyznaczanie liczb na Osi liczbowej",
+          "created_at": "2026-04-07T18:28:49.58149+00:00",
+          "exercise": {
+            "id": "f133076c-0ab9-4ded-87ae-da1a7dd0af84",
+            "task_group_id": "fe65d568-10d6-46fc-af5e-d048450fe121",
+            "content": {
+              "options": [
+                "$3$",
+                "$-11$",
+                "$-3$",
+                "$11$"
+              ],
+              "question": "Na osi liczbowej zaznaczono punkt o współrzędnej $-4$. Jeśli przesuniemy ten punkt o $7$ jednostek w stronę dodatnią, to w jakim punkcie się znajdziemy?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-27T19:18:11.661897+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Startujemy od punktu $-4$. Przesunięcie w stronę dodatnią oznacza dodawanie. Liczymy:\n$$ -4 + 7 = 3 $$\nWynik to $3$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "9af0db1e-96db-40a3-b8c5-40c340d703e8",
+          "subtopic_id": "32c9691e-32cc-42f1-91e3-967247496a5c",
+          "name": "Wyznaczanie przedziału na Osi liczbowej",
+          "created_at": "2026-04-07T18:29:13.973473+00:00",
+          "exercise": {
+            "id": "cba9e848-2f1a-4408-9159-352b5ca1f885",
+            "task_group_id": "9af0db1e-96db-40a3-b8c5-40c340d703e8",
+            "content": {
+              "options": [
+                "$-1$",
+                "$0$",
+                "$1$",
+                "$2$"
+              ],
+              "question": "Uczeń postawił tezę, że każda liczba całkowita należąca do przedziału $\\langle-1, 3)$ jest liczbą dodatnią. Wskaż liczbę, która jest kontrprzykładem obalającym tę tezę.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-27T19:32:28.449789+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Przedział $\\langle-1, 3)$ zawiera liczby całkowite:\n$$ -1, 0, 1, 2 $$\nTeza mówi, że każda z nich jest dodatnia (większa od $0$).\nLiczba $0$ nie jest liczbą dodatnią, więc stanowi idealny kontrprzykład obalający postawioną tezę.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dceb90a3-763e-40ba-a7f8-03256a7775f8",
+      "topic_id": "85d3e08b-5d93-4a70-b491-4b2a965a393b",
+      "name": "Działania na Przedziałach",
+      "importance": 3,
+      "created_at": "2026-04-07T18:10:19.507444+00:00",
+      "video_url": null,
+      "sort_order": 2,
+      "content_tex": "\\documentclass{matgraph}\n\n\\begin{document}\n\n\\mgchapter{Działania na przedziałach}\n\n\\section{Teoria}\n\n\\begin{definition}[Przedział]\n\\textbf{Przedział} to zbiór wszystkich liczb rzeczywistych spełniających określony warunek dotyczący ich położenia na osi liczbowej. Wyróżniamy następujące rodzaje przedziałów dla liczb $a < b$:\n\\begin{itemize}\n    \\item $\\langle a, b \\rangle = \\{ x \\in \\mathbb{R} : a \\leq x \\leq b \\}$ — przedział \\textbf{domknięty},\n    \\item $(a, b) = \\{ x \\in \\mathbb{R} : a < x < b \\}$ — przedział \\textbf{otwarty},\n    \\item $\\langle a, b) = \\{ x \\in \\mathbb{R} : a \\leq x < b \\}$ — przedział \\textbf{lewostronnie domknięty},\n    \\item $(a, b\\rangle = \\{ x \\in \\mathbb{R} : a < x \\leq b \\}$ — przedział \\textbf{prawostronnie domknięty},\n    \\item $(a, +\\infty) = \\{ x \\in \\mathbb{R} : x > a \\}$,\n    \\item $\\langle a, +\\infty) = \\{ x \\in \\mathbb{R} : x \\geq a \\}$,\n    \\item $(-\\infty, b) = \\{ x \\in \\mathbb{R} : x < b \\}$,\n    \\item $(-\\infty, b\\rangle = \\{ x \\in \\mathbb{R} : x \\leq b \\}$,\n    \\item $(-\\infty, +\\infty) = \\mathbb{R}$ — cały zbiór liczb rzeczywistych.\n\\end{itemize}\nNieskończoności $+\\infty$ oraz $-\\infty$ \\textbf{nigdy nie należą} do przedziału, dlatego przy nich zawsze stawiamy nawias okrągły.\n\\end{definition}\n\n\\begin{definition}[Suma przedziałów]\n\\textbf{Suma} przedziałów $A$ i $B$ (oznaczana $A \\cup B$) to zbiór wszystkich elementów należących do $A$ \\textbf{lub} do $B$ (lub do obu jednocześnie). Na osi liczbowej jest to połączenie obu przedziałów.\n\\end{definition}\n\n\\begin{definition}[Część wspólna przedziałów]\n\\textbf{Część wspólna} przedziałów $A$ i $B$ (oznaczana $A \\cap B$) to zbiór wszystkich elementów należących jednocześnie do $A$ \\textbf{i} do $B$. Na osi liczbowej jest to fragment wspólny obu przedziałów.\n\\end{definition}\n\n\\begin{definition}[Różnica przedziałów]\n\\textbf{Różnica} przedziałów $A$ i $B$ (oznaczana $A \\setminus B$) to zbiór wszystkich elementów należących do $A$, które \\textbf{nie należą} do $B$. Na osi liczbowej jest to fragment przedziału $A$ po usunięciu z niego części wspólnej z $B$.\n\\end{definition}\n\n\\begin{tip}[Jak wykonywać działania na przedziałach?]\nNajwygodniejszą metodą wykonywania działań na przedziałach jest \\textbf{rysunek osi liczbowej}:\n\\begin{enumerate}\n    \\item Zaznacz oba przedziały na wspólnej osi liczbowej.\n    \\item \\textbf{Suma} ($\\cup$): zamaluj wszystko, co pokrywa choć jeden z przedziałów.\n    \\item \\textbf{Część wspólna} ($\\cap$): pozostaw tylko fragment pokryty przez \\textbf{oba} przedziały jednocześnie.\n    \\item \\textbf{Różnica} ($A \\setminus B$): z przedziału $A$ usuń część wspólną z $B$.\n    \\item Pamiętaj o typie nawiasów na końcach wynikowego przedziału:\n    \\begin{itemize}\n        \\item jeśli punkt \\textbf{należy} do wyniku — nawias kwadratowy $\\langle$ lub $\\rangle$,\n        \\item jeśli punkt \\textbf{nie należy} do wyniku — nawias okrągły $($ lub $)$.\n    \\end{itemize}\n\\end{enumerate}\n\\end{tip}\n\n\\begin{tip}[Suma rozłącznych przedziałów]\nJeśli dwa przedziały \\textbf{nie mają punktów wspólnych}, ich suma zapisywana jest za pomocą symbolu alternatywy zbiorowej. Na przykład: $(-\\infty, 1) \\cup (3, +\\infty)$. Takiej sumy \\textbf{nie można} zapisać jako jednego przedziału.\n\\end{tip}\n\n\\section{Przykłady}\n\n% -----------------------------------------------------------------------\n% 1. Wyznaczanie sumy przedziałów\n% -----------------------------------------------------------------------\n\n\\begin{problem}[Poziom podstawowy]\nWyznaczy sumę przedziałów $A = \\langle -2, 3 \\rangle$ oraz $B = (1, 6)$.\n\n\\begin{solution}\n\\textbf{Krok 1. Narysuj oba przedziały na osi liczbowej.}\n\n\\begin{plot}[Przedziały $A = \\langle -2, 3 \\rangle$ oraz $B = (1, 6)$]\n\\begin{tikzpicture}\n    % Axes\n    \\draw[->, thick, mgColorPlot2] (-3.5,0) -- (7.5,0) node[right] {$x$};\n    % Ticks and labels\n    \\foreach \\x/\\l in {-2/{-2}, 1/{1}, 3/{3}, 6/{6}} {\n        \\draw[mgColorPlot2] (\\x, 0.08) -- (\\x, -0.08) node[below] {\\small$\\l$};\n    }\n\n    % Interval A = [-2, 3] — top row, y=0.5\n    \\draw[mgColorPlot1, line width=2pt] (-2, 0.5) -- (3, 0.5);\n    \\filldraw[mgColorPlot1] (-2, 0.5) circle (3pt);\n    \\filldraw[mgColorPlot1] (3,  0.5) circle (3pt);\n    \\node[mgColorPlot1, left] at (-3.2, 0.5) {\\small$A$};\n\n    % Interval B = (1, 6) — middle row, y=0.5+0.55\n    \\draw[mgColorPlot2, line width=2pt] (1, 1.1) -- (6, 1.1);\n    \\draw[mgColorPlot2, line width=2pt, fill=white] (1, 1.1) circle (3pt);\n    \\draw[mgColorPlot2, line width=2pt, fill=white] (6, 1.1) circle (3pt);\n    \\node[mgColorPlot2, left] at (-3.2, 1.1) {\\small$B$};\n\n    % Result A ∪ B = [-2, 6) — bottom row, y=-0.7\n    \\draw[mgColorAccent, line width=2pt] (-2, -0.7) -- (6, -0.7);\n    \\filldraw[mgColorAccent]  (-2, -0.7) circle (3pt);\n    \\draw[mgColorAccent, line width=2pt, fill=white] (6, -0.7) circle (3pt);\n    \\node[mgColorAccent, left] at (-3.2, -0.7) {\\small$A \\cup B$};\n\\end{tikzpicture}\n\\end{plot}\n\n\\textbf{Krok 2. Oceń zachodzenie przedziałów.}\n\nPrzedziały $A = \\langle -2, 3 \\rangle$ oraz $B = (1, 6)$ \\textbf{nachodzą na siebie}, ponieważ mają wspólny fragment $(1, 3\\rangle$.\n\n\\textbf{Krok 3. Wyznacz sumę.}\n\nSuma zawiera wszystkie punkty należące do $A$ lub $B$:\n\\[\n    A \\cup B = \\langle -2, 6).\n\\]\n\n\\textbf{Uzasadnienie nawiasów:}\n\\begin{itemize}\n    \\item Lewa granica: $-2$ należy do $A$ (nawias kwadratowy $\\langle$).\n    \\item Prawa granica: $6$ \\textbf{nie} należy do $B$ (nawias okrągły $)$).\n\\end{itemize}\n\n\\[\n    \\boxed{A \\cup B = \\langle -2, 6)}\n\\]\n\\end{solution}\n\\end{problem}\n\n% -----------------------------------------------------------------------\n% 2. Wyznaczanie różnicy przedziałów\n% -----------------------------------------------------------------------\n\n\\begin{problem}[Poziom podstawowy]\nWyznaczy różnicę przedziałów $A = \\langle -1, 5 \\rangle$ oraz $B = \\langle 2, 7 \\rangle$.\n\n\\begin{solution}\n\\textbf{Krok 1. Narysuj oba przedziały na osi liczbowej.}\n\n\\begin{plot}[Przedziały $A = \\langle -1, 5 \\rangle$ oraz $B = \\langle 2, 7 \\rangle$]\n\\begin{tikzpicture}\n    % Axes\n    \\draw[->, thick, mgColorPlot2] (-2.5,0) -- (8.5,0) node[right] {$x$};\n    \\foreach \\x/\\l in {-1/{-1}, 2/{2}, 5/{5}, 7/{7}} {\n        \\draw[mgColorPlot2] (\\x, 0.08) -- (\\x, -0.08) node[below] {\\small$\\l$};\n    }\n\n    % A = [-1, 5]\n    \\draw[mgColorPlot1, line width=2pt] (-1, 0.5) -- (5, 0.5);\n    \\filldraw[mgColorPlot1] (-1, 0.5) circle (3pt);\n    \\filldraw[mgColorPlot1] (5,  0.5) circle (3pt);\n    \\node[mgColorPlot1, left] at (-2.2, 0.5) {\\small$A$};\n\n    % B = [2, 7]\n    \\draw[mgColorPlot2, line width=2pt] (2, 1.1) -- (7, 1.1);\n    \\filldraw[mgColorPlot2] (2, 1.1) circle (3pt);\n    \\filldraw[mgColorPlot2] (7, 1.1) circle (3pt);\n    \\node[mgColorPlot2, left] at (-2.2, 1.1) {\\small$B$};\n\n    % Result A \\ B = [-1, 2)\n    \\draw[mgColorAccent, line width=2pt] (-1, -0.7) -- (2, -0.7);\n    \\filldraw[mgColorAccent]  (-1, -0.7) circle (3pt);\n    \\draw[mgColorAccent, line width=2pt, fill=white] (2, -0.7) circle (3pt);\n    \\node[mgColorAccent, left] at (-2.2, -0.7) {\\small$A \\setminus B$};\n\\end{tikzpicture}\n\\end{plot}\n\n\\textbf{Krok 2. Znajdź część wspólną.}\n\n\\[\n    A \\cap B = \\langle 2, 5 \\rangle.\n\\]\n\n\\textbf{Krok 3. Wyznacz różnicę.}\n\nRóżnica $A \\setminus B$ to elementy należące do $A$, które \\textbf{nie należą} do $B$, tzn. usuwamy z $A$ fragment $\\langle 2, 5 \\rangle$:\n\\[\n    A \\setminus B = \\langle -1, 2).\n\\]\n\n\\textbf{Uzasadnienie nawiasów:}\n\\begin{itemize}\n    \\item Lewa granica: $-1$ należy do $A$ i nie leży w $B$ — zostaje (nawias $\\langle$).\n    \\item Prawa granica: $2$ należy do $B$, więc \\textbf{musi być usunięte} z wyniku (nawias okrągły $)$).\n\\end{itemize}\n\n\\[\n    \\boxed{A \\setminus B = \\langle -1, 2)}\n\\]\n\\end{solution}\n\\end{problem}\n\n% -----------------------------------------------------------------------\n% 3. Wyznaczanie części wspólnej przedziałów\n% -----------------------------------------------------------------------\n\n\\begin{problem}[Poziom podstawowy]\nWyznaczy część wspólną przedziałów $A = (-\\infty, 4\\rangle$ oraz $B = (-1, +\\infty)$.\n\n\\begin{solution}\n\\textbf{Krok 1. Narysuj oba przedziały na osi liczbowej.}\n\n\\begin{plot}[Przedziały $A = (-\\infty, 4\\rangle$ oraz $B = (-1, +\\infty)$]\n\\begin{tikzpicture}\n    % Axes\n    \\draw[->, thick, mgColorPlot2] (-5,0) -- (6,0) node[right] {$x$};\n    \\foreach \\x/\\l in {-1/{-1}, 4/{4}} {\n        \\draw[mgColorPlot2] (\\x, 0.08) -- (\\x, -0.08) node[below] {\\small$\\l$};\n    }\n\n    % A = (-inf, 4]\n    \\draw[mgColorPlot1, line width=2pt] (-4.8, 0.5) -- (4, 0.5);\n    \\draw[->, mgColorPlot1, line width=2pt] (-4.8, 0.5) -- (-5, 0.5);\n    \\filldraw[mgColorPlot1] (4, 0.5) circle (3pt);\n    \\node[mgColorPlot1, right] at (4.2, 0.5) {};\n    \\node[mgColorPlot1, left] at (-5, 0.5) {\\small$A$};\n\n    % B = (-1, +inf)\n    \\draw[mgColorPlot2, line width=2pt] (-1, 1.1) -- (5.8, 1.1);\n    \\draw[->, mgColorPlot2, line width=2pt] (5.4, 1.1) -- (5.9, 1.1);\n    \\draw[mgColorPlot2, line width=2pt, fill=white] (-1, 1.1) circle (3pt);\n    \\node[mgColorPlot2, left] at (-5, 1.1) {\\small$B$};\n\n    % Result A ∩ B = (-1, 4]\n    \\draw[mgColorAccent, line width=2pt] (-1, -0.7) -- (4, -0.7);\n    \\draw[mgColorAccent, line width=2pt, fill=white] (-1, -0.7) circle (3pt);\n    \\filldraw[mgColorAccent] (4, -0.7) circle (3pt);\n    \\node[mgColorAccent, left] at (-5, -0.7) {\\small$A \\cap B$};\n\\end{tikzpicture}\n\\end{plot}\n\n\\textbf{Krok 2. Określ, który fragment osi należy do obu przedziałów jednocześnie.}\n\n\\begin{itemize}\n    \\item $A = (-\\infty, 4\\rangle$ — wszystkie liczby \\textbf{nie większe} niż $4$,\n    \\item $B = (-1, +\\infty)$ — wszystkie liczby \\textbf{większe} niż $-1$.\n\\end{itemize}\n\nAby należeć do \\textbf{obu} przedziałów, liczba musi być jednocześnie:\n\\[\n    x \\leq 4 \\quad \\text{i} \\quad x > -1,\n\\]\nco oznacza $-1 < x \\leq 4$.\n\n\\textbf{Krok 3. Zapisz wynik.}\n\n\\[\n    A \\cap B = (-1, 4\\rangle.\n\\]\n\n\\textbf{Uzasadnienie nawiasów:}\n\\begin{itemize}\n    \\item Lewa granica: $-1$ \\textbf{nie} należy do $B$ — nie należy do wyniku (nawias $($).\n    \\item Prawa granica: $4$ należy do $A$ — należy do wyniku (nawias $\\rangle$).\n\\end{itemize}\n\n\\[\n    \\boxed{A \\cap B = (-1, 4\\rangle}\n\\]\n\\end{solution}\n\\end{problem}\n\n\\end{document}",
+      "task_groups": [
+        {
+          "id": "7ca1cc29-e28d-43aa-b664-cdc8bec5a667",
+          "subtopic_id": "dceb90a3-763e-40ba-a7f8-03256a7775f8",
+          "name": "Wyznaczanie Sumy Przedziałów",
+          "created_at": "2026-04-07T18:10:36.804064+00:00",
+          "exercise": {
+            "id": "d6da0d8a-0945-42c6-b8a3-418a41999c7e",
+            "task_group_id": "7ca1cc29-e28d-43aa-b664-cdc8bec5a667",
+            "content": {
+              "options": [
+                "$(-3, 5)$",
+                "$(0, 2)$",
+                "$(-3, 0)$",
+                "$(2, 5)$"
+              ],
+              "question": "Dana jest suma dwóch przedziałów $A = (-3, 2)$ oraz $B = (0, 5)$. Wyznacz sumę tych przedziałów $A \\cup B$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-05-17T19:00:35.718505+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Suma zbiorów $A \\cup B$ to zbiór wszystkich elementów, które należą do przynajmniej jednego z przedziałów $A$ lub $B$. Mamy $A = (-3, 2)$ oraz $B = (0, 5)$. Najmniejszą wartością, od której zaczynają się zbiory, jest $-3$, a największą, w której kończą się zbiory, jest $5$. Ponieważ przedziały się pokrywają (część wspólna to $(0, 2)$), tworzą jeden spójny przedział $(-3, 5)$.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "30487c51-fefe-4b3a-9f95-46d8d51fb805",
+          "subtopic_id": "dceb90a3-763e-40ba-a7f8-03256a7775f8",
+          "name": "Wyznaczanie Różnicy Przedziałów",
+          "created_at": "2026-04-07T18:10:52.725981+00:00",
+          "exercise": {
+            "id": "ae28b409-86ae-4abc-ad6f-162c3c3d1f18",
+            "task_group_id": "30487c51-fefe-4b3a-9f95-46d8d51fb805",
+            "content": {
+              "options": [
+                "$a = 5$",
+                "$a = 2$",
+                "$a = 12$",
+                "nie istnieje taka wartość $a$"
+              ],
+              "question": "Dla jakiej wartości parametru $a$ przedział $A = [a, 10]$ spełnia warunek $A \\setminus (5, 12) = [2, 5]$?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Hard",
+            "video_url": null,
+            "created_at": "2026-05-26T14:44:12.76796+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy przedział $A = [a, 10]$ oraz warunek:\n$$ A \\setminus (5, 12) = [2, 5] $$\nRóżnica zbiorów to elementy, które są w $A$, ale nie ma ich w $(5, 12)$. Skoro w wyniku otrzymujemy $[2, 5]$, liczby te muszą należeć do zbioru $A$. Zatem początek przedziału $A$ musi wynosić $2$, czyli:\n$$ a = 2 $$\nSprawdzenie:\n$$ [2, 10] \\setminus (5, 12) = [2, 5] $$\nLiczby z przedziału $(5, 10]$ zostały usunięte, co potwierdza poprawność wyniku.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "d86101b6-bba4-4bd4-bc05-a6ca8bf54e99",
+          "subtopic_id": "dceb90a3-763e-40ba-a7f8-03256a7775f8",
+          "name": "Wyznaczanie części wspólnej Przedziałów",
+          "created_at": "2026-04-07T18:11:03.842439+00:00",
+          "exercise": {
+            "id": "f60acdd1-6df6-45bb-816e-121c1ec9e333",
+            "task_group_id": "d86101b6-bba4-4bd4-bc05-a6ca8bf54e99",
+            "content": {
+              "options": [
+                "$x = -2$",
+                "$x = -5$",
+                "$x = 1$",
+                "$x = 0$"
+              ],
+              "question": "Część wspólna przedziałów:\n$$ A = \\langle -5, 1) \\\\ B = (x, 3) $$\njest równa $\\langle -2, 1)$. Wyznacz wartość $x$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Hard",
+            "video_url": null,
+            "created_at": "2026-05-27T19:03:08.69494+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy przedziały:\n$$ A = \\langle -5, 1) \\\\ B = (x, 3) $$\nCzęść wspólna to $\\langle -2, 1)$. Początek części wspólnej to $-2$. Skoro zbiór $B$ zaczyna się od $x$, to $x$ musi być równe $-2$, aby część wspólna zaczynała się dokładnie w tym miejscu.",
+            "human_validated": true
+          }
+        }
+      ]
+    }
+  ]
+}

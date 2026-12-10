@@ -1,0 +1,146 @@
+\documentclass{matgraph}
+
+\hypersetup{
+  pdftitle  = {Definicja potęgi o wykładniku naturalnym, MatGraph},
+  pdfsubject = {Potęgi o wykładniku całkowitym},
+}
+
+\begin{document}
+
+\mgchapter{Definicja potęgi o wykładniku naturalnym}
+
+\section{Co to jest potęga}
+
+Potęga to skrócony zapis mnożenia tej samej liczby przez siebie. Zamiast pisać długi iloczyn, piszemy go krótko:
+\[
+  \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{5 \text{ czynników}} = 2^5 = 32 .
+\]
+
+\begin{definition}[Potęga]
+Zapis $a^n$ oznacza liczbę $a$ pomnożoną przez siebie $n$ razy. Liczbę $a$ nazywamy \textbf{podstawą}, a liczbę $n$ \textbf{wykładnikiem}.
+\end{definition}
+
+Przykład na liczbach:
+\[
+  \underbrace{3 \cdot 3 \cdot 3 \cdot 3}_{3^4} = 81 .
+\]
+
+\section{Potęga liczby ujemnej}
+
+Przy liczbie ujemnej pilnujemy znaku: parzysta liczba minusów daje $+$, nieparzysta daje $-$.
+\begin{align*}
+  (-2)^6 &= \underbrace{(-2)(-2)}_{4} \cdot \underbrace{(-2)(-2)}_{4} \cdot \underbrace{(-2)(-2)}_{4} = 4 \cdot 4 \cdot 4 = 64, \\
+  (-2)^3 &= (-2)(-2)(-2) = 4 \cdot (-2) = -8 .
+\end{align*}
+Nawias ma znaczenie. Gdy minus jest w nawiasie, do potęgi podnosimy całą liczbę $-3$:
+\[
+  (-3)^4 = (-3)(-3)(-3)(-3) = 81 .
+\]
+Bez nawiasu do potęgi podnosimy tylko $3$, a minus zostaje przed wynikiem:
+\[
+  -3^4 = -(3 \cdot 3 \cdot 3 \cdot 3) = -81 .
+\]
+To nie jest to samo.
+
+\section{Potęga ułamka}
+
+Gdy podstawą jest ułamek, bierzemy go w nawias: do potęgi podnosimy cały ułamek, czyli licznik i mianownik osobno.
+\[
+  \left(\frac{5}{2}\right)^2 = \frac{5}{2} \cdot \frac{5}{2} = \frac{5^2}{2^2} = \frac{25}{4} .
+\]
+Nie mylmy tego z zapisem bez nawiasu, w którym do potęgi podnosimy tylko licznik:
+\[
+  \left(\frac{5}{2}\right)^2 = \frac{25}{4}, \qquad \frac{5^2}{2} = \frac{25}{2} .
+\]
+To są różne liczby.
+
+\section{Potęga liczby dziesiętnej}
+
+Podstawą może być też liczba dziesiętna. Mnożymy ją przez siebie tyle razy, ile wskazuje wykładnik:
+\[
+  0{,}3^2 = 0{,}3 \cdot 0{,}3 = 0{,}09 .
+\]
+
+\section{Dwa szczególne przypadki}
+
+\begin{tip}[Do zapamiętania]
+Każda liczba różna od zera, podniesiona do potęgi zerowej, daje jeden:
+\[
+  a^0 = 1 \quad (a \neq 0) .
+\]
+Zero podniesione do potęgi naturalnej daje zero:
+\[
+  0^n = 0 \quad (n \geq 1) .
+\]
+\end{tip}
+
+Przykład:
+\[
+  12^0 = 1, \qquad 0^6 = 0 .
+\]
+
+\section{Zadania}
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Oblicz $4^3$.
+
+\begin{solution}
+\[
+  4^3 = 4 \cdot 4 \cdot 4 = 16 \cdot 4 = 64 .
+\]
+\textbf{Odpowiedź:} $64$.
+\end{solution}
+\end{problem}
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Oblicz $(-2)^5$.
+
+\begin{solution}
+Wykładnik jest nieparzysty, więc wynik jest ujemny:
+\[
+  (-2)^5 = -(2 \cdot 2 \cdot 2 \cdot 2 \cdot 2) = -32 .
+\]
+\textbf{Odpowiedź:} $-32$.
+\end{solution}
+\end{problem}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Oblicz $\left(\frac{3}{4}\right)^2$.
+
+\begin{solution}
+\[
+  \left(\frac{3}{4}\right)^2 = \frac{3^2}{4^2} = \frac{9}{16} .
+\]
+\textbf{Odpowiedź:} $\frac{9}{16}$.
+\end{solution}
+\end{problem}
+
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Oblicz $0{,}5^3$.
+
+\begin{solution}
+\[
+  0{,}5^3 = 0{,}5 \cdot 0{,}5 \cdot 0{,}5 = 0{,}25 \cdot 0{,}5 = 0{,}125 .
+\]
+\textbf{Odpowiedź:} $0{,}125$.
+\end{solution}
+\end{problem}
+
+% answers: ex5
+\begin{problem}[Poziom podstawowy]
+Oblicz $9^0 + 0^4$.
+
+\begin{solution}
+Każda liczba różna od zera w potędze zerowej daje jeden, a zero w potędze $4$ daje zero:
+\[
+  9^0 + 0^4 = 1 + 0 = 1 .
+\]
+\textbf{Odpowiedź:} $1$.
+\end{solution}
+\end{problem}
+
+\end{document}

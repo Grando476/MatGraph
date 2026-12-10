@@ -1,0 +1,42 @@
+% Reference sample for the registered `line-graph` diagram component.
+% See registry.json (id: line-graph) and docs/library-growth.md.
+% Compile: lualatex (TEXINPUTS must include the library root: ./build.sh does it).
+%
+% Minimalist house style, same discipline as the parabola component: each graph
+% shows the line(s) + a teal dot at the key points (zero, y-intercept, marked
+% lattice point); the numbers live in the caption and on the axis ticks. No
+% in-plot text labels, grid, or auxiliary lines. The [series] option on \mgline
+% draws additional lines (mg/plot2/3) for parallel/perpendicular problems.
+\documentclass{matgraph}
+
+\begin{document}
+
+\section{Komponent: wykres funkcji liniowej}
+
+\begin{plot}[{Funkcja rosnąca: $f(x) = 2x - 6$; miejsce zerowe $x = 3$, przecięcie z osią $OY$ w punkcie $(0, -6)$}]
+\begin{mglinegraph}{-2}{6}{-8}{5}
+  \mgline{2}{-6}
+  \mgroot{3}
+  \mgyintercept{-6}
+\end{mglinegraph}
+\end{plot}
+
+\begin{plot}[{Funkcja malejąca: $f(x) = -\frac{1}{2}x + 2$; miejsce zerowe $x = 4$, przecięcie z osią $OY$ w $(0, 2)$, zaznaczony punkt kratowy $(2, 1)$}]
+\begin{mglinegraph}{-2}{6}{-2}{5}
+  \mgline{-0.5}{2}
+  \mgroot{4}
+  \mgyintercept{2}
+  \mglinepoint{2}{1}
+\end{mglinegraph}
+\end{plot}
+
+\begin{plot}[{Proste równoległe: $y = 3x + 4$ oraz $y = 3x - 1$ (ten sam współczynnik kierunkowy $a = 3$); przecięcia z osią $OY$: $(0, 4)$ i $(0, -1)$}]
+\begin{mglinegraph}{-3}{3}{-6}{8}
+  \mgline{3}{4}
+  \mgline{3}{-1}[2]
+  \mgyintercept{4}
+  \mgyintercept{-1}
+\end{mglinegraph}
+\end{plot}
+
+\end{document}

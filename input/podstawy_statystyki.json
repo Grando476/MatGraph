@@ -1,0 +1,463 @@
+{
+  "id": "cfb51997-5d17-40b5-8ea0-bb0fc0c68b73",
+  "chapter_id": "c09f95f9-9027-4262-8cb7-96b63bda7f27",
+  "name": "Podstawy Statystyki",
+  "created_at": "2026-04-10T07:26:53.365337+00:00",
+  "content_tex": null,
+  "ui_x": 438,
+  "ui_y": 85,
+  "subtopics": [
+    {
+      "id": "976f7d30-cd21-443b-b9b4-1bd9947de4a1",
+      "topic_id": "cfb51997-5d17-40b5-8ea0-bb0fc0c68b73",
+      "name": "Średnia arytmetyczna i ważona",
+      "importance": 5,
+      "created_at": "2026-04-10T07:27:46.889966+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "397b9839-5529-4dea-aef4-0b5e4a7d8316",
+          "subtopic_id": "976f7d30-cd21-443b-b9b4-1bd9947de4a1",
+          "name": "Obliczenie średniej arytmetycznej",
+          "created_at": "2026-04-10T07:28:22.306117+00:00",
+          "exercise": {
+            "id": "7900830c-e40f-4485-a5a9-47a41678fcab",
+            "task_group_id": "397b9839-5529-4dea-aef4-0b5e4a7d8316",
+            "content": {
+              "options": [
+                "$4,0$",
+                "$4,2$",
+                "$5,0$",
+                "$20,0$"
+              ],
+              "question": "Uczeń otrzymał z matematyki następujące oceny: $3, 5, 4, 5, 3$. Jaka jest średnia arytmetyczna tych ocen?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T06:27:41.054361+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Sumujemy wszystkie otrzymane oceny:\n$$ 3 + 5 + 4 + 5 + 3 = 20 $$\n2. Liczymy, ile jest wszystkich ocen. Jest ich $5$.\n3. Dzielimy sumę przez liczbę ocen:\n$$ \\frac{20}{5} = 4,0 $$\nPoprawna odpowiedź to A.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "aa7db2d7-7512-484f-92f9-178703e485b3",
+          "subtopic_id": "976f7d30-cd21-443b-b9b4-1bd9947de4a1",
+          "name": "Obliczanie średniej ważonej",
+          "created_at": "2026-04-10T07:29:06.231113+00:00",
+          "exercise": {
+            "id": "07ca4d54-5ba5-4f72-b23d-d845c90002a0",
+            "task_group_id": "aa7db2d7-7512-484f-92f9-178703e485b3",
+            "content": {
+              "options": [
+                "$3,80$ zł",
+                "$4,00$ zł",
+                "$12,00$ zł",
+                "$3,50$ zł"
+              ],
+              "question": "W sklepie zakupiono $2$ kg jabłek po $3$ zł za kilogram, $1$ kg gruszek po $5$ zł za kilogram oraz $2$ kg śliwek po $4$ zł za kilogram. Jaka jest średnia cena za jeden kilogram zakupionych owoców?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T06:29:14.308034+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Średnia ważona ceny to łączny koszt wszystkich owoców podzielony przez ich całkowitą wagę.\n\n$1$. Łączny koszt:\n$$ (2 \\cdot 3) + (1 \\cdot 5) + (2 \\cdot 4) = 6 + 5 + 8 = 19 \\text{ zł} $$\n\n$2$. Łączna waga:\n$$ 2 + 1 + 2 = 5 \\text{ kg} $$\n\n$3$. Średnia cena:\n$$ \\frac{19 \\text{ zł}}{5 \\text{ kg}} = 3,80 \\text{ zł} $$\n\nPoprawna odpowiedź to A.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "17ed2e76-62c7-41c7-a1dd-f085b8fe81c5",
+          "subtopic_id": "976f7d30-cd21-443b-b9b4-1bd9947de4a1",
+          "name": "Obliczanie elementu zbioru na podstawie średniej zbioru",
+          "created_at": "2026-04-10T07:29:39.154913+00:00",
+          "exercise": {
+            "id": "3d8a3aff-bb37-4013-8f64-4489a3a99339",
+            "task_group_id": "17ed2e76-62c7-41c7-a1dd-f085b8fe81c5",
+            "content": {
+              "options": [
+                "$6$",
+                "$4$",
+                "$5$",
+                "$3$"
+              ],
+              "question": "Uczeń otrzymał z matematyki cztery oceny, których średnia arytmetyczna wynosi $4$. Trzy z tych ocen to $3$, $5$ oraz $4$. Jaką czwartą ocenę otrzymał uczeń?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T06:30:26.949207+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Skoro średnia z czterech ocen wynosi $4$, to ich suma musi wynosić:\n$$ 4 \\cdot 4 = 16 $$\nMamy trzy znane oceny: $3$, $5$, $4$. Ich suma to:\n$$ 3 + 5 + 4 = 12 $$\nBrakująca ocena to różnica między sumą wszystkich ocen a sumą znanych ocen:\n$$ 16 - 12 = 4 $$\nZatem uczeń otrzymał $4$. Poprawna odpowiedź to B.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "04355c75-a06b-42aa-8ba9-85ba2b51760c",
+          "subtopic_id": "976f7d30-cd21-443b-b9b4-1bd9947de4a1",
+          "name": "Obliczanie średniej na podstawie tabeli liczebności",
+          "created_at": "2026-04-10T07:55:58.337729+00:00",
+          "exercise": {
+            "id": "2043b773-8077-452e-b92a-39751a03a492",
+            "task_group_id": "04355c75-a06b-42aa-8ba9-85ba2b51760c",
+            "content": {
+              "options": [
+                "$3,0$",
+                "$3,15$",
+                "$3,5$",
+                "$4,2$"
+              ],
+              "question": "W poniższej tabeli przedstawiono wyniki sprawdzianu z matematyki w pewnej klasie. Oblicz średnią ocen uzyskanych przez uczniów.\n$$ \\begin{array}{|c|c|} \\hline \\text{Ocena} & \\text{Liczba uczniów} \\\\ \\hline 1 & 2 \\\\ \\hline 2 & 4 \\\\ \\hline 3 & 6 \\\\ \\hline 4 & 5 \\\\ \\hline 5 & 3 \\\\ \\hline \\end{array} $$",
+              "correct_index": 1
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-09-25T08:04:38.947129+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Odczytujemy dane z tabeli: ocenę $1$ otrzymało $2$ uczniów, ocenę $2$ otrzymało $4$ uczniów, ocenę $3$ otrzymało $6$ uczniów, ocenę $4$ otrzymało $5$ uczniów, a ocenę $5$ otrzymało $3$ uczniów.\n2. Obliczamy średnią arytmetyczną:\n$$ \\bar{x} = \\frac{1 \\cdot 2 + 2 \\cdot 4 + 3 \\cdot 6 + 4 \\cdot 5 + 5 \\cdot 3}{2 + 4 + 6 + 5 + 3} \\\\[15pt] \\bar{x} = \\frac{2 + 8 + 18 + 20 + 15}{20} \\\\[15pt] \\bar{x} = \\frac{63}{20} = 3,15 $$\nPoprawna odpowiedź to B.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+      "topic_id": "cfb51997-5d17-40b5-8ea0-bb0fc0c68b73",
+      "name": "Procenty i Punkty Procentowe",
+      "importance": 4,
+      "created_at": "2026-04-10T07:36:25.568568+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "23beb488-2268-4d79-8077-74fb0a43ea2b",
+          "subtopic_id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+          "name": "Obliczanie ceny po obniżce/podwyżce",
+          "created_at": "2026-04-10T07:37:41.287475+00:00",
+          "exercise": {
+            "id": "e9d3ccd7-2891-4a2c-9a08-52c953643c78",
+            "task_group_id": "23beb488-2268-4d79-8077-74fb0a43ea2b",
+            "content": {
+              "options": [
+                "$30$ zł",
+                "$170$ zł",
+                "$185$ zł",
+                "$230$ zł"
+              ],
+              "question": "Cena wyjściowa pewnego towaru w sklepie wynosi $200$ zł. Z powodu wyprzedaży cenę tego towaru obniżono o $15\\%$. Ile kosztuje ten towar po obniżce?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:12:22.178622+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Cena początkowa towaru to $200$ zł.\n2. Obniżka wynosi $15\\%$ z ceny $200$ zł. Obliczamy wartość obniżki:\n$$ 0{,}15 \\cdot 200 \\text{ zł} = 30 \\text{ zł} $$\n3. Aby uzyskać cenę po obniżce, odejmujemy wartość obniżki od ceny początkowej:\n$$ 200 \\text{ zł} - 30 \\text{ zł} = 170 \\text{ zł} $$\nPoprawna odpowiedź to B.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "9139b42b-38e3-4e58-9f7c-e747baf8987a",
+          "subtopic_id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+          "name": "Obliczanie procentu z liczby",
+          "created_at": "2026-04-10T07:38:42.434061+00:00",
+          "exercise": {
+            "id": "f6e6f6c0-2207-4158-8768-1869d03a8f3f",
+            "task_group_id": "9139b42b-38e3-4e58-9f7c-e747baf8987a",
+            "content": {
+              "options": [
+                "$10$",
+                "$15$",
+                "$65$",
+                "$29$"
+              ],
+              "question": "W klasie liczącej $25$ uczniów, $40\\%$ stanowią dziewczęta. Ile dziewcząt jest w tej klasie?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:15:58.644348+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Mamy $25$ uczniów w klasie, co stanowi całość, czyli $100\\%$.\n2. Chcemy obliczyć, ile to $40\\%$ z tej liczby.\n3. Zapisujemy procent jako ułamek: $40\\% = \\frac{40}{100} = 0,4$.\n4. Mnożymy liczbę uczniów przez ten ułamek:\n$$ 25 \\cdot 0,4 $$\n5. Obliczenie:\n$$ 25 \\cdot 0,4 = 10 $$\n6. W klasie jest $10$ dziewcząt. Poprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "a16c4074-f812-44e6-94f3-32ebba91d820",
+          "subtopic_id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+          "name": "Obliczanie liczby na podstawie jej procentu",
+          "created_at": "2026-04-10T07:41:20.989242+00:00",
+          "exercise": {
+            "id": "128de2f9-e243-4740-8274-9e0bcea53662",
+            "task_group_id": "a16c4074-f812-44e6-94f3-32ebba91d820",
+            "content": {
+              "options": [
+                "$10\\%$",
+                "$70\\%$",
+                "$30\\%$",
+                "$100\\%$"
+              ],
+              "question": "Liczba $A$ stanowi $20\\%$ liczby $B$, natomiast liczba $B$ stanowi $50\\%$ liczby $C$. Jakim procentem liczby $C$ jest liczba $A$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:17:02.878312+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Mamy trzy liczby: $A$, $B$ oraz $C$. Wiemy, że $A$ to $20\\%$ z $B$. Zapiszmy to jako równanie:\n$$ A = 0,2 \\cdot B $$\n2. Wiemy również, że $B$ to $50\\%$ z $C$, czyli:\n$$ B = 0,5 \\cdot C $$\n3. Aby dowiedzieć się, jakim procentem liczby $C$ jest liczba $A$, podstawiamy wyrażenie na $B$ do wzoru na $A$:\n$$ A = 0,2 \\cdot (0,5 \\cdot C) \\\\[15pt] A = 0,1 \\cdot C $$\n4. Liczba $0,1$ w zapisie procentowym to $10\\%$, ponieważ $0,1 = \\frac{10}{100}$.\n\nPoprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "658e2c62-4b84-450d-86a7-14e627b4bdbf",
+          "subtopic_id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+          "name": "Obliczanie o ile procent liczba x jest większa od liczby y",
+          "created_at": "2026-04-10T07:44:36.91728+00:00",
+          "exercise": {
+            "id": "5c1e1613-8d36-4f2d-acf7-d57e631e1275",
+            "task_group_id": "658e2c62-4b84-450d-86a7-14e627b4bdbf",
+            "content": {
+              "options": [
+                "$((200 - 160) / 160) \\cdot 100\\%$",
+                "$((200 - 160) / 200) \\cdot 100\\%$",
+                "$(160 / 200) \\cdot 100\\%$",
+                "$(200 / 160) \\cdot 100\\%$"
+              ],
+              "question": "Liczba $A$ wynosi $200$, a liczba $B$ wynosi $160$. Które z poniższych wyrażeń pozwala poprawnie obliczyć, o ile procent liczba $A$ jest większa od liczby $B$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:20:07.931338+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Krok 1: Chcemy sprawdzić, o ile procent liczba $A$ ($200$) jest większa od liczby $B$ ($160$).\nKrok 2: Najpierw obliczamy różnicę między liczbami:\n$$ 200 - 160 = 40 $$\nKrok 3: Pytanie brzmi 'o ile większa od $B$', więc naszą bazą (punktem odniesienia) jest liczba $B$, czyli $160$.\nKrok 4: Teraz sprawdzamy, jaką częścią liczby $B$ jest nasza różnica, dzieląc różnicę przez bazę:\n$$ \\frac{40}{160} $$\nKrok 5: Aby zamienić ten ułamek na procenty, mnożymy wynik przez $100\\%$. Otrzymujemy:\n$$ \\frac{200 - 160}{160} \\cdot 100\\% $$\nKrok 6: Porównując to z opcjami, poprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "c26cb783-f615-496c-80f4-c73efaba8a31",
+          "subtopic_id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+          "name": "Obliczanie ceny produktu po zmianie promocji o x procent",
+          "created_at": "2026-04-10T07:45:50.296766+00:00",
+          "exercise": {
+            "id": "bfde57d9-5356-44d3-a7cf-37772478ed5d",
+            "task_group_id": "c26cb783-f615-496c-80f4-c73efaba8a31",
+            "content": {
+              "options": [
+                "$200$ zł",
+                "$192$ zł",
+                "$180$ zł",
+                "$128$ zł"
+              ],
+              "question": "Sklep odzieżowy wprowadził promocję: cena początkowa kurtki została obniżona o $20\\%$. Po tej obniżce cena kurtki wynosi $160$ zł. Jaka była pierwotna cena kurtki przed zastosowaniem promocji?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:21:20.666541+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Oznaczmy cenę początkową jako $x$.\n2. Skoro cenę obniżono o $20\\%$, to nowa cena stanowi $80\\%$ ceny początkowej, ponieważ $100\\% - 20\\% = 80\\%$.\n3. Wiemy, że $80\\%$ ceny początkowej wynosi $160$ zł.\n4. Zapiszmy to za pomocą równania:\n$$ 0,80 \\cdot x = 160 $$\n5. Aby obliczyć $x$, musimy podzielić $160$ przez $0,80$:\n$$ x = \\frac{160}{0,8} = \\frac{1600}{8} = 200 $$\n6. Pierwotna cena kurtki wynosiła $200$ zł. Poprawna odpowiedź to A.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "290b3960-b151-4a3a-9cd3-d61886599522",
+          "subtopic_id": "c65d83cb-4e77-4f12-b5a3-89b05f8778fe",
+          "name": "Obliczanie ceny produktu po zmianie promocji o x punktów procentowych",
+          "created_at": "2026-04-10T07:45:59.115642+00:00",
+          "exercise": {
+            "id": "3986fcec-0ba9-4286-988f-19e231b4f5d6",
+            "task_group_id": "290b3960-b151-4a3a-9cd3-d61886599522",
+            "content": {
+              "options": [
+                "Po zmianie klient płaci $50\\%$ ceny bazowej, czyli $250$ zł.",
+                "Różnica w cenie końcowej między starym a nowym rabatem wynosi $100$ zł.",
+                "Nowy rabat jest o $20\\%$ większy niż poprzedni rabat liczony jako procent z ceny bazowej.",
+                "Po wprowadzeniu nowego rabatu cena produktu wynosi $250$ zł."
+              ],
+              "question": "Producent obniżył cenę artykułu o $20$ punktów procentowych, zmieniając początkowy rabat z $30\\%$ na $50\\%$. Cena bazowa produktu przed rabatami wynosi $500$ zł. Wskaż zdanie FAŁSZYWE:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:23:19.205708+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Cena bazowa $= 500$ zł.\n\n2. Stary rabat: $30\\% \\text{ z } 500 \\text{ zł} = 0,3 \\cdot 500 = 150$ zł. Cena po rabacie: $500 - 150 = 350$ zł.\n\n3. Nowy rabat: $50\\% \\text{ z } 500 \\text{ zł} = 0,5 \\cdot 500 = 250$ zł. Cena po rabacie: $500 - 250 = 250$ zł.\n\n4. Analiza opcji:\n- A: Prawda, klient płaci $250$ zł.\n- B: Różnica w cenie końcowej: $350 \\text{ zł} - 250 \\text{ zł} = 100$ zł. To prawda.\n- C: Różnica między $50\\%$ a $30\\%$ wynosi $20$ punktów procentowych. Stwierdzenie, że rabat jest \"o $20\\%$ większy\" sugeruje mnożenie wartości, co jest matematycznie błędne w kontekście punktów procentowych. To zdanie jest fałszywe.\n- D: Prawda, cena wynosi $250$ zł.\n\nPoprawna odpowiedź to C.",
+            "human_validated": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+      "topic_id": "cfb51997-5d17-40b5-8ea0-bb0fc0c68b73",
+      "name": "Mediana i Dominanta",
+      "importance": 3,
+      "created_at": "2026-04-10T07:31:48.784119+00:00",
+      "video_url": null,
+      "sort_order": 2,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "aa527560-01b5-4d61-856e-ff23fc84cd17",
+          "subtopic_id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+          "name": "Wyznaczanie Mediany",
+          "created_at": "2026-04-10T07:32:18.54311+00:00",
+          "exercise": {
+            "id": "80529fc0-9823-4308-973f-a6fd71fbb98e",
+            "task_group_id": "aa527560-01b5-4d61-856e-ff23fc84cd17",
+            "content": {
+              "options": [
+                "$8$",
+                "$9$",
+                "$7,7$",
+                "$2$"
+              ],
+              "question": "Dany jest zbiór siedmiu liczb naturalnych: $12, 5, 8, 2, 9, 15, 3$. Która z poniższych wartości jest medianą tego zestawu?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:25:31.354402+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Mamy zestaw liczb: $12, 5, 8, 2, 9, 15, 3$. \n2. Aby znaleźć medianę, musimy najpierw ustawić te liczby w kolejności od najmniejszej do największej (rosnąco): \n$$ 2, 3, 5, 8, 9, 12, 15 $$ \n3. W zbiorze mamy $7$ liczb (liczba nieparzysta). Mediana to dokładnie środkowa liczba. \n4. Licząc od lewej lub od prawej, czwarta liczba w kolejności to $8$. Zatem mediana wynosi $8$. \nPoprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "7c2185e4-0682-4448-a680-93308cdab5c6",
+          "subtopic_id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+          "name": "Wyznaczanie Dominanty",
+          "created_at": "2026-04-10T07:32:25.294389+00:00",
+          "exercise": {
+            "id": "f1b96283-5537-4297-95b0-5a6f2f8928d0",
+            "task_group_id": "7c2185e4-0682-4448-a680-93308cdab5c6",
+            "content": {
+              "options": [
+                "$2$",
+                "$3$",
+                "$4$",
+                "$5$"
+              ],
+              "question": "Podczas lekcji matematyki grupa uczniów rzucała kostką do gry. Uzyskano następujące wyniki: $2, 5, 3, 2, 6, 2, 4, 5, 2$. Wyznacz dominantę (modę) tego zestawu danych.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:26:41.905913+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Krok 1: Wypiszmy wyniki rzutów kostką w kolejności od najmniejszego do największego:\n$2, 2, 2, 2, 3, 4, 5, 5, 6$\n\nKrok 2: Policzymy, ile razy występuje każda z liczb:\n$$ \\begin{array}{l} \\text{liczba } 2 \\text{ występuje } 4 \\text{ razy} \\\\[15pt] \\text{liczba } 3 \\text{ występuje } 1 \\text{ raz} \\\\[15pt] \\text{liczba } 4 \\text{ występuje } 1 \\text{ raz} \\\\[15pt] \\text{liczba } 5 \\text{ występuje } 2 \\text{ razy} \\\\[15pt] \\text{liczba } 6 \\text{ występuje } 1 \\text{ raz} \\end{array} $$\n\nKrok 3: Dominanta (moda) to wartość, która w danym zbiorze pojawia się najczęściej. Skoro liczba $2$ występuje aż $4$ razy, a pozostałe liczby rzadziej, to dominantą jest $2$. Poprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "8f30b6f0-6d9e-41d8-b082-3d7f7c906243",
+          "subtopic_id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+          "name": "Wyznaczanie elementu zbioru na podstawie mediany oraz pozostałych elementów zbioru",
+          "created_at": "2026-04-10T07:34:23.26223+00:00",
+          "exercise": {
+            "id": "e71b6643-e43f-42da-b347-3b3e2503dc06",
+            "task_group_id": "8f30b6f0-6d9e-41d8-b082-3d7f7c906243",
+            "content": {
+              "options": [
+                "$x = 5$",
+                "$x = 7$",
+                "$x = 8$",
+                "$x = 9$"
+              ],
+              "question": "Dany jest uporządkowany rosnąco zbiór pięciu liczb naturalnych: $2, 5, x, 10, 12$. Wiadomo, że mediana tego zbioru wynosi $7$. Wyznacz wartość liczby $x$.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:28:53.4586+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Mamy zestaw liczb: $2, 5, x, 10, 12$. Zbiór jest uporządkowany rosnąco.\n2. Mediana w zbiorze o nieparzystej liczbie elementów (pięć liczb) to dokładnie środkowy element.\n3. Środkowym elementem w naszym ciągu jest $x$.\n4. Z treści zadania wiemy, że mediana wynosi $7$.\n5. Zatem wartość $x$ musi być równa $7$. Poprawna odpowiedź to B.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "40708491-f6c1-4eca-bdf3-079d003333fb",
+          "subtopic_id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+          "name": "Wyznaczanie elementu zbioru na podstawie dominanty oraz pozostałych elementów zbioru",
+          "created_at": "2026-04-10T07:34:31.69432+00:00",
+          "exercise": {
+            "id": "1d0b8bfc-f694-4d0c-95fd-c6f437705b3e",
+            "task_group_id": "40708491-f6c1-4eca-bdf3-079d003333fb",
+            "content": {
+              "options": [
+                "$x = 3$",
+                "$x = 2$",
+                "$x = 8$",
+                "$x = 9$"
+              ],
+              "question": "Dany jest zbiór sześciu liczb: $\\{2, 5, 5, 8, 9, x\\}$. Wiadomo, że zbiór ten posiada dokładnie jedną dominantę (modę) i jest ona równa $5$. Którą z poniższych wartości może przyjąć liczba $x$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:32:01.265241+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy zbiór sześciu liczb: $\\{2, 5, 5, 8, 9, x\\}$. Dominanta to liczba, która w zbiorze występuje najczęściej. W naszym zbiorze liczba $5$ pojawia się dwa razy. Aby $5$ było jedyną dominantą, żadna inna liczba nie może występować dwa lub więcej razy. Sprawdźmy opcje:\n\nJeśli $x = 3$, zbiór to $\\{2, 5, 5, 8, 9, 3\\}$. Liczba $5$ występuje dwa razy, reszta liczb po jednym razie. Warunek jest spełniony.\nJeśli $x = 2$, zbiór to $\\{2, 5, 5, 8, 9, 2\\}$. Liczby $2$ i $5$ występują po dwa razy – mamy dwie dominanty.\nJeśli $x = 8$, zbiór to $\\{2, 5, 5, 8, 9, 8\\}$. Liczby $5$ i $8$ występują po dwa razy – dwie dominanty.\nJeśli $x = 9$, zbiór to $\\{2, 5, 5, 8, 9, 9\\}$. Liczby $5$ i $9$ występują po dwa razy – dwie dominanty.\n\nJedyną poprawną odpowiedzią jest A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "f8130793-7182-4541-bd27-bc0cfce4c0a7",
+          "subtopic_id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+          "name": "Wyznaczanie mediany z tabeli liczebności",
+          "created_at": "2026-04-10T07:56:10.652651+00:00",
+          "exercise": {
+            "id": "7d1b6148-ddfd-418a-b67f-4af3177fe996",
+            "task_group_id": "f8130793-7182-4541-bd27-bc0cfce4c0a7",
+            "content": {
+              "options": [
+                "$x = 3$",
+                "$x = 4$",
+                "$x = 5$",
+                "$x = 6$"
+              ],
+              "question": "W serii $20$ rzutów sześcienną kostką otrzymano następujące wyniki:\n$$ \\begin{array}{|c|c|c|c|c|c|c|} \\hline \\text{Wynik} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Liczebność} & 2 & 4 & x & 3 & 4 & 3 \\\\ \\hline \\end{array} $$\n\nSuma wszystkich rzutów wynosi $20$. Wiadomo, że mediana tego zestawu danych wynosi $3,5$. Ile wynosi niewiadoma $x$?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-09-25T08:34:16.24858+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Suma wszystkich rzutów jest równa $20$, zatem:\n$$ 2 + 4 + x + 3 + 4 + 3 = 20 \\\\[15pt] 16 + x = 20 \\\\[15pt] x = 4 $$\n\nSprawdźmy, czy dla $x = 4$ mediana wynosi $3,5$. Uporządkowany ciąg wyników dla $20$ rzutów to:\n- Pozycje $1-2$: $1$\n- Pozycje $3-6$: $2$\n- Pozycje $7-10$: $3$\n- Pozycje $11-13$: $4$\n\nMediana to średnia z $10.$ i $11.$ wyniku:\n$$ \\text{Mediana} = \\frac{3 + 4}{2} = \\frac{7}{2} = 3,5 $$\n\nOtrzymany wynik jest zgodny z treścią zadania. Poprawna odpowiedź to B.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "0cd40f64-a46f-429e-91aa-50c144ccb6fd",
+          "subtopic_id": "b262cf8c-3c97-4559-99eb-b99a43cf6121",
+          "name": "Wyznaczanie dominanty z tabeli liczebności",
+          "created_at": "2026-04-10T07:56:15.10965+00:00",
+          "exercise": {
+            "id": "b45b4df3-b481-4ce7-a896-aa59686e50cd",
+            "task_group_id": "0cd40f64-a46f-429e-91aa-50c144ccb6fd",
+            "content": {
+              "options": [
+                "$8$",
+                "$5$",
+                "$2$",
+                "$3$"
+              ],
+              "question": "W tabeli poniżej przedstawiono wyniki uzyskane przez uczniów z testu matematycznego. Wynik $1$ oznacza najniższą liczbę punktów, a wynik $5$ najwyższą. Wyznacz dominantę (modę) tego zestawu wyników.\n\n$$ \\begin{array}{|c|c|c|c|c|c|} \\hline \\text{Wynik (punkty)} & 1 & 2 & 3 & 4 & 5 \\\\ \\hline \\text{Liczba uczniów} & 3 & 7 & 5 & 2 & 8 \\\\ \\hline \\end{array} $$",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:36:36.288153+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Dominanta (moda) to wartość, która w danym zbiorze danych występuje najczęściej.\n\n1. Odczytujemy dane z tabeli:\n- wynik $1$ wystąpił u $3$ uczniów,\n- wynik $2$ u $7$ uczniów,\n- wynik $3$ u $5$ uczniów,\n- wynik $4$ u $2$ uczniów,\n- wynik $5$ u $8$ uczniów.\n\n2. Szukamy największej liczby uczniów w drugim wierszu tabeli:\n$$ \\max\\{3, 7, 5, 2, 8\\} = 8 $$\n\n3. Odczytujemy wynik przypisany do tej liczby: dla $8$ uczniów wynik wynosi $5$. Zatem dominantą jest $5$. Poprawna odpowiedź to B.",
+            "human_validated": false
+          }
+        }
+      ]
+    }
+  ]
+}

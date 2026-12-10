@@ -1,0 +1,24 @@
+{
+  "subtemat": "Definicja potęgi o wykładniku naturalnym",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Wartość wyrażenia 2^5 + 7^0 + 0^6 jest równa (A. 11, B. 32, C. 33, D. 39).",
+      "final_answer_tex": "C. $33$",
+      "answer_check": {"kind": "numeric", "expr": "2**5 + 7**0 + 0**6", "value": 33, "tol": 0}
+    },
+    {
+      "id": "ex2",
+      "statement": "Oblicz (1 1/2)^2 - 0,2^2.",
+      "final_answer_tex": "$2{,}21$",
+      "answer_check": {"kind": "numeric", "expr": "Rational(3,2)**2 - Rational(1,5)**2", "value": 2.21, "tol": 1e-9}
+    },
+    {
+      "id": "ex3",
+      "statement": "Oblicz (-2)^3 - 2^4 + (-1/2)^2.",
+      "final_answer_tex": "$-23\\frac{3}{4}$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "(-2)**3 - 2**4 + Rational(-1,2)**2", "expected": "Rational(-95,4)"}
+    }
+  ]
+}

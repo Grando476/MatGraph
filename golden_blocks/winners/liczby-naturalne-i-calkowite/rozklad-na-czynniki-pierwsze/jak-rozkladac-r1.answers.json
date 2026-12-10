@@ -1,0 +1,42 @@
+{
+  "subtemat": "Rozkład na czynniki pierwsze",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Rozłóż 276 na czynniki pierwsze (zapis potęgowy).",
+      "final_answer_tex": "$2^2 \\cdot 3 \\cdot 23$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**2 * 3 * 23", "expected": "276"}
+    },
+    {
+      "id": "ex2",
+      "statement": "Rozłóż 363 na czynniki pierwsze.",
+      "final_answer_tex": "$3 \\cdot 11^2$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "3 * 11**2", "expected": "363"}
+    },
+    {
+      "id": "ex3",
+      "statement": "Wybierz rozkład 132: A. 2·6·11, B. 1·2^2·3·11, C. 2·3·11, D. 2^2·3·11.",
+      "final_answer_tex": "D. $2^2 \\cdot 3 \\cdot 11$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**2 * 3 * 11", "expected": "132"}
+    },
+    {
+      "id": "ex4",
+      "statement": "Która z liczb 51, 57, 91, 47 jest pierwsza? Pozostałe rozłóż (51=3·17, 57=3·19, 91=7·13).",
+      "final_answer_tex": "$47$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "(primepi(47) - primepi(46)) + (primepi(51) - primepi(50)) + (primepi(57) - primepi(56)) + (primepi(91) - primepi(90))", "expected": "1"}
+    },
+    {
+      "id": "ex5",
+      "statement": "Wybierz rozkład 12^3·33: A. 2^5·3^4·11, B. 2^6·3^4·11, C. 2^6·3^3·11, D. 2^6·3^3·33.",
+      "final_answer_tex": "B. $2^6 \\cdot 3^4 \\cdot 11$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**6 * 3**4 * 11", "expected": "12**3 * 33"}
+    },
+    {
+      "id": "ex6",
+      "statement": "828 = 2^a · 3^b · 23. Wyznacz a i b.",
+      "final_answer_tex": "$a = 2,\\ b = 2$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**2 * 3**2 * 23", "expected": "828"}
+    }
+  ]
+}

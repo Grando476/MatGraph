@@ -1,0 +1,26 @@
+% Reference sample for the registered `split-set` diagram component.
+% See registry.json (id: split-set) and docs/library-growth.md.
+% Compile: lualatex (TEXINPUTS must include the library root: ./build.sh does it).
+\documentclass{matgraph}
+
+\begin{document}
+
+\section{Komponent: zbiór podzielony na dwie części}
+
+\begin{plot}[{Liczby rzeczywiste to liczby wymierne i niewymierne: żadna liczba nie jest jednocześnie wymierna i niewymierna}]
+\begin{mgsplit}
+  \mgsplitset{whole}{liczby rzeczywiste $\mathbb{R}$}{}
+  \mgsplitset{left}{wymierne $\mathbb{W}$}{$-3,\ 0,\ \tfrac12$\\[2pt]$0{,}25,\ 0{,}(3)$}
+  \mgsplitset{right}{niewymierne}{$\sqrt{2},\ \pi$\\[2pt]$\sqrt{20}$}
+\end{mgsplit}
+\end{plot}
+
+\begin{plot}[{Parzyste i nieparzyste liczby całkowite}]
+\begin{mgsplit}
+  \mgsplitset{whole}{liczby całkowite}{}
+  \mgsplitset{left}{parzyste}{$-2,\ 0,\ 2$}
+  \mgsplitset{right}{nieparzyste}{$-1,\ 1,\ 3$}
+\end{mgsplit}
+\end{plot}
+
+\end{document}

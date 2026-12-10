@@ -1,0 +1,57 @@
+{
+  "$schema_note": "Canonical answers sidecar (contract: docs/authoring-workflow.md). Like samples/sample.tex for LaTeX QA, this is the fixture the Tier-2 answer-verification gate always exercises — one exercise per answer_check kind, incl. one 'unverifiable' so the WARN path stays visible.",
+  "subtemat": "Przykład kanoniczny (fixture QA)",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Zapisz w postaci jednej potęgi: 2^3 · 2^5.",
+      "final_answer_tex": "$2^{8}$",
+      "answer_check": {
+        "kind": "sympy_equiv",
+        "expr": "2**3 * 2**5",
+        "expected": "2**8"
+      }
+    },
+    {
+      "id": "ex2",
+      "statement": "Oblicz wartość wyrażenia 3/4 + 1/4.",
+      "final_answer_tex": "$1$",
+      "answer_check": {
+        "kind": "numeric",
+        "expr": "Rational(3,4) + Rational(1,4)",
+        "value": 1
+      }
+    },
+    {
+      "id": "ex3",
+      "statement": "Zapisz zbiór rozwiązań nierówności |x| ≥ 3 jako sumę przedziałów.",
+      "final_answer_tex": "$(-\\infty, -3] \\cup [3, \\infty)$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Union(Interval(-oo, -3), Interval(3, oo))",
+        "expected": "solveset(Abs(x) >= 3, x, S.Reals)"
+      }
+    },
+    {
+      "id": "ex4",
+      "statement": "Rozwiąż równanie x² − 5x + 6 = 0.",
+      "final_answer_tex": "$x \\in \\{2, 3\\}$",
+      "answer_check": {
+        "kind": "equation_solutions",
+        "equation": "x**2 - 5*x + 6",
+        "var": "x",
+        "expected": "{2, 3}"
+      }
+    },
+    {
+      "id": "ex5",
+      "statement": "Uzasadnij, że suma dwóch kolejnych liczb nieparzystych jest podzielna przez 4.",
+      "final_answer_tex": "$(2k+1) + (2k+3) = 4(k+1)$",
+      "answer_check": {
+        "kind": "unverifiable",
+        "reason": "dowód/uzasadnienie — wymaga oceny przez człowieka (lub /evaluate), nie liczy się jako zweryfikowane"
+      }
+    }
+  ]
+}

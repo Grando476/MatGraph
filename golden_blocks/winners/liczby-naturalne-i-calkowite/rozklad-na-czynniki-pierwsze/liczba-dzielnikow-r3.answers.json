@@ -1,0 +1,30 @@
+{
+  "subtemat": "Rozkład na czynniki pierwsze",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Ile dzielników naturalnych ma 348? A. 3, B. 4, C. 7, D. 12 (348 = 2^2·3·29).",
+      "final_answer_tex": "D. $12$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "divisor_count(348)", "expected": "(2+1)*(1+1)*(1+1)"}
+    },
+    {
+      "id": "ex2",
+      "statement": "Zbiór wszystkich dzielników naturalnych liczby 98: A. {2,7,14,49}, B. {0,1,2,7,14,49,98}, C. {1,2,7,14,49,98}, D. {1,2,7,14,98}.",
+      "final_answer_tex": "C. $\\{1, 2, 7, 14, 49, 98\\}$",
+      "answer_check": {"kind": "set_equiv", "expr": "divisors(98)", "expected": "{1, 2, 7, 14, 49, 98}"}
+    },
+    {
+      "id": "ex3",
+      "statement": "Ile dzielników naturalnych ma liczba 14^2 · 7?",
+      "final_answer_tex": "$12$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "divisor_count(14**2 * 7)", "expected": "12"}
+    },
+    {
+      "id": "ex4",
+      "statement": "Dokładnie dwa dzielniki naturalne ma liczba: A. 1, B. 329, C. 331, D. 361 (liczby dzielników: 1, 4, 2, 3).",
+      "final_answer_tex": "C. $331$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "divisor_count(331) + Min(Abs(divisor_count(1) - 2), Abs(divisor_count(329) - 2), Abs(divisor_count(361) - 2))", "expected": "3"}
+    }
+  ]
+}

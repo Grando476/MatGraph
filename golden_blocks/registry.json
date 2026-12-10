@@ -1,0 +1,88 @@
+{
+  "target": 8,
+  "golden": [
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "jak-rozkladac",
+      "title": "Jak rozkładać liczbę na czynniki pierwsze",
+      "path": "golden_blocks/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/jak-rozkladac.tex",
+      "tags": [
+        "method",
+        "worked-example",
+        "visual"
+      ],
+      "source_round": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac--r3",
+      "date": "2026-10-05"
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "liczba-dzielnikow",
+      "title": "Ile liczba ma dzielników",
+      "path": "golden_blocks/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/liczba-dzielnikow.tex",
+      "tags": [
+        "theory",
+        "method"
+      ],
+      "source_round": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow--r5",
+      "date": "2026-10-05"
+    },
+    {
+      "id": "zbiory/dzialania-na-przedzialach--zapis-i-os",
+      "stem": "zbiory/dzialania-na-przedzialach",
+      "block": "zapis-i-os",
+      "title": "Jak zapisujemy przedział i jak go rysujemy",
+      "path": "golden_blocks/zbiory/dzialania-na-przedzialach/zapis-i-os.tex",
+      "tags": [
+        "theory",
+        "method",
+        "visual"
+      ],
+      "source_round": "zbiory/dzialania-na-przedzialach--zapis-i-os--r3",
+      "date": "2026-10-08"
+    },
+    {
+      "id": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym--co-oznacza-potega",
+      "stem": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym",
+      "block": "co-oznacza-potega",
+      "title": "Co oznacza potęga i jak ją liczyć",
+      "path": "golden_blocks/potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym/co-oznacza-potega.tex",
+      "tags": [
+        "theory",
+        "method",
+        "worked-example"
+      ],
+      "source_round": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym--co-oznacza-potega--r1",
+      "date": "2026-10-08"
+    },
+    {
+      "id": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie--mnozenie-dzielenie-potegi",
+      "stem": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie",
+      "block": "mnozenie-dzielenie-potegi",
+      "title": "Mnożenie i dzielenie potęg o tych samych podstawach",
+      "path": "golden_blocks/potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie/mnozenie-dzielenie-potegi.tex",
+      "tags": [
+        "theory",
+        "method",
+        "worked-example"
+      ],
+      "source_round": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie--mnozenie-dzielenie-potegi--r1",
+      "date": "2026-10-08"
+    },
+    {
+      "id": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie--suma-logarytmow",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "block": "suma-logarytmow",
+      "title": "Suma logarytmów",
+      "path": "golden_blocks/logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/suma-logarytmow.tex",
+      "tags": [
+        "theory",
+        "method",
+        "worked-example"
+      ],
+      "source_round": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie--suma-logarytmow--r4",
+      "date": "2026-10-10"
+    }
+  ]
+}

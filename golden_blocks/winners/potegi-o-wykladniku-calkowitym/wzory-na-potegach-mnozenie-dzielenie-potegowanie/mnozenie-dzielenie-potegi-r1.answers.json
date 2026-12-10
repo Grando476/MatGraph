@@ -1,0 +1,12 @@
+{
+  "subtemat": "Wzory na Potęgach, mnożenie, dzielenie, potęgowanie, wykładnik ujemny",
+  "track": "podstawowa",
+  "exercises": [
+    {"id": "ex1", "statement": "Zapisz w postaci jednej potęgi i oblicz: (-2)^3 · (-2)^2.", "final_answer_tex": "$(-2)^5 = -32$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "(-2)**3 * (-2)**2", "expected": "-32"}},
+    {"id": "ex2", "statement": "Oblicz (10^9 · 10^3) / 10^10.", "final_answer_tex": "$100$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "(10**9 * 10**3) / 10**10", "expected": "100"}},
+    {"id": "ex3", "statement": "Uprość a^5 · a · a^2.", "final_answer_tex": "$a^8$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "a**5 * a * a**2", "expected": "a**8"}}
+  ]
+}

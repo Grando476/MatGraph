@@ -1,0 +1,345 @@
+{
+  "id": "c469e57a-f0b6-4f7e-880f-10338a3c0db5",
+  "chapter_id": "852a54fc-35c3-4920-a8fe-767b3f3374b6",
+  "name": "Układ współrzędnych",
+  "created_at": "2026-04-13T09:59:11.365027+00:00",
+  "content_tex": null,
+  "ui_x": 391,
+  "ui_y": 613,
+  "subtopics": [
+    {
+      "id": "1e22782e-fe5d-4a98-82aa-609708643c29",
+      "topic_id": "c469e57a-f0b6-4f7e-880f-10338a3c0db5",
+      "name": "Punkty i płaszczyzna",
+      "importance": 4,
+      "created_at": "2026-04-13T10:07:44.998402+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "1911242b-6f09-4673-af73-95297c67ab6f",
+          "subtopic_id": "1e22782e-fe5d-4a98-82aa-609708643c29",
+          "name": "Odczytywanie współrzędnych punktu",
+          "created_at": "2026-04-13T10:08:05.731237+00:00",
+          "exercise": {
+            "id": "1de63cb7-7b84-4061-a8fc-2ed35b8eecde",
+            "task_group_id": "1911242b-6f09-4673-af73-95297c67ab6f",
+            "content": {
+              "options": [
+                "$A = (5, 3)$",
+                "$A = (3, 5)$",
+                "$A = (-3, 5)$",
+                "$A = (3, -5)$"
+              ],
+              "question": "W układzie współrzędnych zaznaczono punkt $A$, który znajduje się $3$ jednostki w prawo od osi $OY$ oraz $5$ jednostek w górę od osi $OX$. Jakie są współrzędne punktu $A$?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T15:30:46.250061+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Punkt w układzie współrzędnych zapisujemy jako $(x, y)$. Współrzędna $x$ to odległość od osi $OY$ w poziomie (w prawo to plus, w lewo minus). Skoro punkt jest $3$ jednostki w prawo, to $x = 3$. Współrzędna $y$ to odległość od osi $OX$ w pionie (w górę to plus, w dół minus). Skoro jest $5$ jednostek w górę, to $y = 5$. Zatem punkt to $(3, 5)$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "c307ae81-c27f-4088-8750-5f8231b6cc3b",
+          "subtopic_id": "1e22782e-fe5d-4a98-82aa-609708643c29",
+          "name": "Lokalizacja punktu w ćwiartkach",
+          "created_at": "2026-04-13T10:08:25.528365+00:00",
+          "exercise": {
+            "id": "bdf7586c-c778-4a4e-9210-d21c18bc3d1b",
+            "task_group_id": "c307ae81-c27f-4088-8750-5f8231b6cc3b",
+            "content": {
+              "options": [
+                "W pierwszej",
+                "W drugiej",
+                "W trzeciej",
+                "W czwartej"
+              ],
+              "question": "Punkt $P$ ma współrzędne $(-5, 3)$. W której ćwiartce układu współrzędnych znajduje się ten punkt?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T15:33:53.738772+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Punkt $P$ ma współrzędne $(-5, 3)$. Pierwsza liczba to $x$ (oś pozioma), druga to $y$ (oś pionowa).\n\nAnaliza współrzędnych:\n$$ x = -5 < 0 \\\\[15pt] y = 3 > 0 $$\n\nPonieważ $x$ jest ujemne, punkt leży po lewej stronie osi pionowej. Ponieważ $y$ jest dodatnie, punkt leży nad osią poziomą. Lewa górna ćwiartka to druga ćwiartka.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "dbdcdbb5-6470-4a41-acf7-69c83d7fa864",
+          "subtopic_id": "1e22782e-fe5d-4a98-82aa-609708643c29",
+          "name": "Odległość punktu od osi",
+          "created_at": "2026-04-13T10:11:28.716511+00:00",
+          "exercise": {
+            "id": "e8234c45-c566-4c76-9b64-65d990cf9def",
+            "task_group_id": "dbdcdbb5-6470-4a41-acf7-69c83d7fa864",
+            "content": {
+              "options": [
+                "$3$",
+                "$5$",
+                "$8$",
+                "$15$"
+              ],
+              "question": "Punkt $P$ ma współrzędne $(3, 5)$. Jaka jest odległość tego punktu od osi $OY$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T15:40:45.997091+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Punkt $P(3, 5)$ ma współrzędną $x=3$ oraz $y=5$. Odległość punktu od osi $OY$ to zawsze wartość bezwzględna z pierwszej współrzędnej ($x$): \n$$ |x| = |3| = 3 $$",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1071e99-4c51-469e-9a65-eb572f6bc6d2",
+      "topic_id": "c469e57a-f0b6-4f7e-880f-10338a3c0db5",
+      "name": "Odcinek w układzie współrzędnych",
+      "importance": 3,
+      "created_at": "2026-04-13T10:18:41.0425+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "994cd8e6-139a-463c-b6f7-ef78c4810c48",
+          "subtopic_id": "b1071e99-4c51-469e-9a65-eb572f6bc6d2",
+          "name": "Długość odcinka (po osiach)",
+          "created_at": "2026-04-13T10:18:50.355915+00:00",
+          "exercise": {
+            "id": "7b0a2f7f-766f-464d-892f-9f5e70d032fd",
+            "task_group_id": "994cd8e6-139a-463c-b6f7-ef78c4810c48",
+            "content": {
+              "options": [
+                "$k = 4$ lub $k = -10$",
+                "$k = 10$",
+                "$k = 4$",
+                "$k = 4$ lub $k = 10$"
+              ],
+              "question": "Dany jest odcinek o końcach w punktach $P = (-3, 4)$ oraz $Q = (k, 4)$. Długość tego odcinka wynosi $7$. Wskaż poprawną wartość parametru $k$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-06-13T16:27:24.318382+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Punkty $P = (-3, 4)$ i $Q = (k, 4)$ mają tę samą współrzędną $y$, więc odległość między nimi to różnica współrzędnych $x$: $|k - (-3)| = |k + 3|$. Skoro długość wynosi $7$, otrzymujemy równanie:\n$$ |k + 3| = 7 $$\nRozwiązujemy dwa przypadki:\n$$ k + 3 = 7 \\implies k = 4 \\\\[15pt] k + 3 = -7 \\implies k = -10 $$\nPoprawna odpowiedź to $k = 4$ lub $k = -10$.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "249c9191-2b1c-45b3-a5db-9ba08acb6746",
+          "subtopic_id": "b1071e99-4c51-469e-9a65-eb572f6bc6d2",
+          "name": "Długość odcinka (dowolnego)",
+          "created_at": "2026-04-13T10:19:00.883588+00:00",
+          "exercise": {
+            "id": "210dfd92-11e3-4c74-bbdd-7e005019a86d",
+            "task_group_id": "249c9191-2b1c-45b3-a5db-9ba08acb6746",
+            "content": {
+              "options": [
+                "$3$",
+                "$4$",
+                "$5$",
+                "$7$"
+              ],
+              "question": "Dana jest długość odcinka $AB$ w układzie współrzędnych, gdzie $A = (1, 1)$ oraz $B = (4, 5)$. Jaka jest długość tego odcinka?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T17:01:28.20173+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy punkty $A = (1, 1)$ oraz $B = (4, 5)$. Odległość między nimi obliczamy, wyznaczając różnice współrzędnych:\n$$ \\Delta x = 4 - 1 = 3 \\\\[15pt] \\Delta y = 5 - 1 = 4 $$\nSzukany odcinek jest przeciwprostokątną trójkąta o przyprostokątnych $3$ oraz $4$. Z twierdzenia Pitagorasa:\n$$ d^2 = 3^2 + 4^2 \\\\[15pt] d^2 = 9 + 16 \\\\[15pt] d^2 = 25 \\\\[15pt] d = \\sqrt{25} = 5 $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "2955df04-3905-4486-8f40-8d717f84b3b1",
+          "subtopic_id": "b1071e99-4c51-469e-9a65-eb572f6bc6d2",
+          "name": "Środek odcinka",
+          "created_at": "2026-04-13T10:19:08.88579+00:00",
+          "exercise": {
+            "id": "c27cc01b-fc36-4bc1-b560-5046c9ed98af",
+            "task_group_id": "2955df04-3905-4486-8f40-8d717f84b3b1",
+            "content": {
+              "options": [
+                "$S = (4, 3)$",
+                "$S = (8, 6)$",
+                "$S = (3, 4)$",
+                "$S = (4, 6)$"
+              ],
+              "question": "Punkt $S$ jest środkiem odcinka $AB$. Współrzędne końców odcinka to $A = (2, 4)$ oraz $B = (6, 2)$. Jakie są współrzędne punktu $S$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T17:07:58.3523+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Aby znaleźć środek odcinka, musimy wyciągnąć średnią arytmetyczną z odpowiednich współrzędnych końców odcinka. Współrzędna $x$ środka to $\\frac{x_1 + x_2}{2}$, a współrzędna $y$ to $\\frac{y_1 + y_2}{2}$.\n\nDla punktów $A = (2, 4)$ oraz $B = (6, 2)$ otrzymujemy:\n$$ x = \\frac{2 + 6}{2} = \\frac{8}{2} = 4 \\\\[15pt] y = \\frac{4 + 2}{2} = \\frac{6}{2} = 3 $$\nPunkt $S$ ma współrzędne $(4, 3)$.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "f653971f-e73c-4e3c-9f5c-ec768a51e2c5",
+      "topic_id": "c469e57a-f0b6-4f7e-880f-10338a3c0db5",
+      "name": "Figury w układzie współrzędnych",
+      "importance": 2,
+      "created_at": "2026-04-13T10:20:32.163261+00:00",
+      "video_url": null,
+      "sort_order": 2,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "ac0c883c-6019-4e25-ad9d-97bcab2c9b79",
+          "subtopic_id": "f653971f-e73c-4e3c-9f5c-ec768a51e2c5",
+          "name": "Obliczanie obwodów wielokątów",
+          "created_at": "2026-04-13T10:20:43.918763+00:00",
+          "exercise": {
+            "id": "b4b20f37-b6ce-49c6-88b3-7dd8a10001fa",
+            "task_group_id": "ac0c883c-6019-4e25-ad9d-97bcab2c9b79",
+            "content": {
+              "options": [
+                "$7$",
+                "$12$",
+                "$14$",
+                "$20$"
+              ],
+              "question": "W układzie współrzędnych dany jest prostokąt o wierzchołkach $A(1, 1)$, $B(5, 1)$, $C(5, 4)$ oraz $D(1, 4)$. Jaki jest obwód tego prostokąta?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T17:17:38.992165+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Mamy punkty $A(1, 1)$, $B(5, 1)$, $C(5, 4)$, $D(1, 4)$.\n2. Bok $AB$ leży na wysokości $y=1$. Jego długość to różnica współrzędnych $x$:\n$$ 5 - 1 = 4 $$\n3. Bok $BC$ leży na pionowej linii $x=5$. Jego długość to różnica współrzędnych $y$:\n$$ 4 - 1 = 3 $$\n4. Prostokąt ma dwie pary takich samych boków, więc mamy dwa boki o długości $4$ i dwa boki o długości $3$.\n5. Obwód to suma wszystkich boków:\n$$ 4 + 3 + 4 + 3 = 14 $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "75ee63d3-7258-458f-a580-73b8249d5f30",
+          "subtopic_id": "f653971f-e73c-4e3c-9f5c-ec768a51e2c5",
+          "name": "Obliczanie Pola figur (boki równoległe do osi)",
+          "created_at": "2026-04-13T10:22:15.551665+00:00",
+          "exercise": {
+            "id": "b57f03e4-1e72-4c98-b7e9-ebebada2e1cf",
+            "task_group_id": "75ee63d3-7258-458f-a580-73b8249d5f30",
+            "content": {
+              "options": [
+                "$7$",
+                "$12$",
+                "$20$",
+                "$16$"
+              ],
+              "question": "Prostokąt ma wierzchołki w punktach $A=(1,1)$, $B=(5,1)$, $C=(5,4)$ oraz $D=(1,4)$. Ile wynosi pole tego prostokąta?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T17:52:59.786257+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Długość boku $AB$ obliczamy jako różnicę współrzędnych $x$:\n$$ |AB| = 5 - 1 = 4 $$\nDługość boku $AD$ obliczamy jako różnicę współrzędnych $y$:\n$$ |AD| = 4 - 1 = 3 $$\nPole prostokąta to iloczyn jego boków:\n$$ P = 4 \\cdot 3 = 12 $$",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "0a6157be-028f-444b-90f2-4f2900537845",
+      "topic_id": "c469e57a-f0b6-4f7e-880f-10338a3c0db5",
+      "name": "Podstawowe przekształcenia geometryczne",
+      "importance": 2,
+      "created_at": "2026-04-13T10:23:56.967373+00:00",
+      "video_url": null,
+      "sort_order": 3,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "9a158610-efa0-40da-be90-06bcb6db77db",
+          "subtopic_id": "0a6157be-028f-444b-90f2-4f2900537845",
+          "name": "Wyznaczanie współrzędnych punktu po symetrii względem początku układu współrzędnych",
+          "created_at": "2026-04-13T10:25:17.397558+00:00",
+          "exercise": {
+            "id": "a1a239c2-8247-432f-a2a9-fe2e63aba97e",
+            "task_group_id": "9a158610-efa0-40da-be90-06bcb6db77db",
+            "content": {
+              "options": [
+                "$-1$",
+                "$1$",
+                "$0$",
+                "$-5$"
+              ],
+              "question": "Punkt $P(x, y)$ jest obrazem punktu $K(2, -3)$ w symetrii względem początku układu współrzędnych. Punkt $S(a, b)$ jest obrazem punktu $P$ w symetrii względem początku układu współrzędnych. Ile wynosi wartość wyrażenia $a + b$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-06-13T18:14:09.115392+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Dla punktu $K = (2, -3)$, obraz w symetrii względem $(0, 0)$ to $P = (-2, 3)$. Punkt $S(a, b)$ jest obrazem $P$ w symetrii względem $(0, 0)$, więc:\n$$ S = (-(-2), -3) = (2, -3) $$\nWartość wyrażenia $a + b$ wynosi:\n$$ a + b = 2 + (-3) = -1 $$",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "1ab4143c-6305-45b1-8a6a-e907d3521efc",
+          "subtopic_id": "0a6157be-028f-444b-90f2-4f2900537845",
+          "name": "Wyznaczanie współrzędnych punktu po symetrii względem osi OX lub osi OY",
+          "created_at": "2026-04-13T10:24:25.620587+00:00",
+          "exercise": {
+            "id": "395b416a-17f0-4470-9b73-7e5b72d00f36",
+            "task_group_id": "1ab4143c-6305-45b1-8a6a-e907d3521efc",
+            "content": {
+              "options": [
+                "$(2, -7)$",
+                "$(-2, 7)$",
+                "$(-2, -7)$",
+                "$(7, 2)$"
+              ],
+              "question": "Który z poniższych punktów NIE jest wynikiem przekształcenia punktu $P=(2, 7)$ przez symetrię względem osi $OX$ lub osi $OY$?",
+              "correct_index": 3
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T18:04:26.820144+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Punkt wyjściowy to $P=(2, 7)$.\n1. Symetria względem osi $OX$ daje punkt $(2, -7)$.\n2. Symetria względem osi $OY$ daje punkt $(-2, 7)$.\n3. Wykonanie obu symetrii daje punkt $(-2, -7)$.\nPunkt $(7, 2)$ nie jest wynikiem żadnej z tych symetrii, ponieważ powstał poprzez zamianę współrzędnych miejscami, co odpowiada symetrii względem prostej $y=x$, a nie względem osi układu współrzędnych.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "e38c92ee-44ea-48a5-98bc-9276a59c5feb",
+          "subtopic_id": "0a6157be-028f-444b-90f2-4f2900537845",
+          "name": "Obliczanie współrzędnych punktu po przesunięciu go wektor",
+          "created_at": "2026-04-13T10:26:39.410712+00:00",
+          "exercise": {
+            "id": "78e379e7-81d5-4bb4-88f9-40200075b88a",
+            "task_group_id": "e38c92ee-44ea-48a5-98bc-9276a59c5feb",
+            "content": {
+              "options": [
+                "$A' = (6, 8)$",
+                "$A' = (8, 6)$",
+                "$A' = (-2, -2)$",
+                "$A' = (2, 5)$"
+              ],
+              "question": "Punkt $A = (2, 3)$ przesunięto o wektor $\\vec{v} = [4, 5]$. Jakie są współrzędne punktu $A'$ powstałego po tym przesunięciu?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-06-13T18:24:13.198088+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Aby przesunąć punkt o wektor $[a, b]$, dodajemy pierwszą liczbę wektora do pierwszej współrzędnej punktu ($x$), a drugą liczbę wektora do drugiej współrzędnej punktu ($y$).\n\nMamy punkt $A = (2, 3)$ i wektor $\\vec{v} = [4, 5]$. Obliczamy:\n$$ x' = 2 + 4 = 6 \\\\[15pt] y' = 3 + 5 = 8 $$\nPunkt $A'$ ma współrzędne $(6, 8)$, co odpowiada pierwszej opcji.",
+            "human_validated": true
+          }
+        }
+      ]
+    }
+  ]
+}

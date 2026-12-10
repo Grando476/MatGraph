@@ -1,0 +1,229 @@
+\section{Jak rozkładać liczbę na czynniki pierwsze}
+
+\textbf{Liczby pierwsze to cegiełki.} Przypomnienie: liczba pierwsza ma dokładnie dwa dzielniki naturalne — $1$ i samą siebie ($2, 3, 5, 7, 11, 13, 17, \dots$). Każdą inną liczbę naturalną większą od $1$ da się zbudować, mnożąc takie cegiełki. Rozłożyć liczbę na czynniki pierwsze to znaleźć, z jakich cegiełek jest zbudowana.
+
+Weźmy $153$ i rozbierajmy ją na dwa różne sposoby: raz zaczynamy od $153 = 9 \cdot 17$, raz od $153 = 3 \cdot 51$. Każdą liczbę, która jeszcze nie jest pierwsza, rozbijamy dalej; liczby pierwsze bierzemy w ramkę — dalej się ich nie rozbija.
+\[
+  \begin{array}{cccc}
+    \multicolumn{4}{c}{153} \\
+    \multicolumn{2}{c}{\swarrow} & \multicolumn{2}{c}{\searrow} \\
+    \multicolumn{2}{c}{9} & \multicolumn{2}{c}{\boxed{17}} \\
+    \swarrow & \searrow & & \\
+    \boxed{3} & \boxed{3} & &
+  \end{array}
+  \qquad\qquad\qquad
+  \begin{array}{cccc}
+    \multicolumn{4}{c}{153} \\
+    \multicolumn{2}{c}{\swarrow} & \multicolumn{2}{c}{\searrow} \\
+    \multicolumn{2}{c}{\boxed{3}} & \multicolumn{2}{c}{51} \\
+    & & \swarrow & \searrow \\
+    & & \boxed{3} & \boxed{17}
+  \end{array}
+\]
+Drzewka wyglądają inaczej, ale w ramkach stoją \textbf{te same liczby}: dwie trójki i jedna siedemnastka. Tak jest zawsze.
+
+\begin{definition}[Rozkład na czynniki pierwsze]
+\textbf{Rozkład liczby na czynniki pierwsze} to zapis tej liczby jako iloczynu samych liczb pierwszych, np. $153 = 3 \cdot 3 \cdot 17$.
+
+Jednakowe czynniki zbieramy w potęgę (\textbf{zapis potęgowy}):
+\[
+  153 = \underbrace{3 \cdot 3}_{3^2} \cdot 17 = 3^2 \cdot 17 .
+\]
+Wykładnik mówi, ile razy dany czynnik pierwszy występuje w rozkładzie: $3^2$ — trójka dwa razy, $17$ (czyli $17^1$) — siedemnastka raz.
+\end{definition}
+
+\begin{theorem}[Każda liczba ma tylko jeden rozkład]
+Każdą liczbę naturalną większą od $1$ można rozłożyć na czynniki pierwsze i ten rozkład jest \textbf{jeden} — różne rozkłady mogą się różnić co najwyżej kolejnością czynników.
+\end{theorem}
+
+Dzięki temu w zadaniu „rozłóż liczbę na czynniki pierwsze” jest jedna dobra odpowiedź, a każdą cudzą odpowiedź da się sprawdzić. Liczba $1$ nie jest liczbą pierwszą — \textbf{nie wpisujemy jej} do rozkładu. A jeśli liczba sama jest pierwsza, to jej rozkład składa się z niej samej, np. $149 = 149$.
+
+\subsection{Metoda: drabinka}
+
+Drzewko jest dobre, żeby zobaczyć, o co chodzi, ale łatwo w nim zgubić gałąź. Pewniej jest \textbf{za każdym razem odcinać najmniejszą liczbę pierwszą} — wtedy drzewko „prostuje się” w drabinkę:
+
+\begin{enumerate}
+  \item Rysujemy pionową kreskę i po lewej stronie wpisujemy liczbę.
+  \item Szukamy jej najmniejszego dzielnika pierwszego, sprawdzając po kolei $2, 3, 5, 7, 11, 13, 17, \dots$ Wpisujemy go po prawej, a wynik dzielenia — pod liczbą.
+  \item Z nowym wynikiem robimy to samo. \textbf{Przy danej liczbie pierwszej zostajemy tak długo, jak długo dzieli} — czynniki mogą się powtarzać.
+  \item Kończymy, gdy po lewej stronie pojawi się $1$. Rozkład to iloczyn liczb z prawej kolumny.
+\end{enumerate}
+
+Szukając dzielnika, korzystamy z cech podzielności: przez $2$ — ostatnia cyfra parzysta, przez $3$ — suma cyfr dzieli się przez $3$, przez $5$ — ostatnia cyfra $0$ lub $5$. Dla $7$, $11$, $13$, \dots{} po prostu wykonujemy dzielenie.
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Rozłóż liczbę $1224$ na czynniki pierwsze. Wynik zapisz w postaci potęgowej.
+
+\begin{solution}
+\textbf{Krok 1. Drabinka.}
+\[
+  \begin{array}{r|l}
+    1224 & 2 \\
+     612 & 2 \\
+     306 & 2 \\
+     153 & 3 \\
+      51 & 3 \\
+      17 & 17 \\
+       1 &
+  \end{array}
+\]
+Liczby $1224$, $612$ i $306$ są parzyste, więc trzy razy dzielimy przez $2$. Liczba $153$ jest nieparzysta, ale suma cyfr $1 + 5 + 3 = 9$ dzieli się przez $3$: $153 : 3 = 51$. Dalej $5 + 1 = 6$, więc znowu $3$: $51 : 3 = 17$. Liczba $17$ jest pierwsza — dzielimy ją przez nią samą i dostajemy $1$. Koniec.
+
+\textbf{Krok 2. Zbieramy prawą kolumnę w potęgi.}
+\[
+  1224 = \underbrace{2 \cdot 2 \cdot 2}_{2^3} \cdot \underbrace{3 \cdot 3}_{3^2} \cdot 17 = 2^3 \cdot 3^2 \cdot 17 .
+\]
+Dwójka występuje trzy razy, trójka dwa razy, siedemnastka raz.
+
+\textbf{Sprawdzenie:} $8 \cdot 9 \cdot 17 = 72 \cdot 17 = 1224$.
+\end{solution}
+\end{problem}
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Rozłóż liczbę $1575$ na czynniki pierwsze.
+
+\begin{solution}
+\textbf{Krok 1. Drabinka.} Liczba $1575$ jest nieparzysta, więc $2$ odpada od razu. Suma cyfr $1 + 5 + 7 + 5 = 18$ dzieli się przez $3$ — zaczynamy od trójki.
+\[
+  \begin{array}{r|l}
+    1575 & 3 \\
+     525 & 3 \\
+     175 & 5 \\
+      35 & 5 \\
+       7 & 7 \\
+       1 &
+  \end{array}
+\]
+$525$: suma cyfr $12$ — jeszcze raz $3$. $175$: suma cyfr $13$ — trójka już nie dzieli, przechodzimy do $5$ (ostatnia cyfra $5$). $35$ też kończy się na $5$. Zostaje $7$, liczba pierwsza.
+
+\textbf{Krok 2. Zapis potęgowy.}
+\[
+  1575 = \underbrace{3 \cdot 3}_{3^2} \cdot \underbrace{5 \cdot 5}_{5^2} \cdot 7 = 3^2 \cdot 5^2 \cdot 7 .
+\]
+Zwróć uwagę: drabinka nie musi zaczynać się od dwójki. Zaczyna się od \textbf{najmniejszej liczby pierwszej, która dzieli}.
+\end{solution}
+\end{problem}
+
+\subsection{Typowe błędy — i jak je wyłapać}
+
+\begin{tip}[Cztery pytania kontrolne]
+\begin{enumerate}
+  \item \textbf{Czy nie ma jedynki?} $1 \cdot 3^2 \cdot 17$ to nie jest rozkład liczby $153$ — $1$ nie jest liczbą pierwszą.
+  \item \textbf{Czy każdy czynnik jest pierwszy?} $153 = 9 \cdot 17$ to prawdziwa równość, ale nie rozkład: $9 = 3 \cdot 3$ trzeba rozbić dalej.
+  \item \textbf{Czy nic nie zginęło?} Wymnóż odpowiedź. $3 \cdot 17 = 51$, a nie $153$ — zgubiona druga trójka.
+  \item \textbf{Czy wynik dzielenia nie jest już liczbą pierwszą?} $358 : 2 = 179$, a $179$ jest liczbą pierwszą, więc $358 = 2 \cdot 179$ — drabinka ma tylko dwa szczeble i to jest w porządku.
+\end{enumerate}
+\end{tip}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Rozkładem liczby $450$ na czynniki pierwsze jest
+\begin{center}
+A.~$2 \cdot 9 \cdot 25$ \qquad
+B.~$1 \cdot 2 \cdot 3^2 \cdot 5^2$ \qquad
+C.~$2 \cdot 3^2 \cdot 5^2$ \qquad
+D.~$2 \cdot 3 \cdot 5^2$
+\end{center}
+
+\begin{solution}
+Każdą odpowiedź przepuszczamy przez cztery pytania kontrolne:
+\begin{itemize}
+  \item A. $2 \cdot 9 \cdot 25 = 450$, ale $9$ i $25$ nie są liczbami pierwszymi — rozkład niedokończony.
+  \item B. Iloczyn się zgadza, ale w rozkładzie nie może być jedynki.
+  \item C. $2 \cdot 9 \cdot 25 = 450$, wszystkie czynniki pierwsze, bez jedynki.
+  \item D. Czynniki pierwsze, ale $2 \cdot 3 \cdot 25 = 150 \ne 450$ — zgubiona jedna trójka.
+\end{itemize}
+Można też od razu policzyć drabinką: $450 : 2 = 225$, $225 : 3 = 75$, $75 : 3 = 25$, $25 : 5 = 5$, $5 : 5 = 1$, czyli
+\[
+  450 = 2 \cdot \underbrace{3 \cdot 3}_{3^2} \cdot \underbrace{5 \cdot 5}_{5^2} = 2 \cdot 3^2 \cdot 5^2 .
+\]
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Liczbą pierwszą jest
+\begin{center}
+A.~$153$ \qquad
+B.~$155$ \qquad
+C.~$161$ \qquad
+D.~$149$
+\end{center}
+
+\begin{solution}
+W zadaniu zamkniętym dokładnie jedna odpowiedź jest dobra. Zamiast udowadniać, że któraś liczba jest pierwsza, \textbf{pokazujemy, że trzy pozostałe nie są} — wystarczy u każdej znaleźć jeden dzielnik inny niż $1$ i ona sama.
+\begin{itemize}
+  \item A. $153$: suma cyfr $9$, dzieli się przez $3$: \quad $153 = 3^2 \cdot 17$.
+  \item B. $155$: kończy się na $5$: \quad $155 = 5 \cdot 31$.
+  \item C. $161$: nie dzieli się przez $2$, $3$ (suma cyfr $8$) ani $5$, ale $161 : 7 = 23$: \quad $161 = 7 \cdot 23$.
+\end{itemize}
+Trzy liczby odpadły, więc liczbą pierwszą jest $149$ (jej rozkład to po prostu $149$). Pułapką jest tu $161$ — cechy podzielności przez $2$, $3$, $5$ niczego nie pokazują i łatwo uznać ją za pierwszą.
+
+\textbf{Odpowiedź: D.}
+\end{solution}
+\end{problem}
+
+\subsection{Gdy liczba jest podana jako iloczyn lub potęga}
+
+Nie wymnażamy! Każdy czynnik rozkładamy osobno, potęgę rozpisujemy na czynniki i zbieramy jednakowe liczby pierwsze. Pomaga zobaczyć potęgę jako powtórzone mnożenie, np.
+\[
+  14^3 = \underbrace{14 \cdot 14 \cdot 14}_{14^3} = (2 \cdot 7)(2 \cdot 7)(2 \cdot 7) = \underbrace{2 \cdot 2 \cdot 2}_{2^3} \cdot \underbrace{7 \cdot 7 \cdot 7}_{7^3} = 2^3 \cdot 7^3 .
+\]
+
+% answers: ex5
+\begin{problem}[Poziom podstawowy]
+Rozkładem liczby $20^3 \cdot 6$ na czynniki pierwsze jest
+\begin{center}
+A.~$2^5 \cdot 3 \cdot 5^3$ \qquad
+B.~$2^7 \cdot 3 \cdot 5^3$ \qquad
+C.~$2^6 \cdot 3 \cdot 5^3$ \qquad
+D.~$2^6 \cdot 5^3 \cdot 6$
+\end{center}
+
+\begin{solution}
+\textbf{Krok 1. Rozkładamy podstawy.} $20 = 2^2 \cdot 5$ oraz $6 = 2 \cdot 3$.
+
+\textbf{Krok 2. Rozpisujemy potęgę.} W $20^3$ każda z trzech dwudziestek wnosi dwie dwójki i jedną piątkę:
+\[
+  20^3 = (2^2 \cdot 5)(2^2 \cdot 5)(2^2 \cdot 5) = \underbrace{2^2 \cdot 2^2 \cdot 2^2}_{2^6} \cdot \underbrace{5 \cdot 5 \cdot 5}_{5^3} = 2^6 \cdot 5^3 .
+\]
+Dwójek jest $3 \cdot 2 = 6$, a nie $3 + 2 = 5$.
+
+\textbf{Krok 3. Dokładamy $6 = 2 \cdot 3$.}
+\[
+  20^3 \cdot 6 = 2^6 \cdot 5^3 \cdot 2 \cdot 3 = 2^{6+1} \cdot 3 \cdot 5^3 = 2^7 \cdot 3 \cdot 5^3 .
+\]
+Złe odpowiedzi to typowe potknięcia: w A dodano wykładniki $2 + 3$ zamiast je pomnożyć, w C zgubiono dwójkę z liczby $6$, a w D zostawiono złożony czynnik $6$.
+
+\textbf{Odpowiedź: B.}
+\end{solution}
+\end{problem}
+
+% answers: ex6
+\begin{problem}[Poziom podstawowy]
+Liczba $293$ jest liczbą pierwszą. Uzupełnij rozkład na czynniki pierwsze:
+\[
+  3516 = 2^2 \cdot \mdlgwhtsquare \cdot 293 .
+\]
+
+\begin{solution}
+\textbf{Sposób 1. Drabinka.}
+\[
+  \begin{array}{r|l}
+    3516 & 2 \\
+    1758 & 2 \\
+     879 & 3 \\
+     293 & 293 \\
+       1 &
+  \end{array}
+\]
+$3516$ i $1758$ są parzyste. $879$ jest nieparzysta, a suma cyfr $8 + 7 + 9 = 24$ dzieli się przez $3$: $879 : 3 = 293$. Z treści wiemy, że $293$ jest pierwsza — kończymy. Zatem $3516 = \underbrace{2 \cdot 2}_{2^2} \cdot 3 \cdot 293 = 2^2 \cdot 3 \cdot 293$.
+
+\textbf{Sposób 2. Dzielimy przez to, co znamy.} $2^2 \cdot 293 = 1172$, a $3516 : 1172 = 3$. Brakujący czynnik to $3$ — i jest liczbą pierwszą, więc rozkład jest kompletny.
+
+\textbf{Odpowiedź:} w miejsce kratki wpisujemy $3$.
+\end{solution}
+\end{problem}

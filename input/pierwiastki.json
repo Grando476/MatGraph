@@ -1,0 +1,241 @@
+{
+  "id": "9e77d9c2-c07f-4ccc-9b3f-68394f5f165c",
+  "chapter_id": "553b6ecc-c95e-47a1-bbf7-5330e0d15e4c",
+  "name": "Pierwiastki",
+  "created_at": "2026-04-06T19:11:04.904268+00:00",
+  "content_tex": null,
+  "ui_x": 1074,
+  "ui_y": -172,
+  "subtopics": [
+    {
+      "id": "8af623c5-e045-45ac-aa10-120ef2444fb1",
+      "topic_id": "9e77d9c2-c07f-4ccc-9b3f-68394f5f165c",
+      "name": "Pierwiastki stopnia parzystego",
+      "importance": 5,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "8b1fff8f-ffcf-4e2d-8132-d6c7952f0d01",
+          "subtopic_id": "8af623c5-e045-45ac-aa10-120ef2444fb1",
+          "name": "Wyznaczanie wartości pierwiastka kwadratowego lub stopnia czwartego z liczby nieujemnej",
+          "created_at": "2026-04-10T09:34:28.257648+00:00",
+          "exercise": {
+            "id": "53f69372-0fb6-4348-bf59-ec3e899c54a5",
+            "task_group_id": "8b1fff8f-ffcf-4e2d-8132-d6c7952f0d01",
+            "content": {
+              "options": [
+                "$2\\sqrt{2}-2$",
+                "$0$",
+                "$2-2\\sqrt{2}$",
+                "$2\\sqrt{2}$"
+              ],
+              "question": "Wartość wyrażenia $\\sqrt[4]{(1-\\sqrt{2})^4} + \\sqrt{(1-\\sqrt{2})^2}$ jest równa:",
+              "correct_index": 0
+            },
+            "difficulty_level": "Hard",
+            "video_url": null,
+            "created_at": "2026-04-19T13:44:16.101851+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Pamiętamy, że $\\sqrt[n]{x^n} = |x|$ dla parzystych $n$. Zatem:\n1. $\\sqrt[4]{(1-\\sqrt{2})^4} = |1-\\sqrt{2}|$. Ponieważ $\\sqrt{2} \\approx 1,41$, to $1-\\sqrt{2} < 0$, więc $|1-\\sqrt{2}| = -(1-\\sqrt{2}) = \\sqrt{2}-1$.\n2. $\\sqrt{(1-\\sqrt{2})^2} = |1-\\sqrt{2}| = \\sqrt{2}-1$.\n3. Suma wyrażeń: $(\\sqrt{2}-1) + (\\sqrt{2}-1) = 2\\sqrt{2}-2$. \nPoprawna odpowiedź to pierwsza opcja.",
+            "human_validated": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "a913fbfe-b82d-4a2c-91de-eab4f7a27221",
+      "topic_id": "9e77d9c2-c07f-4ccc-9b3f-68394f5f165c",
+      "name": "Pierwiastki stopnia nieparzystego",
+      "importance": 5,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "d9066b0d-911e-438f-a712-dabde27e1b1c",
+          "subtopic_id": "a913fbfe-b82d-4a2c-91de-eab4f7a27221",
+          "name": "Obliczanie wartości pierwiastka nieparzystego stopnia z liczb dodatnich oraz ujemnych.",
+          "created_at": "2026-04-10T09:38:44.017036+00:00",
+          "exercise": {
+            "id": "ca2526e6-beca-4dd6-92cf-06c235d29a1e",
+            "task_group_id": "d9066b0d-911e-438f-a712-dabde27e1b1c",
+            "content": {
+              "options": [
+                "$-2$",
+                "$0$",
+                "$-12$",
+                "$8$"
+              ],
+              "question": "Oblicz wartość wyrażenia: $\\sqrt[3]{-64} + \\sqrt[5]{32}$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Medium",
+            "video_url": null,
+            "created_at": "2026-09-25T08:39:31.663586+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Obliczamy pierwszy składnik: $\\sqrt[3]{-64}$. Szukamy liczby, która podniesiona do potęgi trzeciej da $-64$. Ponieważ $(-4) \\cdot (-4) \\cdot (-4) = 16 \\cdot (-4) = -64$, to pierwiastek ten wynosi $-4$.\n2. Obliczamy drugi składnik: $\\sqrt[5]{32}$. Szukamy liczby, która podniesiona do potęgi piątej da $32$. Ponieważ $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$, to pierwiastek ten wynosi $2$.\n3. Dodajemy wyniki:\n$$ -4 + 2 = -2 $$\nPoprawna odpowiedź to A.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "495b1757-2b1e-4017-9000-baf711fd3d87",
+          "subtopic_id": "a913fbfe-b82d-4a2c-91de-eab4f7a27221",
+          "name": "Upraszczanie wyrażeń poprzez prawidłowe wyciągnięcie znaku minus spod pierwiastka na zewnątrz.",
+          "created_at": "2026-04-10T09:38:59.344909+00:00",
+          "exercise": {
+            "id": "46f6372f-d869-47fc-95a4-d887a2b20f27",
+            "task_group_id": "495b1757-2b1e-4017-9000-baf711fd3d87",
+            "content": {
+              "options": [
+                "$-4 + 2$",
+                "$-4 - 2$",
+                "$4 - 2$",
+                "$4 + 2$"
+              ],
+              "question": "Dane jest wyrażenie $A = -\\sqrt[3]{64} + \\sqrt[3]{-8}$. Które z poniższych przekształceń jest poprawne i prowadzi do zapisu wyrażenia z wyciągniętym znakiem minus?",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:42:00.918474+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Obliczamy wyrażenie krok po kroku: \n$A = -\\sqrt[3]{64} + \\sqrt[3]{-8}$ \nWiemy, że $\\sqrt[3]{64} = 4$, więc pierwsze wyrażenie to $-4$. \nWiemy, że $\\sqrt[3]{-8} = -2$, ponieważ $(-2) \\cdot (-2) \\cdot (-2) = -8$. \nZatem podstawiając wartości otrzymujemy: \n$$ A = -4 + (-2) = -4 - 2 $$ \nJest to zgodne z opcją B.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "2c7606e0-6bbf-4cc6-b188-7e15093a7248",
+      "topic_id": "9e77d9c2-c07f-4ccc-9b3f-68394f5f165c",
+      "name": "Wzory na pierwiastkach, mnożenie, dzielenie, potęgowanie",
+      "importance": 5,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 2,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "0857d54e-db90-4d1d-a9cf-94f7f00e44e3",
+          "subtopic_id": "2c7606e0-6bbf-4cc6-b188-7e15093a7248",
+          "name": "Obliczanie pierwiastków przez mnożenie pierwiastków tego samego stopnia",
+          "created_at": "2026-04-10T09:40:41.011415+00:00",
+          "exercise": {
+            "id": "e51bacd0-826a-451f-a773-43152cddc945",
+            "task_group_id": "0857d54e-db90-4d1d-a9cf-94f7f00e44e3",
+            "content": {
+              "options": [
+                "$2$",
+                "$4$",
+                "$\\sqrt[3]{6}$",
+                "$\\sqrt[9]{8}$"
+              ],
+              "question": "Oblicz wartość wyrażenia $\\sqrt[3]{2} \\cdot \\sqrt[3]{4}$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:43:52.279033+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Korzystamy z własności pierwiastków: iloczyn pierwiastków tego samego stopnia to pierwiastek z iloczynu liczb podpierwiastkowych.\n$$ \\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{2 \\cdot 4} = \\sqrt[3]{8} $$\nPonieważ $2^3 = 8$, wynik to $2$. Poprawna odpowiedź to A.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "9c7e6db1-af0c-4bba-a87a-b51368b94c46",
+          "subtopic_id": "2c7606e0-6bbf-4cc6-b188-7e15093a7248",
+          "name": "Obliczanie pierwiastków przez dzielenie pierwiastków tego samego stopnia",
+          "created_at": "2026-04-10T09:40:48.770554+00:00",
+          "exercise": {
+            "id": "a4684568-cfcc-4783-803c-5d97d4304ff5",
+            "task_group_id": "9c7e6db1-af0c-4bba-a87a-b51368b94c46",
+            "content": {
+              "options": [
+                "$A) \\ 2$",
+                "$B) \\ 3$",
+                "$C) \\ 4$",
+                "$D) \\ 6$"
+              ],
+              "question": "Oblicz wartość wyrażenia: $ \\frac{\\sqrt[5]{486}}{\\sqrt[5]{2}} $.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:45:46.784943+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Stosujemy zasadę dzielenia pierwiastków tego samego stopnia:\n$$ \\sqrt[5]{\\frac{486}{2}} $$\nDzielenie liczb daje wynik:\n$$ \\frac{486}{2} = 243 $$\nTeraz szukamy liczby, która podniesiona do potęgi $5$ daje $243$. Sprawdzamy kolejne potęgi liczby $3$:\n$$ 3^{5} = 3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3 = 243 $$\nZatem pierwiastek piątego stopnia z $243$ to $3$. Poprawna odpowiedź to B.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "01236444-bd52-4b5c-8d36-41ee69fa1cb2",
+          "subtopic_id": "2c7606e0-6bbf-4cc6-b188-7e15093a7248",
+          "name": "Redukcja pierwiastków z potęgami",
+          "created_at": "2026-04-10T09:44:52.288518+00:00",
+          "exercise": {
+            "id": "265a58b5-d440-413e-b40e-2f06445ad227",
+            "task_group_id": "01236444-bd52-4b5c-8d36-41ee69fa1cb2",
+            "content": {
+              "options": [
+                "$-7$",
+                "$7$",
+                "$49$",
+                "$-49$"
+              ],
+              "question": "Oblicz wartość wyrażenia $\\sqrt{a^2}$, jeśli $a = -7$.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T08:48:01.77928+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy wyrażenie $\\sqrt{a^2}$ dla $a = -7$. Najpierw podstawiamy liczbę pod potęgę:\n$$ (-7)^2 = (-7) \\cdot (-7) = 49 $$ \nTeraz obliczamy pierwiastek kwadratowy z $49$, czyli szukamy liczby, która podniesiona do kwadratu da $49$. Jest to $7$, ponieważ $7 \\cdot 7 = 49$ (pierwiastek z definicji daje wynik nieujemny). Zatem wynik to $7$. Poprawna odpowiedź to B.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "9b1340ab-70a6-4461-b1b7-2fe7799c0129",
+      "topic_id": "9e77d9c2-c07f-4ccc-9b3f-68394f5f165c",
+      "name": "Wyciąganie niewymierności (pojedyczne)",
+      "importance": 3,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 3,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "f8266c18-d07f-47e5-903b-7e96d1f18d19",
+          "subtopic_id": "9b1340ab-70a6-4461-b1b7-2fe7799c0129",
+          "name": "Przekształcanie ułamka w celu usunięcia pojedynczego pierwiastka z mianownika",
+          "created_at": "2026-04-10T09:45:51.900331+00:00",
+          "exercise": {
+            "id": "b8e5febf-df3f-4d0c-b1f4-781adc394524",
+            "task_group_id": "f8266c18-d07f-47e5-903b-7e96d1f18d19",
+            "content": {
+              "options": [
+                "$ \\frac{5\\sqrt{2}}{2} $",
+                "$ \\frac{5}{2} $",
+                "$ 5\\sqrt{2} $",
+                "$ \\frac{\\sqrt{2}}{5} $"
+              ],
+              "question": "Wskaż poprawną postać wyrażenia $ \\frac{5}{\\sqrt{2}} $ po usunięciu niewymierności z mianownika.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T09:46:44.61792+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Aby usunąć niewymierność z mianownika, mnożymy licznik i mianownik ułamka przez pierwiastek znajdujący się w mianowniku:\n$$ \\frac{5}{\\sqrt{2}} \\cdot \\frac{\\sqrt{2}}{\\sqrt{2}} = \\frac{5\\sqrt{2}}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{5\\sqrt{2}}{2} $$\nPoprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        }
+      ]
+    }
+  ]
+}

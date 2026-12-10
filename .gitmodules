@@ -1,0 +1,3 @@
+[submodule "vendor/matgraph"]
+	path = vendor/matgraph
+	url = /home/mmroz/projects/matgraph

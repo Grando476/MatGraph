@@ -1,0 +1,313 @@
+{
+  "$schema_note": "Diagram/component registry = the generator<->QA contract for MatGraph's growing visual layer (docs/library-growth.md). Each entry is a component shipped by src/mathpdf/render/assets/matgraph-diagrams.sty. The generator prompt is built from this file (the writing agent may only call components listed here, via their documented signature); Tier-2 QA validates generated diagrams against it. A component is 'seeded' or 'harvested' once it has a compiling reference sample and a golden render. Grow this file as the library grows; never hand-draw a diagram the registry already covers.",
+  "version": 1,
+  "package": "matgraph-diagrams",
+  "render": {
+    "engine": "lualatex",
+    "texinputs": ".",
+    "golden_recipe": "lualatex -> pdftoppm -r 150 -png, with SOURCE_DATE_EPOCH=1600000000 (deterministic)"
+  },
+  "components": [
+    {
+      "id": "number-line",
+      "status": "seeded",
+      "summary": "Number line with up to three stacked interval rows (operand A, operand B, result) for set operations on real intervals (union, intersection, difference), plus single marked points and dimension lines that show the distance between two numbers (e.g. |x| as the distance from 0). An interval end can be unbounded (-inf / +inf): `inf` draws an arrow instead of a dot, and a jump arrow for moving a point along the axis.",
+      "provides": {
+        "environment": "mgnumberline",
+        "commands": [
+          "\\mgintervalA",
+          "\\mgintervalB",
+          "\\mgintervalR",
+          "\\mgnlpoint",
+          "\\mgnldist",
+          "\\mgnljump"
+        ],
+        "internal": [
+          "\\mgnlrow"
+        ]
+      },
+      "signature": {
+        "mgnumberline": "environment {axis-xmin}{axis-xmax}{tick-from}{tick-to} — draws the arrowed x-axis and integer ticks; interval calls go in the body.",
+        "\\mgintervalA": "{x1}{end1}{x2}{end2}{label} — operand A row (charcoal, track A). An end value of `inf` draws an arrow instead of a dot (unbounded end); put its coordinate at the edge of the axis.",
+        "\\mgintervalB": "{x1}{end1}{x2}{end2}{label} — operand B row (slate, track B). An end value of `inf` draws an arrow instead of a dot (unbounded end); put its coordinate at the edge of the axis.",
+        "\\mgintervalR": "{x1}{end1}{x2}{end2}{label} — result row (teal, track R). For a two-piece result, call twice; label only the last, leave the earlier label {} empty. An end value of `inf` draws an arrow instead of a dot (unbounded end); put its coordinate at the edge of the axis.",
+        "\\mgnlpoint": "{x}{label} — a teal dot ON the axis at x with an optional label above it (may be {}). Marks a single number, not a set.",
+        "\\mgnldist": "[track]{x1}{x2}{label} — a dimension line (bar ends) from x1 to x2 at track A, B (default) or R, with the length label centred above it. Draws a DISTANCE, e.g. the 4 in |-4| = 4; do not use an interval row for that.",
+        "\\mgnljump": "{x1}{x2}{label} — an arrow arcing above the axis from x1 to x2 (either direction) with the step label above it. Draws a MOVE of a point (e.g. -4 + 7 = 3: x1=-4, x2=3, label $+7$); not a distance (use \\mgnldist) and not a set (use an interval row)."
+      },
+      "param_rules": {
+        "end1/end2": "one of {closed, open, inf}; 'open' = hollow ring, 'inf' = unbounded end (an arrow, no dot, for -inf / +inf; its coordinate is where the arrow stops, at the axis edge); any other value renders as closed (filled dot).",
+        "label": "TeX (usually math, e.g. $A\\cup B$); may be empty {}.",
+        "coords": "x values are number-line positions; keep them within [axis-xmin, axis-xmax].",
+        "track": "A, B or R (heights \\mgTrackA/B/R); default B."
+      },
+      "used_by": [
+        "Zbiory — działania na przedziałach (suma / część wspólna / różnica)",
+        "Przedziały liczbowe i ich zapis",
+        "Nierówności — zbiór rozwiązań na osi",
+        "Wartość bezwzględna: odległość od zera (punkty i odcinki odległości)",
+        "Oś liczbowa: przesuwanie punktu (dodawanie i odejmowanie)"
+      ],
+      "reference": "samples/diagrams/number_line.tex",
+      "golden": {
+        "image": "samples/diagrams/number_line.png",
+        "sha256": "e4f8e0951949e70613f5d25420e504aa2001cad86057081592fc3bcf4b208775"
+      },
+      "style_deps": [
+        "\\mgTrackA",
+        "\\mgTrackB",
+        "\\mgTrackR",
+        "mg/geolabel",
+        "mg/geoline",
+        "mg/numline",
+        "mgColorPlot1",
+        "mgColorPlot2",
+        "mgColorPlot3"
+      ],
+      "qa": {
+        "runner": "scripts/qa_diagrams.py (make qa) — src/mathpdf/qa/registry.py",
+        "compiles": "lualatex on the reference sample exits 0 (assets on TEXINPUTS, SOURCE_DATE_EPOCH pinned)",
+        "style_compliance": "diagram blocks use only mg/* styles + mgColor* tokens; no raw xcolor names / hex / colour models / in-body \\definecolor (stroke-width linting deferred past v1)",
+        "golden_render": "150-dpi rasterization of page 1 matches golden.image byte-for-byte"
+      }
+    },
+    {
+      "id": "parabola",
+      "status": "seeded",
+      "summary": "Quadratic y = f(x) on a centred coordinate system with the key points a matura problem marks: roots (zeros), vertex, y-intercept, and the axis of symmetry.",
+      "provides": {
+        "environment": "mgparabola",
+        "commands": [
+          "\\mgparabolacurve",
+          "\\mgsymmetry",
+          "\\mgvertex",
+          "\\mgroot",
+          "\\mgyintercept"
+        ]
+      },
+      "signature": {
+        "mgparabola": "environment {xmin}{xmax}{ymin}{ymax} — draws the centred pgfplots axis (mg/axis) and clips the curve to the y-range; marks go in the body.",
+        "\\mgparabolacurve": "{expr in \\x} — plots the quadratic as a solid teal curve (mg/plot1), e.g. {-\\x*\\x + 2*\\x + 3}.",
+        "\\mgsymmetry": "{h} — dashed vertical axis of symmetry x = h across the y-range (draw before the curve).",
+        "\\mgvertex": "{h}{k}[label][placement] — vertex dot (mg/point); placement default 'above right'.",
+        "\\mgroot": "{x0}[label][placement] — zero on the x-axis; placement default 'above right'.",
+        "\\mgyintercept": "{y0}[label][placement] — intercept on the y-axis; placement default 'left'."
+      },
+      "param_rules": {
+        "expr": "a pgfplots expression in \\x; use \\x*\\x for x^2 (not \\x^2).",
+        "label": "TeX (usually math, e.g. $W=(1,4)$); omit to draw the dot only.",
+        "placement": "a TikZ anchor keyword (above right, below left, left, ...) to nudge the label clear of axes/ticks.",
+        "consistency": "author supplies curve + marks; they must agree (roots/vertex actually on the curve) — a content-correctness matter, not a drawing one."
+      },
+      "used_by": [
+        "Funkcja kwadratowa — postać ogólna / kanoniczna / iloczynowa",
+        "Miejsca zerowe i wierzchołek paraboli",
+        "Nierówności kwadratowe (znak funkcji z wykresu)"
+      ],
+      "reference": "samples/diagrams/parabola.tex",
+      "golden": {
+        "image": "samples/diagrams/parabola.png",
+        "sha256": "a9590bf9383ec3cc662b69f5ff9ee7608993b9352a940da70dbf12b228f7e31d"
+      },
+      "style_deps": [
+        "mg/axis",
+        "mg/plot1",
+        "mg/point",
+        "mg/geodash",
+        "mgColorTextSecondary"
+      ],
+      "qa": {
+        "runner": "scripts/qa_diagrams.py (make qa) — src/mathpdf/qa/registry.py",
+        "compiles": "lualatex on the reference sample exits 0 (assets on TEXINPUTS, SOURCE_DATE_EPOCH pinned)",
+        "style_compliance": "component-based; the reference .tex has no raw diagram blocks to lint",
+        "golden_render": "150-dpi rasterization of page 1 matches golden.image byte-for-byte"
+      }
+    },
+    {
+      "id": "line-graph",
+      "status": "seeded",
+      "summary": "Linear function y = ax + b on a centred coordinate system with the key points a matura problem marks: the zero (x-axis intersection), the y-intercept, an optional lattice point; up to three lines per plot for parallel/perpendicular problems.",
+      "provides": {
+        "environment": "mglinegraph",
+        "commands": [
+          "\\mgline",
+          "\\mgroot",
+          "\\mgyintercept",
+          "\\mglinepoint"
+        ]
+      },
+      "signature": {
+        "mglinegraph": "environment {xmin}{xmax}{ymin}{ymax} — draws the centred pgfplots axis (mg/axis) and clips lines to the y-range; marks go in the body.",
+        "\\mgline": "{a}{b}[series] — plots y = a*x + b; series in 1..3 picks mg/plot1 (solid teal, default), mg/plot2 (charcoal dashed), mg/plot3 (slate dotted) for multi-line plots.",
+        "\\mgroot": "{x0}[label][placement] — zero on the x-axis (shared mark with the parabola component).",
+        "\\mgyintercept": "{y0}[label][placement] — intercept on the y-axis (shared mark); placement default 'left'.",
+        "\\mglinepoint": "{x}{y}[label][placement] — any marked point, e.g. a lattice point the caption references."
+      },
+      "param_rules": {
+        "a/b": "numbers (decimals allowed, e.g. -0.5); the component renders y = a*x + b faithfully.",
+        "series": "1..3; use 2/3 only for genuinely multi-line plots (parallel/perpendicular) — the styles are visually distinct by design (colour + dash pattern).",
+        "label": "TeX (usually math); omit to draw the dot only — minimalist default.",
+        "placement": "a TikZ anchor keyword (above right, below left, left, ...) to nudge the label clear of axes/ticks.",
+        "consistency": "author supplies line + marks; they must agree (marks actually on the line) — a content-correctness matter, not a drawing one."
+      },
+      "used_by": [
+        "Funkcja liniowa — wykres funkcji liniowej",
+        "Miejsce zerowe funkcji liniowej (odczyt z wykresu)",
+        "Proste równoległe i prostopadłe (dwie proste w jednym układzie)"
+      ],
+      "reference": "samples/diagrams/line_graph.tex",
+      "golden": {
+        "image": "samples/diagrams/line_graph.png",
+        "sha256": "cea4e08b79a1ae0dd156b5273c89c912d11f623775a77fbbbde0b52e5fc37aea"
+      },
+      "style_deps": [
+        "mg/axis",
+        "mg/plot1",
+        "mg/plot2",
+        "mg/plot3",
+        "mg/point",
+        "mgColorTextSecondary"
+      ],
+      "qa": {
+        "runner": "scripts/qa_diagrams.py (make qa) — src/mathpdf/qa/registry.py",
+        "compiles": "lualatex on the reference sample exits 0 (assets on TEXINPUTS, SOURCE_DATE_EPOCH pinned)",
+        "style_compliance": "component-based; the reference .tex has no raw diagram blocks to lint",
+        "golden_render": "150-dpi rasterization of page 1 matches golden.image byte-for-byte"
+      }
+    },
+    {
+      "id": "venn",
+      "status": "seeded",
+      "summary": "Venn diagram of two or three sets for operations on finite sets (union, intersection, difference): overlapping circles A, B (C), regions shaded in teal, elements written inside the regions.",
+      "provides": {
+        "environment": "mgvenn",
+        "commands": [
+          "\\mgvennshade",
+          "\\mgvennitems"
+        ]
+      },
+      "signature": {
+        "mgvenn": "environment {2|3} — draws the circle outlines and the labels A, B (C) after the body; shading and items go in the body.",
+        "\\mgvennshade": "{region,region,...} — teal fill of the named regions. Regions: 2 sets a, b, ab; 3 sets a, b, c, ab, ac, bc, abc (ab = in A and B but not C). Union A∪B = a,b,ab; difference A\\B = a.",
+        "\\mgvennitems": "{region}{TeX} — elements written in a region, e.g. {ab}{$3,\\ 5$}; use \\\\ for a second line. Items are drawn last, so a shade never covers them."
+      },
+      "param_rules": {
+        "region": "one of the codes above for the chosen number of sets; an unknown code is a compile error.",
+        "items": "TeX, usually math; may be empty. Keep to about three short numbers per region."
+      },
+      "used_by": [
+        "Zbiory: działania na zbiorach (suma / część wspólna / różnica)",
+        "Zbiory: działania na przedziałach (wersja ilustracyjna)"
+      ],
+      "reference": "samples/diagrams/venn.tex",
+      "golden": {
+        "image": "samples/diagrams/venn.png",
+        "sha256": "68f4960e0ca34c454d3c5263e3ce3a38259aa660e71b7a3cedbdf87907e2db56"
+      },
+      "style_deps": [
+        "mg/venn1",
+        "mg/venn2",
+        "mg/venn3",
+        "mg/vennshade",
+        "mg/geolabel",
+        "mgColorPlot2",
+        "mgColorPlot3",
+        "mgColorTextMuted",
+        "mgColorAccent",
+        "mgColorTextPrimary"
+      ],
+      "qa": {
+        "runner": "scripts/qa_diagrams.py (make qa) — src/mathpdf/qa/registry.py",
+        "compiles": "lualatex on the reference sample exits 0 (assets on TEXINPUTS, SOURCE_DATE_EPOCH pinned)",
+        "style_compliance": "diagram blocks use only mg/* styles + mgColor* tokens; no raw xcolor names / hex / colour models / in-body \\definecolor (stroke-width linting deferred past v1)",
+        "golden_render": "150-dpi rasterization of page 1 matches golden.image byte-for-byte"
+      }
+    },
+    {
+      "id": "nested-sets",
+      "status": "seeded",
+      "summary": "Concentric rings for a chain of inclusions such as N ⊂ C ⊂ W (2 to 4 sets): each ring is one set, labelled at its top, holding the elements that are in it but not in the inner set.",
+      "provides": {
+        "environment": "mgnested",
+        "commands": [
+          "\\mgnestedset"
+        ]
+      },
+      "signature": {
+        "mgnested": "environment {2|3|4} — number of layers; draws the filled ellipses (teal, lighter outwards) and the labels/items from the stored layers at the end.",
+        "\\mgnestedset": "{layer}{label TeX}{elements TeX} — layer 1 is the innermost set. Elements are only those of this ring (in the set, not in the inner one); use \\\\ for a second line."
+      },
+      "param_rules": {
+        "layer": "integer 1..n, each layer defined exactly once, in any order.",
+        "label": "TeX, usually a math set symbol such as $\\mathbb{N}$ or $A$.",
+        "elements": "TeX; keep to about two short items per line, the right-hand band is about 1.6 cm wide."
+      },
+      "used_by": [
+        "Liczby wymierne: definicja (N ⊂ C ⊂ W)",
+        "Zbiory liczbowe i inkluzje (rzeczywiste, wymierne, niewymierne)"
+      ],
+      "reference": "samples/diagrams/nested_sets.tex",
+      "golden": {
+        "image": "samples/diagrams/nested_sets.png",
+        "sha256": "096876e11046ddd64a494271547215ce18b5a680e247cdaf7eb6ed2d8715b790"
+      },
+      "style_deps": [
+        "mg/nest1",
+        "mg/nest2",
+        "mg/nest3",
+        "mg/nest4",
+        "mgColorAccent",
+        "mgColorPlot2",
+        "mgColorTextPrimary"
+      ],
+      "qa": {
+        "runner": "scripts/qa_diagrams.py (make qa) — src/mathpdf/qa/registry.py",
+        "compiles": "lualatex on the reference sample exits 0 (assets on TEXINPUTS, SOURCE_DATE_EPOCH pinned)",
+        "style_compliance": "diagram blocks use only mg/* styles + mgColor* tokens; no raw xcolor names / hex / colour models / in-body \\definecolor (stroke-width linting deferred past v1)",
+        "golden_render": "150-dpi rasterization of page 1 matches golden.image byte-for-byte"
+      }
+    },
+    {
+      "id": "split-set",
+      "status": "seeded",
+      "summary": "One whole set drawn as a frame split into two separate, side-by-side parts that do not touch (e.g. R = Q + irrational numbers, or even + odd integers). Use it for disjoint parts of a whole; nested-sets puts one set around another, venn overlaps them.",
+      "provides": {
+        "environment": "mgsplit",
+        "commands": [
+          "\\mgsplitset"
+        ]
+      },
+      "signature": {
+        "mgsplit": "environment, no argument — draws the rounded frame (whole), the left part (teal) and the right part (neutral tint) with their labels and elements, from the stored sets at the end.",
+        "\\mgsplitset": "{whole|left|right}{label TeX}{elements TeX} — whole is the frame and its label (elements ignored, pass {}); left and right are the two parts. Use \\\\ for a second line of elements."
+      },
+      "param_rules": {
+        "part": "exactly one of whole, left, right; define each once, in any order.",
+        "label": "TeX, plain words or a set symbol such as $\\mathbb{R}$.",
+        "elements": "TeX; keep to about two short lines of three items, each part is about 3.9 cm wide."
+      },
+      "used_by": [
+        "Liczby niewymierne: definicja (R = wymierne + niewymierne)"
+      ],
+      "reference": "samples/diagrams/split_set.tex",
+      "golden": {
+        "image": "samples/diagrams/split_set.png",
+        "sha256": "a25031823e00161c4a15620661517cecc49f3034f75bd91dadd17582d3b41680"
+      },
+      "style_deps": [
+        "mg/splitwhole",
+        "mg/splitleft",
+        "mg/splitright",
+        "mgColorAccent",
+        "mgColorPlot2",
+        "mgColorTextPrimary"
+      ],
+      "qa": {
+        "runner": "scripts/qa_diagrams.py (make qa) — src/mathpdf/qa/registry.py",
+        "compiles": "lualatex on the reference sample exits 0 (assets on TEXINPUTS, SOURCE_DATE_EPOCH pinned)",
+        "style_compliance": "diagram blocks use only mg/* styles + mgColor* tokens; no raw xcolor names / hex / colour models / in-body \\definecolor (stroke-width linting deferred past v1)",
+        "golden_render": "150-dpi rasterization of page 1 matches golden.image byte-for-byte"
+      }
+    }
+  ]
+}
