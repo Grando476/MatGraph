@@ -1,0 +1,42 @@
+{
+  "subtemat": "Rozkład na czynniki pierwsze",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Rozłóż 1224 na czynniki pierwsze (zapis potęgowy).",
+      "final_answer_tex": "$2^3 \\cdot 3^2 \\cdot 17$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**3 * 3**2 * 17", "expected": "1224"}
+    },
+    {
+      "id": "ex2",
+      "statement": "Rozłóż 1575 na czynniki pierwsze.",
+      "final_answer_tex": "$3^2 \\cdot 5^2 \\cdot 7$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "3**2 * 5**2 * 7", "expected": "1575"}
+    },
+    {
+      "id": "ex3",
+      "statement": "Wybierz rozkład 450: A. 2·9·25, B. 1·2·3^2·5^2, C. 2·3^2·5^2, D. 2·3·5^2.",
+      "final_answer_tex": "C. $2 \\cdot 3^2 \\cdot 5^2$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2 * 3**2 * 5**2", "expected": "450"}
+    },
+    {
+      "id": "ex4",
+      "statement": "Liczbą pierwszą jest: A. 153, B. 155, C. 161, D. 149 (153=3^2·17, 155=5·31, 161=7·23).",
+      "final_answer_tex": "D. $149$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "(primepi(149) - primepi(148)) + (primepi(153) - primepi(152)) + (primepi(155) - primepi(154)) + (primepi(161) - primepi(160))", "expected": "1"}
+    },
+    {
+      "id": "ex5",
+      "statement": "Wybierz rozkład 20^3·6: A. 2^5·3·5^3, B. 2^7·3·5^3, C. 2^6·3·5^3, D. 2^6·5^3·6.",
+      "final_answer_tex": "B. $2^7 \\cdot 3 \\cdot 5^3$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**7 * 3 * 5**3", "expected": "20**3 * 6"}
+    },
+    {
+      "id": "ex6",
+      "statement": "293 jest liczbą pierwszą. Uzupełnij: 3516 = 2^2 · □ · 293.",
+      "final_answer_tex": "$3$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "3516 / (2**2 * 293)", "expected": "3"}
+    }
+  ]
+}

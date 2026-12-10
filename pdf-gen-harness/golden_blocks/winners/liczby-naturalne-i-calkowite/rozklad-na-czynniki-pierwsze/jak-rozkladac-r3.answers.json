@@ -1,0 +1,42 @@
+{
+  "subtemat": "Rozkład na czynniki pierwsze",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Rozłóż 2376 na czynniki pierwsze (zapis potęgowy).",
+      "final_answer_tex": "$2^3 \\cdot 3^3 \\cdot 11$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**3 * 3**3 * 11", "expected": "2376"}
+    },
+    {
+      "id": "ex2",
+      "statement": "Rozłóż 2618 na czynniki pierwsze.",
+      "final_answer_tex": "$2 \\cdot 7 \\cdot 11 \\cdot 17$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2 * 7 * 11 * 17", "expected": "2618"}
+    },
+    {
+      "id": "ex3",
+      "statement": "Wybierz rozkład 588: A. 2·6·7^2, B. 2^2·3·7^2, C. 2^2·3·7, D. 1·2^2·3·7^2.",
+      "final_answer_tex": "B. $2^2 \\cdot 3 \\cdot 7^2$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**2 * 3 * 7**2", "expected": "588"}
+    },
+    {
+      "id": "ex4",
+      "statement": "Liczbą pierwszą jest: A. 231, B. 319, C. 277, D. 238 (231=3·7·11, 319=11·29, 238=2·7·17).",
+      "final_answer_tex": "C. $277$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "(primepi(277) - primepi(276)) + (primepi(231) - primepi(230)) + (primepi(319) - primepi(318)) + (primepi(238) - primepi(237))", "expected": "1"}
+    },
+    {
+      "id": "ex5",
+      "statement": "Wybierz rozkład 12^3·15: A. 2^5·3^4·5, B. 2^6·3^3·5, C. 2^6·3^4·5, D. 2^6·3^3·15.",
+      "final_answer_tex": "C. $2^6 \\cdot 3^4 \\cdot 5$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "2**6 * 3**4 * 5", "expected": "12**3 * 15"}
+    },
+    {
+      "id": "ex6",
+      "statement": "Uzupełnij wykładnik: 4400 = 2^□ · 5^2 · 11.",
+      "final_answer_tex": "$4$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "log(4400 / (5**2 * 11), 2)", "expected": "4"}
+    }
+  ]
+}

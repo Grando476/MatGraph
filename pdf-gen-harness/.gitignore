@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build output (rendered PDFs and LaTeX intermediates)
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS / editor
+.DS_Store
+
+# Windows/WSL alternate-data-stream markers
+*:Zone.Identifier
+
+# Generated kit for sharing (make kit)
+dist/
+
+archive/
+build/
+

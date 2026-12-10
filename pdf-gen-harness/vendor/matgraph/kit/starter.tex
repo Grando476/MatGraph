@@ -1,0 +1,47 @@
+% MatGraph starter: one exercise with a diagram. Copy it, edit it, compile with ./build.sh starter.tex
+% Engine: LuaLaTeX (the class refuses to compile with anything else).
+\documentclass{matgraph}
+
+\begin{document}
+
+\section{Przykładowe zadanie}
+
+% A problem = a framed exercise. Optional argument = the level label in the header.
+\begin{problem}[Poziom podstawowy]
+Wyznacz sumę przedziałów $A=\langle -2,3\rangle$ i $B=(1,6)$.
+
+% A diagram always goes inside `plot` (the neutral card). The optional argument is the caption.
+\begin{plot}[{$A=\langle -2,3\rangle$, $B=(1,6)$, $A\cup B=\langle -2,6)$}]
+\begin{mgnumberline}{-3.5}{7.5}{-3}{7}
+  \mgintervalA{-2}{closed}{3}{closed}{$A$}
+  \mgintervalB{1}{open}{6}{open}{$B$}
+  \mgintervalR{-2}{closed}{6}{open}{$A\cup B$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{solution}
+Przedziały nachodzą na siebie, więc ich suma jest jednym przedziałem:
+od najmniejszego lewego końca do największego prawego.
+\[ A\cup B=\langle -2,6). \]
+\end{solution}
+\end{problem}
+
+\begin{problem}[Poziom podstawowy]
+Dla funkcji $f(x)=-x^2+2x+3$ zaznacz miejsca zerowe i wierzchołek.
+
+\begin{plot}[{$f(x)=-(x+1)(x-3)$; miejsca zerowe $-1,\,3$; wierzchołek $W=(1,4)$}]
+\begin{mgparabola}{-3.5}{5.5}{-5}{6}
+  \mgparabolacurve{-\x*\x + 2*\x + 3}
+  \mgroot{-1}
+  \mgroot{3}
+  \mgvertex{1}{4}
+\end{mgparabola}
+\end{plot}
+
+\begin{solution}
+$f(x)=-(x+1)(x-3)$, więc miejsca zerowe to $-1$ i $3$.
+Wierzchołek ma $x_W=\frac{-1+3}{2}=1$ oraz $y_W=f(1)=4$.
+\end{solution}
+\end{problem}
+
+\end{document}

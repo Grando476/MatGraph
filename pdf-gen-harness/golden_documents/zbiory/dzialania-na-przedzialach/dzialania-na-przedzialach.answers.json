@@ -1,0 +1,66 @@
+{
+  "subtemat": "Działania na Przedziałach",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Przedział P z osi (od −3 bez końca w prawo, −3 puste) zapisz nawiasami.",
+      "final_answer_tex": "C: $P = (-3, +\\infty)$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Interval.open(-3, oo)",
+        "expected": "Interval.open(-3, oo)"
+      }
+    },
+    {
+      "id": "ex2",
+      "statement": "A = <-5, 2), B = (-1, 4>. Wyznacz A ∪ B.",
+      "final_answer_tex": "$A \\cup B = \\langle -5, 4\\rangle$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Union(Interval.Ropen(-5, 2), Interval.Lopen(-1, 4))",
+        "expected": "Interval(-5, 4)"
+      }
+    },
+    {
+      "id": "ex3",
+      "statement": "A = (-3, 1>, B = <1, 5). Wyznacz A ∩ B.",
+      "final_answer_tex": "$A \\cap B = \\{1\\}$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Intersection(Interval.Lopen(-3, 1), Interval.Ropen(1, 5))",
+        "expected": "FiniteSet(1)"
+      }
+    },
+    {
+      "id": "ex4",
+      "statement": "A = <-4, 6>, B = (-1, 3>. Wyznacz A \\ B.",
+      "final_answer_tex": "$A \\setminus B = \\langle -4, -1\\rangle \\cup (3, 6\\rangle$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Complement(Interval(-4, 6), Interval.Lopen(-1, 3))",
+        "expected": "Union(Interval(-4, -1), Interval.Lopen(3, 6))"
+      }
+    },
+    {
+      "id": "ex5",
+      "statement": "Dla jakiego a zachodzi <-2, 8> \\ (a, 10) = <-2, 3>?",
+      "final_answer_tex": "$a = 3$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Complement(Interval(-2, 8), Interval.open(Interval(-2, 3).sup, 10))",
+        "expected": "Interval(-2, 3)"
+      }
+    },
+    {
+      "id": "ex6",
+      "statement": "(-3, 4) ∩ <x, 7> = <1, 4). Wyznacz x.",
+      "final_answer_tex": "$x = 1$",
+      "answer_check": {
+        "kind": "set_equiv",
+        "expr": "Intersection(Interval.open(-3, 4), Interval(Interval.Ropen(1, 4).inf, 7))",
+        "expected": "Interval.Ropen(1, 4)"
+      }
+    }
+  ]
+}

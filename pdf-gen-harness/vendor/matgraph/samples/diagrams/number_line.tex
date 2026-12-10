@@ -1,0 +1,57 @@
+% Reference sample for the registered `number-line` diagram component.
+% See registry.json (id: number-line) and docs/library-growth.md.
+% Compile: lualatex (TEXINPUTS must include the library root: ./build.sh does it).
+\documentclass{matgraph}
+
+\begin{document}
+
+\section{Komponent: oś liczbowa}
+
+\begin{plot}[{Suma przedziałów: $A=\langle -2,3\rangle$, $B=(1,6)$}]
+\begin{mgnumberline}{-3.5}{7.5}{-3}{7}
+  \mgintervalA{-2}{closed}{3}{closed}{$A$}
+  \mgintervalB{1}{open}{6}{open}{$B$}
+  \mgintervalR{-2}{closed}{6}{open}{$A\cup B$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{plot}[{Różnica (wynik z dwóch części): $A\setminus B$, $A=\langle -1,5\rangle$, $B=\langle 2,4)$}]
+\begin{mgnumberline}{-2.5}{7}{-2}{6}
+  \mgintervalA{-1}{closed}{5}{closed}{$A$}
+  \mgintervalB{2}{closed}{4}{open}{$B$}
+  \mgintervalR{-1}{closed}{2}{open}{}
+  \mgintervalR{4}{closed}{5}{closed}{$A\setminus B$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{plot}[{Odległość od zera: $|-4| = 4$ i $|4| = 4$}]
+\begin{mgnumberline}{-5.5}{5.5}{-5}{5}
+  \mgnlpoint{-4}{} \mgnlpoint{0}{} \mgnlpoint{4}{}
+  \mgnldist{0}{-4}{$4$}
+  \mgnldist{0}{4}{$4$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{plot}[{Przedziały nieograniczone: $A=(-\infty,3\rangle$, $B=\langle 1,+\infty)$, $A\cap B=\langle 1,3\rangle$}]
+\begin{mgnumberline}{-3.5}{6.5}{-3}{6}
+  \mgintervalA{-3.2}{inf}{3}{closed}{$A$}
+  \mgintervalB{1}{closed}{6.2}{inf}{$B$}
+  \mgintervalR{1}{closed}{3}{closed}{$A\cap B$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{plot}[{Przesunięcie punktu: $-4+7=3$ i $3-5=-2$}]
+\begin{mgnumberline}{-5.5}{4.5}{-5}{4}
+  \mgnlpoint{-4}{} \mgnlpoint{3}{}
+  \mgnljump{-4}{3}{$+7$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{plot}[{Przesunięcie w lewo: $3-5=-2$}]
+\begin{mgnumberline}{-3.5}{4.5}{-3}{4}
+  \mgnlpoint{3}{} \mgnlpoint{-2}{}
+  \mgnljump{3}{-2}{$-5$}
+\end{mgnumberline}
+\end{plot}
+
+\end{document}

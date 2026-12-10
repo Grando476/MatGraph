@@ -1,0 +1,47 @@
+[project]
+name = "mathpdf"
+version = "0.0.0"
+description = "AI-harnessed pipeline for generating educational mathematics PDFs (Python + LaTeX)"
+requires-python = ">=3.12"
+dependencies = [
+    "sympy>=1.12",  # answer verification: re-derives answers-sidecar checks (docs/authoring-workflow.md)
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Named markers so the two test tiers stay explicit (see docs/testing-strategy.md).
+markers = [
+    "engineering: Tier 1 — tests of the Python pipeline machinery",
+    "content: Tier 2 — content QA of generated LaTeX/PDF artifacts",
+]
+
+[tool.ruff]
+src = ["src", "scripts", "tests"]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+# Everything is type-checked: the package, the script runners, and both test tiers
+# (F02's claim "types clean for src/scripts/tests" must be literally true).
+files = ["src", "scripts", "tests"]
+mypy_path = "src"
+strict = true
+
+[[tool.mypy.overrides]]
+# sympy ships no py.typed marker; its API is Any-typed for us.
+module = "sympy.*"
+ignore_missing_imports = true

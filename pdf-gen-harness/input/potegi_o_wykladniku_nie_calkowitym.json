@@ -1,0 +1,203 @@
+{
+  "id": "9696e4c2-e217-4a9a-b587-dfef1e7ef8db",
+  "chapter_id": "553b6ecc-c95e-47a1-bbf7-5330e0d15e4c",
+  "name": "Potęgi o wykładniku nie-całkowitym",
+  "created_at": "2026-04-06T19:11:04.904268+00:00",
+  "content_tex": null,
+  "ui_x": 705,
+  "ui_y": -404,
+  "subtopics": [
+    {
+      "id": "7b0b7347-ff7f-4716-8d03-0a57b5be022b",
+      "topic_id": "9696e4c2-e217-4a9a-b587-dfef1e7ef8db",
+      "name": "Zamiana Pierwiastków na potęgi",
+      "importance": 3,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "2e4f23b1-4e6c-4d85-a78f-a4378bee40a8",
+          "subtopic_id": "7b0b7347-ff7f-4716-8d03-0a57b5be022b",
+          "name": "Obliczanie pierwiastka wymagającego zmiane pierwiastka na potęgę",
+          "created_at": "2026-04-10T09:47:14.68176+00:00",
+          "exercise": {
+            "id": "37e982f6-6f16-40e6-a151-8490e1da2e6b",
+            "task_group_id": "2e4f23b1-4e6c-4d85-a78f-a4378bee40a8",
+            "content": {
+              "options": [
+                "$A$ jest większe od $B$",
+                "$B$ jest większe od $A$",
+                "$A$ jest równe $B$",
+                "Obie liczby są niewymierne"
+              ],
+              "question": "Rozważmy dwie liczby: $A = (\\sqrt{5})^4$ oraz $B = (\\sqrt[4]{5})^8$. Które z poniższych zdań jest prawdziwe?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T09:41:33.938466+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Liczba $A$ to $\\sqrt{5}$ podniesione do potęgi $4$. Zapisujemy to jako:\n$$ A = 5^{\\frac{4}{2}} = 5^2 = 25 $$\nLiczba $B$ to $\\sqrt[4]{5}$ podniesione do potęgi $8$. Zapisujemy to jako:\n$$ B = 5^{\\frac{8}{4}} = 5^2 = 25 $$\nObie liczby są równe $25$, zatem $A = B$. Poprawna odpowiedź to C.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "a5b9b571-3680-4ec6-a9e8-1e135f0ab904",
+          "subtopic_id": "7b0b7347-ff7f-4716-8d03-0a57b5be022b",
+          "name": "Zapisywanie pierwiastka dowolnego stopnia w postaci potęgi",
+          "created_at": "2026-04-10T09:47:52.853532+00:00",
+          "exercise": {
+            "id": "2689674f-c1c3-40ec-a68e-6d85311c392f",
+            "task_group_id": "a5b9b571-3680-4ec6-a9e8-1e135f0ab904",
+            "content": {
+              "options": [
+                "$3^{5/2}$",
+                "$3^{2/5}$",
+                "$5^{2/3}$",
+                "$2^{3/5}$"
+              ],
+              "question": "Wyrażenie pierwiastek piątego stopnia z liczby $3$ podniesionej do potęgi drugiej (w zapisie: $\\sqrt[5]{3^2}$) można zapisać w postaci potęgi o wykładniku wymiernym jako:",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T09:48:35.924247+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Zasada zamiany pierwiastka na potęgę mówi, że pierwiastek $n$-tego stopnia z liczby $a$ do potęgi $m$ zapisujemy jako $a$ do potęgi $\\frac{m}{n}$. W naszym przypadku mamy pierwiastek $5$. stopnia z liczby $3$ do potęgi $2$, zatem $n=5$, $m=2$, $a=3$. Podstawiając do wzoru, otrzymujemy: \n$$ 3^{\\frac{2}{5}} $$\nPoprawna odpowiedź to B.",
+            "human_validated": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "747a67dc-7e5a-486b-9d51-ddb9b1c98e84",
+      "topic_id": "9696e4c2-e217-4a9a-b587-dfef1e7ef8db",
+      "name": "Potęgi o wykładniku wymiernym",
+      "importance": 3,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "7e80cf9c-a739-4105-a45a-df4d26200a1b",
+          "subtopic_id": "747a67dc-7e5a-486b-9d51-ddb9b1c98e84",
+          "name": "Obliczanie potęgi o dodatnim wykładniku ułamkowym dla podstawy będącej potęgą liczby naturalnej",
+          "created_at": "2026-04-10T09:48:54.138332+00:00",
+          "exercise": {
+            "id": "0cb5c168-5731-4e97-83d3-6d1743dbb8ab",
+            "task_group_id": "7e80cf9c-a739-4105-a45a-df4d26200a1b",
+            "content": {
+              "options": [
+                "$4$",
+                "$8$",
+                "$16$",
+                "$2$"
+              ],
+              "question": "Oblicz wartość wyrażenia $8^{\\frac{2}{3}}$, zapisując liczbę $8$ jako $2^3$.",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T09:49:46.264336+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "1. Mamy wyrażenie $8^{\\frac{2}{3}}$. Zgodnie z poleceniem zapisujemy $8$ jako $2^3$.\n2. Wyrażenie przyjmuje postać:\n$$ (2^3)^{\\frac{2}{3}} $$\n3. Korzystamy z zasady potęgowania potęgi, mnożąc wykładniki:\n$$ 3 \\cdot \\frac{2}{3} = \\frac{6}{3} = 2 $$\n4. Otrzymujemy $2^2$, co daje $4$. Poprawna odpowiedź to A.",
+            "human_validated": true
+          }
+        },
+        {
+          "id": "306dda2c-831a-4b8b-98f0-1f016f42c80b",
+          "subtopic_id": "747a67dc-7e5a-486b-9d51-ddb9b1c98e84",
+          "name": "Obliczanie potęg o ujemnym wykładniku ułamkowym, wymagających odwrócenia podstawy",
+          "created_at": "2026-04-10T09:49:50.120082+00:00",
+          "exercise": {
+            "id": "241b2dd4-0c3b-4b13-bc79-44b58de4a438",
+            "task_group_id": "306dda2c-831a-4b8b-98f0-1f016f42c80b",
+            "content": {
+              "options": [
+                "$3/2$",
+                "$2/3$",
+                "$-2/3$",
+                "$-3/2$"
+              ],
+              "question": "Wartość wyrażenia $ (8/27)^{-1/3} $ jest równa:",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T09:52:20.887133+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Mamy wyrażenie $ (8/27)^{-1/3} $. Najpierw zajmijmy się ujemnym wykładnikiem, który nakazuje nam odwrócić podstawę ułamka. Zatem wyrażenie przyjmuje postać:\n$$ \\left(\\frac{27}{8}\\right)^{1/3} \\\\[15pt] $$\nWykładnik $ 1/3 $ oznacza pierwiastek trzeciego stopnia:\n$$ \\sqrt[3]{\\frac{27}{8}} = \\frac{\\sqrt[3]{27}}{\\sqrt[3]{8}} = \\frac{3}{2} $$\nPoprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "b51e3f9d-be44-4479-814a-a7adea579a4a",
+      "topic_id": "9696e4c2-e217-4a9a-b587-dfef1e7ef8db",
+      "name": "Potęgi o wykładniku rzeczywistym",
+      "importance": 3,
+      "created_at": "2026-04-06T19:11:04.904268+00:00",
+      "video_url": null,
+      "sort_order": 2,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "757f4cfa-24ef-4962-acc7-715cfb6ddc73",
+          "subtopic_id": "b51e3f9d-be44-4479-814a-a7adea579a4a",
+          "name": "Upraszczanie wyrażeń potęgowych z wykładnikami niewymiernymi",
+          "created_at": "2026-04-10T09:50:29.36148+00:00",
+          "exercise": {
+            "id": "01fdedd8-b613-488c-96d7-9a04d0cbcd13",
+            "task_group_id": "757f4cfa-24ef-4962-acc7-715cfb6ddc73",
+            "content": {
+              "options": [
+                "$x^{\\sqrt{2}} \\cdot x^{\\sqrt{3}}$",
+                "$(x^{\\sqrt{2}})^{\\sqrt{3}}$",
+                "$x^{\\sqrt{2}} + x^{\\sqrt{3}}$",
+                "$x^{(\\sqrt{2}+3)}$"
+              ],
+              "question": "Która z poniższych równości jest zawsze prawdziwa dla dowolnej liczby dodatniej $x$? Wybierz wyrażenie, które po uproszczeniu jest równe $x^{\\sqrt{6}}$.",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T09:56:43.489917+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Szukamy wyrażenia równego $x^{\\sqrt{6}}$. Sprawdźmy opcje:\n\n1) $x^{\\sqrt{2}} \\cdot x^{\\sqrt{3}} = x^{(\\sqrt{2}+\\sqrt{3})}$ (nie jest równe $x^{\\sqrt{6}}$).\n\n2) $(x^{\\sqrt{2}})^{\\sqrt{3}} = x^{(\\sqrt{2} \\cdot \\sqrt{3})} = x^{\\sqrt{2 \\cdot 3}} = x^{\\sqrt{6}}$.\n\nTo jest poprawny wynik zgodnie z zasadami działań na potęgach. Poprawna odpowiedź to B.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "16e11242-db00-4d88-b38a-2118f9f4d312",
+          "subtopic_id": "b51e3f9d-be44-4479-814a-a7adea579a4a",
+          "name": "Porównywanie wielkości wyrażeń potęgowych o wykładnikach niewymiernych poprzez sprowadzanie ich do wspólnej podstawy",
+          "created_at": "2026-04-10T09:50:44.664293+00:00",
+          "exercise": {
+            "id": "284f17f2-319c-479a-8de0-5510dbf0fbef",
+            "task_group_id": "16e11242-db00-4d88-b38a-2118f9f4d312",
+            "content": {
+              "options": [
+                "$3^{\\sqrt{2}} < 3^{\\sqrt{3}}$",
+                "$3^{\\sqrt{5}} > 3^{\\sqrt{2}}$",
+                "$3^{\\sqrt{3}} < 3^{\\sqrt{2}}$",
+                "$3^{\\sqrt{7}} > 3^{\\sqrt{6}}$"
+              ],
+              "question": "Wskaż nierówność fałszywą, wiedząc, że $a = 3$:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T10:52:42.419222+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Podstawa potęgi wynosi $3$, czyli jest większa od $1$. W takim przypadku, im większy jest wykładnik, tym większa jest wartość liczby.\n\nAnalizujemy wykładniki:\n1. $\\sqrt{2} < \\sqrt{3}$, zatem $3^{\\sqrt{2}} < 3^{\\sqrt{3}}$ (prawda).\n2. $\\sqrt{5} > \\sqrt{2}$, zatem $3^{\\sqrt{5}} > 3^{\\sqrt{2}}$ (prawda).\n3. $\\sqrt{3} > \\sqrt{2}$, więc powinno zachodzić $3^{\\sqrt{3}} > 3^{\\sqrt{2}}$. Zapis $3^{\\sqrt{3}} < 3^{\\sqrt{2}}$ jest zatem fałszywy.\n\nPoprawna odpowiedź to C.",
+            "human_validated": false
+          }
+        }
+      ]
+    }
+  ]
+}

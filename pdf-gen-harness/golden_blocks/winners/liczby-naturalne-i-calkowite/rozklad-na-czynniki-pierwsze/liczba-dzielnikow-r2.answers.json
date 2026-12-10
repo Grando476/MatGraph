@@ -1,0 +1,30 @@
+{
+  "subtemat": "Rozkład na czynniki pierwsze",
+  "track": "podstawowa",
+  "exercises": [
+    {
+      "id": "ex1",
+      "statement": "Wypisz wszystkie dzielniki naturalne liczby 255.",
+      "final_answer_tex": "$1, 3, 5, 15, 17, 51, 85, 255$",
+      "answer_check": {"kind": "set_equiv", "expr": "divisors(255)", "expected": "{1, 3, 5, 15, 17, 51, 85, 255}"}
+    },
+    {
+      "id": "ex2",
+      "statement": "Liczba 540 ma dokładnie: A. 6, B. 9, C. 24, D. 3 dzielników naturalnych (540 = 2^2·3^3·5).",
+      "final_answer_tex": "C. $24$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "divisor_count(540)", "expected": "24"}
+    },
+    {
+      "id": "ex3",
+      "statement": "Ile dzielników naturalnych ma liczba 10^5?",
+      "final_answer_tex": "$36$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "divisor_count(10**5)", "expected": "36"}
+    },
+    {
+      "id": "ex4",
+      "statement": "Nieparzystą liczbę dzielników naturalnych ma liczba: A. 271, B. 382, C. 255, D. 324.",
+      "final_answer_tex": "D. $324$",
+      "answer_check": {"kind": "sympy_equiv", "expr": "divisor_count(324) % 2 + divisor_count(271) % 2 + divisor_count(382) % 2 + divisor_count(255) % 2", "expected": "1"}
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+\section{Jak rozkładać liczbę na czynniki pierwsze}
+
+\textbf{Rozbieraj, aż się nie da.} Liczbę $132$ można zapisać jako iloczyn na wiele sposobów: $4 \cdot 33$, $6 \cdot 22$, $12 \cdot 11$. Każdy czynnik, który jeszcze da się rozłożyć, rozkładamy dalej — i patrzymy, gdzie dojdziemy:
+\[
+  \begin{array}{rcl}
+    132 = 4 \cdot 33  & = & (2 \cdot 2) \cdot (3 \cdot 11) \\[2pt]
+    132 = 6 \cdot 22  & = & (2 \cdot 3) \cdot (2 \cdot 11) \\[2pt]
+    132 = 12 \cdot 11 & = & (2 \cdot 2 \cdot 3) \cdot 11
+  \end{array}
+\]
+Trzy różne drogi, a na końcu \textbf{zawsze te same klocki}: dwie dwójki, jedna trójka i jedna jedenastka. Dalej rozbierać się nie da, bo $2$, $3$ i $11$ to liczby pierwsze (przypomnienie: liczba pierwsza ma dokładnie dwa dzielniki naturalne — $1$ i samą siebie).
+
+\begin{definition}[Rozkład na czynniki pierwsze]
+\textbf{Rozłożyć liczbę na czynniki pierwsze} to zapisać ją jako iloczyn samych liczb pierwszych, np. $132 = 2 \cdot 2 \cdot 3 \cdot 11$.
+
+Powtarzające się czynniki zbieramy w potęgę (\textbf{zapis potęgowy}):
+\[
+  132 = \underbrace{2 \cdot 2}_{2^2} \cdot 3 \cdot 11 = 2^2 \cdot 3 \cdot 11 .
+\]
+Wykładnik mówi, ile razy dany czynnik występuje w rozkładzie.
+\end{definition}
+
+\begin{theorem}[Rozkład jest tylko jeden]
+Każdą liczbę naturalną większą od $1$ da się rozłożyć na czynniki pierwsze i ten rozkład jest \textbf{jeden jedyny} — można najwyżej zmienić kolejność czynników.
+\end{theorem}
+
+To dlatego w zadaniu „rozłóż liczbę” jest dokładnie jedna dobra odpowiedź: niezależnie od tego, od którego iloczynu zaczniesz, skończysz z tymi samymi czynnikami pierwszymi. Liczba $1$ nie ma czynników pierwszych i \textbf{nigdy} nie wpisujemy jej do rozkładu.
+
+\subsection{Metoda: dzielenie schodkowe}
+
+Rysujemy pionową kreskę. Po lewej stronie piszemy liczbę, po prawej jej \textbf{najmniejszy dzielnik pierwszy}; pod liczbą zapisujemy wynik dzielenia i powtarzamy. Kandydatów sprawdzamy po kolei: $2, 3, 5, 7, 11, 13, \dots$ — a przy każdym zostajemy tak długo, jak długo dzieli (czynnik może się powtarzać!). Kończymy, gdy po lewej pojawi się $1$. Rozkład to iloczyn liczb z prawej kolumny.
+
+\textbf{Reguła stopu — kiedy wynik jest już liczbą pierwszą?} Dzielniki liczby łączą się w pary, których iloczyn daje tę liczbę. Popatrz na $363$:
+
+\begin{plot}[{Pary dzielników liczby $363$: $1 \cdot 363$, $3 \cdot 121$, $11 \cdot 33$. Oś (linia przerywana) to $\sqrt{363} \approx 19{,}05$ — w każdej parze jedna liczba leży na lewo od niej, czyli jest mniejsza od $19{,}05$}]
+\begin{mgdivisorpairs}
+  \mgdpair{1}{363}
+  \mgdpair{3}{121}
+  \mgdpair{11}{33}
+\end{mgdivisorpairs}
+\end{plot}
+
+Skoro w każdej parze jest „mały” dzielnik, to szukając dzielnika liczby $q$, wystarczy sprawdzić liczby pierwsze $p$, dla których $p^2 \le q$. \textbf{Jeśli żadna z nich nie dzieli $q$, to $q$ jest liczbą pierwszą} — wpisujemy ją do prawej kolumny i kończymy.
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Rozłóż liczbę $276$ na czynniki pierwsze. Wynik zapisz w postaci potęgowej.
+
+\begin{solution}
+\textbf{Krok 1. Dzielimy schodkowo.}
+\[
+  \begin{array}{r|l}
+    276 & 2 \\
+    138 & 2 \\
+     69 & 3 \\
+     23 & 23 \\
+      1 &
+  \end{array}
+\]
+Liczba $276$ jest parzysta, więc dzielimy przez $2$; $138$ też jest parzysta — znowu $2$. Liczba $69$ jest nieparzysta, ale suma jej cyfr $6 + 9 = 15$ dzieli się przez $3$, więc dzielimy przez $3$.
+
+\textbf{Krok 2. Reguła stopu dla $23$.} Sprawdzamy liczby pierwsze $p$ z $p^2 \le 23$, czyli tylko $2$ i $3$ (bo $5^2 = 25 > 23$). Ani $2$, ani $3$ nie dzieli $23$, więc $23$ jest liczbą pierwszą.
+
+\textbf{Krok 3. Zbieramy prawą kolumnę.}
+\[
+  276 = 2 \cdot 2 \cdot 3 \cdot 23 = 2^2 \cdot 3 \cdot 23 .
+\]
+\end{solution}
+\end{problem}
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Rozłóż liczbę $363$ na czynniki pierwsze.
+
+\begin{solution}
+\textbf{Krok 1. Szukamy najmniejszego dzielnika pierwszego.} Liczba $363$ jest nieparzysta, więc $2$ odpada. Suma cyfr $3 + 6 + 3 = 12$ dzieli się przez $3$, więc $363 : 3 = 121$.
+
+\textbf{Krok 2. Rozkładamy $121$.} Nie dzieli się przez $2$ (nieparzysta), przez $3$ (suma cyfr $4$), przez $5$ (ostatnia cyfra $1$) ani przez $7$ ($7 \cdot 17 = 119$, reszta $2$). Ale $11^2 = 121 \le 121$, więc sprawdzamy jeszcze $11$: $121 : 11 = 11$. Czynnik $11$ wystąpił dwa razy.
+\[
+  \begin{array}{r|l}
+    363 & 3 \\
+    121 & 11 \\
+     11 & 11 \\
+      1 &
+  \end{array}
+\]
+
+\textbf{Krok 3. Odpowiedź.}
+\[
+  363 = 3 \cdot 11 \cdot 11 = 3 \cdot 11^2 .
+\]
+Gdybyśmy przerwali na $363 = 3 \cdot 121$, rozkład byłby niedokończony — $121$ wygląda „pierwszo”, ale jest kwadratem liczby $11$.
+\end{solution}
+\end{problem}
+
+\subsection{Cztery pułapki}
+
+\begin{tip}[Zanim zaznaczysz odpowiedź, sprawdź]
+\begin{enumerate}
+  \item \textbf{Czy nie ma jedynki?} $1 \cdot 2^2 \cdot 3 \cdot 11$ to nie jest rozkład — $1$ nie jest liczbą pierwszą.
+  \item \textbf{Czy każdy czynnik jest pierwszy?} $132 = 4 \cdot 33$ to poprawny iloczyn, ale nie rozkład: $4$ i $33$ są złożone.
+  \item \textbf{Czy żaden czynnik nie zginął?} Wymnóż odpowiedź — musi wyjść dokładnie wyjściowa liczba. $2 \cdot 3 \cdot 11 = 66$, a nie $132$: zgubiona druga dwójka.
+  \item \textbf{Czy liczba nie jest sama pierwsza?} Wtedy jej rozkład to ona sama, np. $47 = 47$.
+\end{enumerate}
+\end{tip}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Rozkładem liczby $132$ na czynniki pierwsze jest
+\begin{center}
+A.~$2 \cdot 6 \cdot 11$ \qquad
+B.~$1 \cdot 2^2 \cdot 3 \cdot 11$ \qquad
+C.~$2 \cdot 3 \cdot 11$ \qquad
+D.~$2^2 \cdot 3 \cdot 11$
+\end{center}
+
+\begin{solution}
+Przechodzimy przez listę kontrolną z pułapek:
+\begin{itemize}
+  \item A. $2 \cdot 6 \cdot 11 = 132$, ale $6 = 2 \cdot 3$ jest złożona — rozkład niedokończony.
+  \item B. Iloczyn się zgadza, ale w rozkładzie nie może być $1$.
+  \item C. Wszystkie czynniki są pierwsze, ale $2 \cdot 3 \cdot 11 = 66 \ne 132$ — brakuje drugiej dwójki.
+  \item D. $2^2 \cdot 3 \cdot 11 = 4 \cdot 33 = 132$, wszystkie czynniki pierwsze, bez jedynki.
+\end{itemize}
+\textbf{Odpowiedź: D.}
+\end{solution}
+\end{problem}
+
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Która z liczb $51$, $57$, $91$, $47$ jest liczbą pierwszą? Pozostałe rozłóż na czynniki pierwsze.
+
+\begin{solution}
+Każda z tych liczb jest mniejsza od $100 = 10^2$, więc według reguły stopu wystarczy sprawdzić dzielniki $2, 3, 5, 7$ (bo już $11^2 = 121 > 100$). Wszystkie są nieparzyste i żadna nie kończy się na $0$ ani $5$ — zostają $3$ i $7$.
+\begin{itemize}
+  \item $51$: suma cyfr $5 + 1 = 6$, dzieli się przez $3$: \quad $51 = 3 \cdot 17$.
+  \item $57$: suma cyfr $5 + 7 = 12$, dzieli się przez $3$: \quad $57 = 3 \cdot 19$.
+  \item $91$: suma cyfr $10$ — przez $3$ nie; za to $91 : 7 = 13$: \quad $91 = 7 \cdot 13$.
+  \item $47$: suma cyfr $11$ — przez $3$ nie; $7 \cdot 6 = 42$, $7 \cdot 7 = 49$ — przez $7$ też nie. Ponieważ $7^2 = 49 > 47$, sprawdzanie się kończy.
+\end{itemize}
+\textbf{Odpowiedź:} liczbą pierwszą jest tylko $47$ (jej rozkład to po prostu $47$). Uwaga na $51$, $57$ i $91$ — wyglądają na pierwsze, a nimi nie są.
+\end{solution}
+\end{problem}
+
+\subsection{Rozkład iloczynu i potęgi}
+
+Gdy liczba jest podana jako iloczyn lub potęga, \textbf{nie mnożymy jej} — rozkładamy każdy czynnik osobno, a potem zbieramy jednakowe liczby pierwsze, dodając ich wykładniki. Przy potędze korzystamy z tego, że $(a \cdot b)^n = a^n \cdot b^n$ oraz $(a^m)^n = a^{m \cdot n}$.
+
+% answers: ex5
+\begin{problem}[Poziom podstawowy]
+Rozkładem liczby $12^3 \cdot 33$ na czynniki pierwsze jest
+\begin{center}
+A.~$2^5 \cdot 3^4 \cdot 11$ \qquad
+B.~$2^6 \cdot 3^4 \cdot 11$ \qquad
+C.~$2^6 \cdot 3^3 \cdot 11$ \qquad
+D.~$2^6 \cdot 3^3 \cdot 33$
+\end{center}
+
+\begin{solution}
+\textbf{Krok 1. Rozkładamy podstawy.} $12 = 2^2 \cdot 3$ oraz $33 = 3 \cdot 11$.
+
+\textbf{Krok 2. Podnosimy do potęgi.}
+\[
+  12^3 = \left(2^2 \cdot 3\right)^3 = 2^{2 \cdot 3} \cdot 3^3 = 2^6 \cdot 3^3 .
+\]
+
+\textbf{Krok 3. Dokładamy $33$ i zbieramy jednakowe czynniki.}
+\[
+  12^3 \cdot 33 = 2^6 \cdot 3^3 \cdot 3 \cdot 11 = 2^6 \cdot 3^{3+1} \cdot 11 = 2^6 \cdot 3^4 \cdot 11 .
+\]
+Błędne odpowiedzi to typowe potknięcia: w A dodano wykładniki $2 + 3$ zamiast je pomnożyć, w C zgubiono trójkę z liczby $33$, w D zostawiono złożony czynnik $33$.
+
+\textbf{Odpowiedź: B.}
+\end{solution}
+\end{problem}
+
+% answers: ex6
+\begin{problem}[Poziom podstawowy]
+Liczba $828$ jest równa $2^a \cdot 3^b \cdot 23$, gdzie $a$ i $b$ są liczbami naturalnymi. Wyznacz $a$ i $b$.
+
+\begin{solution}
+\textbf{Krok 1. Odcinamy znany czynnik.} Skoro w rozkładzie jest $23$, to dzielimy od razu przez $23$: $828 : 23 = 36$ (sprawdzenie: $23 \cdot 36 = 690 + 138 = 828$).
+
+\textbf{Krok 2. Rozkładamy to, co zostało.}
+\[
+  \begin{array}{r|l}
+    36 & 2 \\
+    18 & 2 \\
+     9 & 3 \\
+     3 & 3 \\
+     1 &
+  \end{array}
+  \qquad\Longrightarrow\qquad 36 = 2^2 \cdot 3^2 .
+\]
+
+\textbf{Krok 3. Składamy całość.} $828 = 2^2 \cdot 3^2 \cdot 23$, więc
+\[
+  a = 2, \qquad b = 2 .
+\]
+Z jednoznaczności rozkładu wiemy, że innych wartości $a$ i $b$ być nie może.
+\end{solution}
+\end{problem}

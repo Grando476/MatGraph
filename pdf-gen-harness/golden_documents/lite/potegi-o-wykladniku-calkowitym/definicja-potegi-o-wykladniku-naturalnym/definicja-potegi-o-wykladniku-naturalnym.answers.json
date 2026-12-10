@@ -1,0 +1,16 @@
+{
+  "subtemat": "Definicja potęgi o wykładniku naturalnym",
+  "track": "podstawowa",
+  "exercises": [
+    {"id": "ex1", "statement": "Oblicz 4^3.", "final_answer_tex": "$64$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "4**3", "expected": "64"}},
+    {"id": "ex2", "statement": "Oblicz (-2)^5.", "final_answer_tex": "$-32$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "(-2)**5", "expected": "-32"}},
+    {"id": "ex3", "statement": "Oblicz (3/4)^2.", "final_answer_tex": "$\\frac{9}{16}$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "Rational(3,4)**2", "expected": "Rational(9,16)"}},
+    {"id": "ex4", "statement": "Oblicz 0,5^3.", "final_answer_tex": "$0{,}125$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "Rational(5,10)**3", "expected": "Rational(125,1000)"}},
+    {"id": "ex5", "statement": "Oblicz 9^0 + 0^4.", "final_answer_tex": "$1$",
+     "answer_check": {"kind": "sympy_equiv", "expr": "9**0 + 0**4", "expected": "1"}}
+  ]
+}

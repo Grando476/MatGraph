@@ -1,0 +1,157 @@
+{
+  "$schema_note": "Feature list = the harness source of truth for 'done'. Each feature is a triple: behavior + verification command + machine-readable state, plus a 'tier' (engineering|content) and 'evidence'. States: not_started -> active -> passing | blocked. A feature becomes 'passing' ONLY after its verification command passes. See docs/testing-strategy.md and docs/definition-of-done.md.",
+  "features": [
+    {
+      "id": "F00",
+      "behavior": "Environment boots: venv exists, project imports, pdflatex (harness smoke) and lualatex (pipeline engine) present",
+      "tier": "engineering",
+      "verification": "python -c \"import mathpdf; print(mathpdf.__version__)\" && command -v pdflatex && command -v lualatex",
+      "state": "passing",
+      "evidence": "init phase run 2026-07-11; lualatex added to the gate during the 2026-07-12 audit (was implicit via F06); see build/smoke.log and STARTUP_CHECKLIST.md"
+    },
+    {
+      "id": "F01",
+      "behavior": "Engineering test suite (Tier 1) passes: import, structural-check unit tests",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering -m engineering -q",
+      "state": "passing",
+      "evidence": "green during init phase 2026-07-11"
+    },
+    {
+      "id": "F02",
+      "behavior": "Lint + types clean for src/scripts/tests",
+      "tier": "engineering",
+      "verification": "python -m ruff check src scripts tests && python -m mypy",
+      "state": "passing",
+      "evidence": "green during init phase 2026-07-11"
+    },
+    {
+      "id": "F03",
+      "behavior": "Canonical sample LaTeX compiles to PDF with zero errors and no gated warnings",
+      "tier": "content",
+      "verification": "python scripts/qa_report.py samples/sample.tex",
+      "state": "passing",
+      "evidence": "build/sample.pdf produced during init phase 2026-07-11"
+    },
+    {
+      "id": "F04",
+      "behavior": "Content-QA structural checks (delimiters, environments, placeholders, skeleton) pass on the sample and are exercised by tests/content",
+      "tier": "content",
+      "verification": "python -m pytest tests/content -m content -q",
+      "state": "passing",
+      "evidence": "green during init phase 2026-07-11"
+    },
+    {
+      "id": "F05",
+      "behavior": "Input series JSON is validated (syntax + schema) into a typed model; malformed input fails fast with clear, path-tagged errors and a non-zero exit",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_input_validation.py -m engineering -q",
+      "state": "passing",
+      "evidence": "10 tests green + scripts/validate_input.py OK on sample (3 tematy, 11 subtematy) / exit 1 on bad input, 2026-07-11"
+    },
+    {
+      "id": "F06",
+      "behavior": "MatGraph documents compile under LuaLaTeX and every registered diagram component passes content QA: compile (lualatex) + structural + house-style (no raw colours in diagram blocks) + golden-render guard (pixel-identical to the recorded golden)",
+      "tier": "content",
+      "verification": "python scripts/qa_diagrams.py",
+      "state": "passing",
+      "evidence": "number-line component green end-to-end (lualatex compile + style + golden byte-match); 11 tests/content pass incl. raw-colour/hex/definecolor negatives + golden-mismatch guard; ruff + mypy --strict clean, 2026-07-11"
+    },
+    {
+      "id": "F07",
+      "behavior": "Answers sidecars (docs/authoring-workflow.md contract) are machine-verified: schema-validated with path-tagged errors, then every answer_check re-derived independently via SymPy (sympy_equiv/numeric/set_equiv/equation_solutions); failures exit non-zero, 'unverifiable' entries are surfaced as WARN for the human and never counted as verified",
+      "tier": "content",
+      "verification": "python scripts/verify_answers.py samples/answers",
+      "state": "passing",
+      "evidence": "canonical fixture (all 5 kinds) verifies 4/0/1 verified/failed/unverifiable, exit 0; 22 engineering tests (schema accept/reject, per-kind true-pass/wrong-fail, no-crash on unparseable, runner exit codes) + 2 content tests green; ruff + mypy --strict clean, 2026-07-12"
+    },
+    {
+      "id": "F08",
+      "behavior": "Both authoring-workflow roles exist as integrity-checked skills: /author-subtemat (maker) and /evaluate (independent checker that re-runs the machine gates, re-derives the math, grades all rubric dimensions incl. Polish language, and writes <stem>.evaluation.md — refusing to grade a document authored in its own session). Skill frontmatter is valid and every repo path a skill references exists",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_skills.py -m engineering -q",
+      "state": "passing",
+      "evidence": "7 tests green (frontmatter, referenced-path existence for both skills, independence + rubric + report-file guards on /evaluate, sidecar-contract guard on /author-subtemat), 2026-07-12"
+    },
+    {
+      "id": "F09",
+      "behavior": "Diagram-component demand flows through a validated queue (state/diagram-requests.json): the author files actionable 'open' requests (all fields required, unique ids); a Develop session closes them as 'done' (must point at a component that exists in the diagram registry) or 'rejected' (with a reason); the checked-in queue always validates against the real registry",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_diagram_requests.py -m engineering -q",
+      "state": "passing",
+      "evidence": "13 tests green (checked-in queue valid vs real registry; accept valid open/done; reject missing fields, bad date/status, done→unknown component, rejected w/o reason, resolution on open, duplicate ids, bad JSON); seeded with req-001 (linear-function graph); ruff + mypy --strict clean, 2026-07-12"
+    },
+    {
+      "id": "F10",
+      "behavior": "Content progress is tracked in a validated register (state/subtemat-register.json): each subtemat is recorded as authored / evaluated_pass / evaluated_fail, its build-path stem is re-derived from the output-naming contract, its (temat, subtemat) must exist in a real input series, an evaluated entry must carry a matching verdict + report and an evaluator who is not the author; subtematy with no entry are reported as not started, derived from input/*.json rather than pre-populated",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_subtemat_register.py -m engineering -q",
+      "state": "passing",
+      "evidence": "23 tests green (naming contract incl. the documented slug example; checked-in register valid vs the real series; accept authored/evaluated pass+fail; reject missing field, contract-violating stem, unknown subtemat/series, bad status/date/revision, authored-with-evaluation, evaluated-without-evaluation, verdict/status mismatch, missing report, author grading own content, duplicate entry, bad JSON; coverage join completeness); scripts/subtemat_register.py reports 17 subtematy across 2 series, 2026-09-03"
+    },
+    {
+      "id": "F11",
+      "behavior": "Input is read from the curriculum database's topic export natively (one temat per file: subtopics ordered by sort_order, task groups → zadania categories, multiple-choice question/options/correct_index → scope-hint content + correct answer, importance → waznosc) as well as the series format; malformed exports fail with path-tagged errors. There is no dział level: output paths and register stems are build/<temat>/<subtemat>",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_input_validation.py tests/engineering/test_subtemat_register.py -m engineering -q",
+      "state": "passing",
+      "evidence": "make all green 2026-09-28: 4 new export tests (native read incl. ordering/whitespace/waznosc/letters, bad correct_index, missing name/subtopics, real export loads); naming.stem_for(temat, subtemat); register drops dzial; make progress reports 20 subtematy across 3 input files"
+    },
+    {
+      "id": "F12",
+      "behavior": "The human's voice is part of the recorded loop: the register carries human_notes (decision / change_request / feedback, each tied to a revision; a change request is open until a fix round bumps the revision) and an 'accepted' status that only an explicit human sign-off after a PASS may set (acceptance block required, refused with open change requests or a non-PASS evaluation); recurring opinions live in state/author-preferences.md, whose bullet format is machine-validated; the /evaluate skill ends with a re-runnable human-review step (§8) that writes all of it, the author skill reads it on every session and on fix rounds; make progress shows the new stages",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_human_review.py tests/engineering/test_skills.py tests/engineering/test_subtemat_register.py -m engineering -q",
+      "state": "passing",
+      "evidence": "make all green 2026-09-28: 16 new tests (notes accept/reject incl. bad kind/source/revision; accepted needs acceptance + PASS + no open change requests; earlier-revision requests are closed; preferences file valid/malformed) + 2 skill-integrity guards (review step, correctness-waiver ban, author reads/writes the record); make progress renders [?] awaiting acceptance / [c] changes requested / [x] accepted"
+    },
+    {
+      "id": "F13",
+      "behavior": "Block-preference loop machinery (Compare mode): a round creates 5 variant dirs with random seeds; each variant fragment is gated (fragment shape, lualatex compile, house style, SymPy answers with tags matching the sidecar 1:1) sequentially; one comparison PDF shows a cover + Wariant A–E in shuffled order; the human's verdict (winner or none + required why + optional borrow) is recorded in state/block-preferences.json through a CLI that validates before writing (confirmed block list, letters shown, committed winner fragment)",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_block_preferences.py -m engineering -q && python scripts/compare_blocks.py validate",
+      "state": "passing",
+      "evidence": "make all green 2026-10-04: 25 engineering tests (fragment contract, seeds, shuffled bijection, comparison assembly incl. per-variant section reset, log validation incl. none-verdict, substring-letter bug) + Tier-2 test compiling a real round (good variant passes, wrong SymPy answer caught, comparison PDF produced); CLI dry run in a scratch copy: blocks -> new-round -> build (6-page PDF: cover + A-E, visually checked) -> record -> duplicate record refused"
+    },
+    {
+      "id": "F14",
+      "behavior": "Golden blocks are a validated, consumed reference: golden_blocks/registry.json entries (tags, committed path) each trace to a recorded round promoted by an explicit human yes (and vice versa), one golden per block; the /compare-blocks skill keeps the human as sole judge and forbids subagent compiles; /author-subtemat reads golden blocks as its style reference and /evaluate treats them as intended style",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_block_preferences.py tests/engineering/test_skills.py -m engineering -q",
+      "state": "passing",
+      "evidence": "make all green 2026-10-04: golden registry validation (trace to promoted round both ways, tags, path) + skill-integrity guards (compare-blocks: sole judge, no subagent compiles, explicit-yes promotion; author-subtemat + evaluate read golden_blocks/registry.json); CLI promote in scratch copy produced golden entry 1/8"
+    },
+    {
+      "id": "F15",
+      "behavior": "Page breaks are governed by policy: matgraph.cls forbids widows/orphans, never splits definition/theorem/tip/plot, moves a problem up to half a page tall whole (a longer one splits only after ~10 lines and never right after the ROZWIĄZANIE header), and logs an MGBREAK line for every box that does split; Tier-2 QA (qa/pagebreaks.py, check 'page_breaks') fails a split short box or a first part under 60pt and lists other splits as info; /evaluate and rubric dimension 4 judge page breaks on the rendered pages",
+      "tier": "content",
+      "verification": "python -m pytest tests/engineering/test_page_break_markers.py tests/content/test_page_breaks.py -q",
+      "state": "passing",
+      "evidence": "make check + make qa green 2026-10-05: 3 marker-parsing tests + 1 compiled probe (short problems/definitions swept across page heights never split; long problem splits with a first part over the title); diagram goldens regenerated because unbreakable plot boxes shift the frame by ~1px (layout verified visually unchanged)"
+    },
+    {
+      "id": "F16",
+      "behavior": "The author->evaluate fix loop is automated for one already-authored subtemat: /author-loop spawns a fresh author subagent and a fresh evaluate subagent in turns (stem only, no shared reasoning), up to MAX_FIX_ROUNDS=3, ending at evaluated_pass (acceptance stays the human's via /evaluate <stem> review) or escalating. scripts/author_loop.py gives machine-checked answers: `next` maps the register entry to evaluate/fix_round/stop_pass/stop_accepted/needs_human_authoring, `digest` proves the checker left the .tex and sidecar untouched. /author-subtemat and /evaluate define an Automated mode (no human: fix rounds only, needs-human stop, evaluator skips the human-review step)",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_author_loop.py tests/engineering/test_skills.py -q",
+      "state": "passing",
+      "evidence": "make check + make qa green 2026-10-05: 14 new engineering tests (next_step for every register state incl. closed older-revision change requests and accepted; digest stable, detects .tex/sidecar edits, ignores report/PDF; CLI on the real register + unknown stem; skill text guards for independence, 3-round budget, SendMessage ban, acceptance stays human, Automated mode in author and evaluate). The subagent orchestration itself is prose and has not yet been run live; first live run: NWW/NWD fix round"
+    },
+    {
+      "id": "F17",
+      "behavior": "Subtematy are produced from ONE console with no fresh-session hand-offs: /author-loop runs first authoring as an author subagent in plan mode (writes nothing) -> human approves the plan verbatim -> author subagent in write mode (records the human's words as decision notes), then the independent evaluator subagent, up to 3 fix rounds, then starts the human's /evaluate <stem> review by itself for acceptance in the same console (no offer step; the human's 'Decide later' is the way out). scripts/author_loop.py `next` returns first_authoring for a curriculum subtemat without a register entry; /evaluate lets a session that only orchestrated (never authored) run the review",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_author_loop.py tests/engineering/test_skills.py -q",
+      "state": "passing",
+      "evidence": "make check + make qa green 2026-10-06: first_authoring action + curriculum-aware CLI (stem in input/*.json, no entry), skill-text guards for plan/write modes (RESULT: plan, write nothing, verbatim relay, AskUserQuestion approval) and for the orchestrator running the review; live: fix round on NWW/NWD rev 4 -> author subagent rev 5 -> fresh evaluator PASS, digest unchanged, all from one console. Plan/write modes not yet run live: first use is the next new subtemat"
+    },
+    {
+      "id": "F18",
+      "behavior": "The MatGraph class, diagram package, fonts and diagram registry are a single shared source of truth: the git submodule vendor/matgraph (its own repository, versioned with a changelog, with its own gate `tools/check.py`). This repo pins an exact commit, points all pipeline paths into it, keeps no second copy, and documents the two-way sync with the other project (docs/library-sync.md); QA fails with a clear message when the submodule is not fetched",
+      "tier": "engineering",
+      "verification": "python -m pytest tests/engineering/test_library_submodule.py -m engineering -q",
+      "state": "passing",
+      "evidence": "2026-10-24: 7 tests in tests/engineering/test_library_submodule.py green; make check + make qa green on vendor/matgraph v1.0.0; library gate (make library-check: registry, 6 samples byte-identical to goldens, kit compiles) OK"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "f4f58ccf-f88a-421e-a3c7-9ec1d86cee1a",
+  "chapter_id": "a9d994f3-b534-4bd2-8d45-fae9a70d7069",
+  "name": "Kombinatoryka",
+  "created_at": "2026-04-17T09:33:12.86277+00:00",
+  "content_tex": null,
+  "ui_x": 770,
+  "ui_y": -9,
+  "subtopics": [
+    {
+      "id": "56a0412c-a3dc-4579-9bce-d6bb3c4fc561",
+      "topic_id": "f4f58ccf-f88a-421e-a3c7-9ec1d86cee1a",
+      "name": "Podstawy kombinatoryki",
+      "importance": 2,
+      "created_at": "2026-04-17T09:33:13.051687+00:00",
+      "pdf_path": "",
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "d6912709-fff1-40b4-b806-37ce66c28d24",
+          "subtopic_id": "56a0412c-a3dc-4579-9bce-d6bb3c4fc561",
+          "name": "Silnia i symbol Newtona",
+          "created_at": "2026-04-17T09:33:13.207735+00:00",
+          "exercise": {
+            "id": "d6dfa7c4-f419-487e-885f-646bf128d840",
+            "task_group_id": "d6912709-fff1-40b4-b806-37ce66c28d24",
+            "content": {
+              "options": [
+                "$5$",
+                "$6$",
+                "$12$",
+                "$10$"
+              ],
+              "question": "Dany jest wzór: $n! = 120$. Jaka jest wartość liczby naturalnej $n$?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-10-10T17:03:53.252491+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Sprawdzamy kolejne silnie:\n$$ 1! = 1 \\\\[15pt] 2! = 2 \\\\[15pt] 3! = 6 \\\\[15pt] 4! = 24 \\\\[15pt] 5! = 120 $$\nZatem $n = 5$. Poprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "5c255ed3-2b13-4cf7-9dd1-2ae927d6c38d",
+          "subtopic_id": "56a0412c-a3dc-4579-9bce-d6bb3c4fc561",
+          "name": "Reguła mnożenia i reguła dodawania",
+          "created_at": "2026-04-17T09:33:13.33733+00:00",
+          "exercise": {
+            "id": "8635d831-1737-4e4e-8b30-15444ee449ea",
+            "task_group_id": "5c255ed3-2b13-4cf7-9dd1-2ae927d6c38d",
+            "content": {
+              "options": [
+                "Tylko I",
+                "Tylko II",
+                "I oraz III",
+                "I oraz II"
+              ],
+              "question": "Oceń prawdziwość stwierdzeń:\nI. Wybór $1$ z $2$ owoców LUB $1$ z $3$ warzyw daje $5$ opcji.\nII. Wybór $1$ z $2$ owoców ORAZ $1$ z $3$ warzyw daje $5$ opcji.\nIII. Wybór $1$ z $2$ owoców ORAZ $1$ z $3$ warzyw daje $6$ opcji.\nKtóre z nich są prawdziwe?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-10-10T17:03:51.217746+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Analiza stwierdzeń:\nI: $2 + 3 = 5$ (Prawda).\nII: $2 \\cdot 3 = 6$ (Fałsz, podano $5$).\nIII: $2 \\cdot 3 = 6$ (Prawda).\nZatem prawdziwe są I oraz III. Poprawna odpowiedź to C.",
+            "human_validated": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b079529-418f-43b3-bb5e-3f5c8523e61b",
+      "topic_id": "f4f58ccf-f88a-421e-a3c7-9ec1d86cee1a",
+      "name": "Metody zliczania",
+      "importance": 2,
+      "created_at": "2026-04-17T09:33:13.494975+00:00",
+      "pdf_path": "",
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "1e099b3e-810f-4336-8d19-34b7b1cb3efd",
+          "subtopic_id": "2b079529-418f-43b3-bb5e-3f5c8523e61b",
+          "name": "Wariacje z powtórzeniami i bez powtórzeń",
+          "created_at": "2026-04-17T09:33:13.613839+00:00",
+          "exercise": {
+            "id": "a32a8ad3-bfe1-4176-af15-3f0cd405c953",
+            "task_group_id": "1e099b3e-810f-4336-8d19-34b7b1cb3efd",
+            "content": {
+              "options": [
+                "$7 \\cdot 6 \\cdot 5 \\cdot 4$",
+                "$7^4$",
+                "$7 \\cdot 4$",
+                "$4^7$"
+              ],
+              "question": "Wybierz poprawne wyrażenie opisujące liczbę sposobów wyboru $4$ elementów z $7$-elementowego zbioru bez powtórzeń, gdzie kolejność wyboru ma znaczenie:",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-10-10T17:03:48.916339+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Wybieramy $4$ elementy z $7$, gdzie kolejność ma znaczenie i nie ma powtórzeń. Na pierwsze miejsce mamy $7$ możliwości, na drugie $6$, na trzecie $5$, na czwarte $4$. Wynik to:\n$$ 7 \\cdot 6 \\cdot 5 \\cdot 4 $$\nPoprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "293de0cb-bf72-4a7f-9a1c-b60b59f51162",
+          "subtopic_id": "2b079529-418f-43b3-bb5e-3f5c8523e61b",
+          "name": "Permutacje",
+          "created_at": "2026-04-17T09:33:13.705326+00:00",
+          "exercise": {
+            "id": "ad5a4001-289c-41c6-adc5-574e4a05f71b",
+            "task_group_id": "293de0cb-bf72-4a7f-9a1c-b60b59f51162",
+            "content": {
+              "options": [
+                "$49$",
+                "$7$",
+                "$5040$",
+                "$720$"
+              ],
+              "question": "W szufladzie leży $7$ różnych kolorowych klocków. Na ile sposobów można z nich zbudować wieżę, układając wszystkie klocki jeden na drugim?",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-10-10T17:03:46.557042+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Układanie $7$ klocków w wieżę to permutacja $7$ elementów:\n$$ 7! = 7 \\cdot 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 5040 $$\nPoprawna odpowiedź to C.",
+            "human_validated": false
+          }
+        },
+        {
+          "id": "6ab5642f-42e1-4309-94f8-e26be62ebcab",
+          "subtopic_id": "2b079529-418f-43b3-bb5e-3f5c8523e61b",
+          "name": "Kombinacje",
+          "created_at": "2026-04-17T09:33:13.797309+00:00",
+          "exercise": {
+            "id": "d1b6ca49-2243-4604-ae8c-203083ddd46e",
+            "task_group_id": "6ab5642f-42e1-4309-94f8-e26be62ebcab",
+            "content": {
+              "options": [
+                "$x = 3$ lub $x = 7$",
+                "$x = 3$",
+                "$x = 10$",
+                "$x = 3$ lub $x = 10$"
+              ],
+              "question": "Dana jest równość $\\binom{10}{3} = \\binom{10}{x}$. Jakie wartości może przyjmować $x$, jeśli $x$ jest liczbą naturalną?",
+              "correct_index": 0
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-10-10T17:03:44.203469+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Z własności symbolu Newtona wiemy, że $\\binom{n}{k} = \\binom{n}{n-k}$. Jeśli mamy $\\binom{10}{3}$, to musi być to równe $\\binom{10}{10-3}$, czyli $\\binom{10}{7}$. Zatem $x=3$ lub $x=7$. Poprawna odpowiedź to A.",
+            "human_validated": false
+          }
+        }
+      ]
+    }
+  ]
+}

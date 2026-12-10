@@ -1,0 +1,101 @@
+\section{Mnożenie i dzielenie potęg o tych samych podstawach}
+
+Uczeń pyta: ile to jest $2^3 \cdot 2^4$? Czy $2^{12}$, bo $3 \cdot 4 = 12$? Czy $4^7$, bo mnożymy dwójki? Zamiast zgadywać, wypiszmy wszystkie czynniki:
+\[
+  2^3 \cdot 2^4
+  = \underbrace{2 \cdot 2 \cdot 2}_{2^3} \cdot \underbrace{2 \cdot 2 \cdot 2 \cdot 2}_{2^4}
+  = \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{7 \text{ czynników}}
+  = 2^7 .
+\]
+Trzy dwójki i cztery dwójki to razem siedem dwójek. Wykładniki się \textbf{dodają}, a podstawa zostaje ta sama. Nie jest to $2^{12}$ ani $4^7$.
+
+\begin{theorem}[Mnożenie potęg o tej samej podstawie]
+Dla dowolnej liczby $a$ i liczb naturalnych $m$, $n$:
+\[
+  a^m \cdot a^n = a^{m+n} .
+\]
+Na liczbach: $3^2 \cdot 3^4 = 3^{2+4} = 3^6$.
+\end{theorem}
+
+Przy dzieleniu dzieje się odwrotnie: część czynników się skraca. Zapiszmy $5^7 : 5^3$ jako ułamek i skreślmy tyle samo piątek u góry i u dołu:
+\[
+  \frac{5^7}{5^3}
+  = \frac{5 \cdot 5 \cdot 5 \cdot 5 \cdot \mgcancelup{5}{1} \cdot \mgcancelup{5}{1} \cdot \mgcancelup{5}{1}}
+         {\mgcanceldown{5}{1} \cdot \mgcanceldown{5}{1} \cdot \mgcanceldown{5}{1}}
+  = 5 \cdot 5 \cdot 5 \cdot 5
+  = 5^4 .
+\]
+Z siedmiu piątek zostały cztery, bo $7 - 3 = 4$. Wykładniki się \textbf{odejmują}.
+
+\begin{theorem}[Dzielenie potęg o tej samej podstawie]
+Dla $a \ne 0$ i liczb naturalnych $m > n$:
+\[
+  a^m : a^n = \frac{a^m}{a^n} = a^{m-n} .
+\]
+Na liczbach: $\dfrac{7^8}{7^5} = 7^{8-5} = 7^3$.
+\end{theorem}
+
+\begin{method}[Jak uprościć iloczyn lub iloraz potęg]
+\begin{enumerate}
+  \item Sprawdź, czy wszystkie podstawy są \textbf{takie same}. Jeśli nie, wzoru jeszcze nie stosuj.
+  \item W iloczynie \textbf{dodaj} wykładniki, w ilorazie \textbf{odejmij} wykładnik dzielnika od wykładnika dzielnej.
+  \item Przy ułamku najpierw wymnóż to, co jest u góry i u dołu, a dopiero potem odejmij wykładniki.
+\end{enumerate}
+\end{method}
+
+\subsection{Wzór działa tylko dla tej samej podstawy}
+
+Wzór $a^m \cdot a^n = a^{m+n}$ mówi o \textbf{jednej} podstawie $a$. Dla różnych podstaw nie wolno dodawać wykładników. Sprawdźmy to na liczbach:
+\[
+  2^3 \cdot 3^2 = 8 \cdot 9 = 72,
+  \qquad
+  \text{a } 6^5 = 7776 \ne 72 .
+\]
+Podstaw $2$ i $3$ nie da się po prostu zlać w jedną, więc $2^3 \cdot 3^2 \ne 6^5$. Zamienianie podstaw na wspólną to osobny temat. Tutaj podstawy są od razu równe.
+
+\subsection{Przykłady}
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Zapisz w postaci jednej potęgi i oblicz wartość: $(-2)^3 \cdot (-2)^2$.
+
+\begin{solution}
+Podstawa jest ta sama, $-2$, więc dodajemy wykładniki:
+\[
+  (-2)^3 \cdot (-2)^2 = (-2)^{3+2} = (-2)^5 .
+\]
+Minus jest w nawiasie, a wykładnik $5$ jest nieparzysty, więc wynik jest ujemny:
+\[
+  (-2)^5 = -(2 \cdot 2 \cdot 2 \cdot 2 \cdot 2) = -32 .
+\]
+\textbf{Odpowiedź:} $(-2)^5 = -32$.
+\end{solution}
+\end{problem}
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Oblicz $\dfrac{10^9 \cdot 10^3}{10^{10}}$.
+
+\begin{solution}
+\textbf{Krok 1. Licznik.} Podstawa jest ta sama, więc dodajemy wykładniki: $10^9 \cdot 10^3 = 10^{12}$.
+
+\textbf{Krok 2. Dzielenie.} Teraz odejmujemy wykładniki:
+\[
+  \frac{10^{12}}{10^{10}} = 10^{12-10} = 10^2 = 100 .
+\]
+\textbf{Odpowiedź:} $100$.
+\end{solution}
+\end{problem}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Uprość $a^5 \cdot a \cdot a^2$.
+
+\begin{solution}
+Czynnik $a$ bez wykładnika to $a^1$. Podstawa jest wszędzie ta sama, więc dodajemy trzy wykładniki:
+\[
+  a^5 \cdot a^1 \cdot a^2 = a^{5+1+2} = a^8 .
+\]
+\textbf{Odpowiedź:} $a^8$.
+\end{solution}
+\end{problem}

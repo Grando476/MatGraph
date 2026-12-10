@@ -1,0 +1,892 @@
+{
+  "blocks": {
+    "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze": [
+      {
+        "id": "jak-rozkladac",
+        "title": "Jak rozkładać liczbę na czynniki pierwsze"
+      },
+      {
+        "id": "liczba-dzielnikow",
+        "title": "Ile liczba ma dzielników"
+      }
+    ],
+    "zbiory/dzialania-na-przedzialach": [
+      {
+        "id": "zapis-i-os",
+        "title": "Jak zapisujemy przedział i jak go rysujemy"
+      },
+      {
+        "id": "suma",
+        "title": "Suma przedziałów"
+      },
+      {
+        "id": "czesc-wspolna",
+        "title": "Część wspólna przedziałów"
+      },
+      {
+        "id": "roznica",
+        "title": "Różnica przedziałów"
+      },
+      {
+        "id": "parametr",
+        "title": "Zadania z parametrem"
+      }
+    ],
+    "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym": [
+      {
+        "id": "co-oznacza-potega",
+        "title": "Co oznacza potęga i jak ją liczyć"
+      }
+    ],
+    "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie": [
+      {
+        "id": "mnozenie-dzielenie-potegi",
+        "title": "Mnożenie i dzielenie potęg o tych samych podstawach"
+      }
+    ],
+    "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie": [
+      {
+        "id": "suma-logarytmow",
+        "title": "Suma logarytmów"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac--r1",
+      "date": "2026-10-04",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "jak-rozkladac",
+      "round": 1,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "qo07dgc0",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v5",
+          "seed": "ygxq8jma",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v3",
+          "seed": "6k86hxk1",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v4",
+          "seed": "5sftq0wg",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v1",
+          "seed": "0w0tegyk",
+          "gates_ok": true
+        }
+      ],
+      "winner": "C",
+      "why": "Najlepszy język i sposób tłumaczenia; bardzo dobry sposób przedstawienia zapisu potęgowego w definicji „Rozkład na czynniki pierwsze”. Wymaga kilku poprawek: najsłabszy element to diagram tłumaczący, jak długo rozkładać — nie wiadomo, po co się tu pojawił.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/jak-rozkladac-r1.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac--r2",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "jak-rozkladac",
+      "round": 2,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v4",
+          "seed": "56j7goqo",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v2",
+          "seed": "9ho1zoxm",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v1",
+          "seed": "p7pg0g82",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v5",
+          "seed": "henuav96",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "a0ck11e5",
+          "gates_ok": true
+        }
+      ],
+      "winner": "A",
+      "why": "Zdecydowanie najlepszy. Najbardziej podoba mi się inicjatywa z obrazowym przedstawieniem rozkładu, która w tym przypadku pasuje. Uwaga stylistyczna: nie używać długich myślników.",
+      "borrow": "Z wariantu D: wyjaśnienia do każdego etapu rozkładu (np. przy pierwszym rozkładzie).",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/jak-rozkladac-r2.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac--r3",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "jak-rozkladac",
+      "round": 3,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v5",
+          "seed": "4zhs41yv",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v4",
+          "seed": "r85xi4yk",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v3",
+          "seed": "uu5tjf1x",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v2",
+          "seed": "wl509fle",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v1",
+          "seed": "6besnt95",
+          "gates_ok": true
+        }
+      ],
+      "winner": "D",
+      "why": "Najlepszy. Ma dobre wprowadzenie, które pomaga intuicyjnie zrozumieć, co to znaczy, że rozkład jest jedyny. Bardzo dobre przejście od zapisu użytego w praktycznym wprowadzeniu do notacji używanej przy rozwiązywaniu zadań (drzewko -> drabinka). Zawiera odpowiednie zadania.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/jak-rozkladac-r3.tex",
+      "promoted_golden": true
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac--r4",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "jak-rozkladac",
+      "round": 4,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v3",
+          "seed": "bmbpf4xq",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "a82iv5c5",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v5",
+          "seed": "no3aqg7c",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v4",
+          "seed": "adbca8am",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v2",
+          "seed": "5qh7o2fb",
+          "gates_ok": true
+        }
+      ],
+      "winner": null,
+      "why": "Żaden wariant nie jest lepszy od zwycięzcy rundy 3. Wrócimy do tego w kolejnej sesji i spróbujemy jeszcze raz ulepszyć zwycięzcę rundy 3.",
+      "borrow": "",
+      "winner_path": null,
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--jak-rozkladac--r5",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "jak-rozkladac",
+      "round": 5,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v5",
+          "seed": "b58388w6",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "7zgbml4j",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v4",
+          "seed": "3obk0jap",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v2",
+          "seed": "oe6v75hb",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "a2jsq44w",
+          "gates_ok": true
+        }
+      ],
+      "winner": null,
+      "why": "Żaden wariant nie jest lepszy od zwycięzcy rundy 3. Wypromujmy po prostu ten przykład z rundy 3.",
+      "borrow": "",
+      "winner_path": null,
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow--r1",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "liczba-dzielnikow",
+      "round": 1,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "szapqa78",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "vl59592e",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v4",
+          "seed": "2q9wcntg",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v3",
+          "seed": "athjm6dh",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v5",
+          "seed": "aiuoj6or",
+          "gates_ok": true
+        }
+      ],
+      "winner": null,
+      "why": "Wszystkie za długie. Wszystkie używają diagramu łuków par (divisor-pairs), który jest obrzydliwy: usunąć go z puli.",
+      "borrow": "",
+      "winner_path": null,
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow--r2",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "liczba-dzielnikow",
+      "round": 2,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v1",
+          "seed": "stwleova",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v5",
+          "seed": "5bpcceg7",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v4",
+          "seed": "qk627t51",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v2",
+          "seed": "lg1o9k8n",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "p5m5og6y",
+          "gates_ok": true
+        }
+      ],
+      "winner": "C",
+      "why": "Wariant C jest najlepszy, zwłaszcza wstęp z pytaniem o potencjalną wątpliwość, która faktycznie może się pojawić. Twierdzenie o liczbie dzielników też mi się podoba. Gdy wprowadzana jest definicja taka jak w C (dzielnik naturalny), od razu musi być przykład, w którym enigmatyczne literki (n, n:d) są zastąpione prawdziwymi liczbami. Rozkład na czynniki pierwsze w krokach zadań robić drabinką, bo jest jasna wizualnie i już wprowadzona. Reszta elementów tego wariantu wymaga poprawy.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/liczba-dzielnikow-r2.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow--r3",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "liczba-dzielnikow",
+      "round": 3,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "84orv60h",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v3",
+          "seed": "2iunyqox",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v4",
+          "seed": "vklftcr7",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v1",
+          "seed": "r6tza6bv",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v5",
+          "seed": "x305mm38",
+          "gates_ok": true
+        }
+      ],
+      "winner": "D",
+      "why": "Wariant D najlepszy. Za dużo zadań: nie ma potrzeby dawać w tym miejscu dwóch zadań sprawdzających tę samą umiejętność.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/liczba-dzielnikow-r3.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow--r4",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "liczba-dzielnikow",
+      "round": 4,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "7lzoflzn",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "2x3zqxg3",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v4",
+          "seed": "bc0purku",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v3",
+          "seed": "rs1sxi4q",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v5",
+          "seed": "u3rip0k5",
+          "gates_ok": true
+        }
+      ],
+      "winner": "A",
+      "why": "Najbardziej podoba mi się wariant A. Jednak w miejscu „Przypadki szczególne” pojawia się zapis liczba p = p^1 i nie pojawia się przykład.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/liczba-dzielnikow-r4.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze--liczba-dzielnikow--r5",
+      "date": "2026-10-05",
+      "stem": "liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze",
+      "block": "liczba-dzielnikow",
+      "round": 5,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v1",
+          "seed": "nagvqs5r",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v4",
+          "seed": "ip8vfz1f",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v5",
+          "seed": "prkour7x",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v2",
+          "seed": "sbr8v69t",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "22k5xozw",
+          "gates_ok": true
+        }
+      ],
+      "winner": "B",
+      "why": "Wariant B jest najlepszy. Wypromować do złotych.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/liczby-naturalne-i-calkowite/rozklad-na-czynniki-pierwsze/liczba-dzielnikow-r5.tex",
+      "promoted_golden": true
+    },
+    {
+      "id": "zbiory/dzialania-na-przedzialach--zapis-i-os--r1",
+      "date": "2026-10-08",
+      "stem": "zbiory/dzialania-na-przedzialach",
+      "block": "zapis-i-os",
+      "round": 1,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "cy0t4l8y",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "uchyftzc",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v5",
+          "seed": "8uuks1w8",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v4",
+          "seed": "8ed6d87u",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "6qxvqm7f",
+          "gates_ok": true
+        }
+      ],
+      "winner": "B",
+      "why": "Wariant B jest najlepszy. Należy wyrzucić wszystko, co jest aktualnie przed definicją, i zacząć od czegoś w stylu: Jak zaznaczyć na osi wszystkie liczby od 3 do 8? Do tego użyjemy przedziałów (no coś takiego mniej więcej).",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/zbiory/dzialania-na-przedzialach/zapis-i-os-r1.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "zbiory/dzialania-na-przedzialach--zapis-i-os--r2",
+      "date": "2026-10-08",
+      "stem": "zbiory/dzialania-na-przedzialach",
+      "block": "zapis-i-os",
+      "round": 2,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "7i35ukjb",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "i7ya7c05",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v4",
+          "seed": "bnvugvgt",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v3",
+          "seed": "hgncqx6l",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v5",
+          "seed": "tzcyxkq1",
+          "gates_ok": true
+        }
+      ],
+      "winner": "A",
+      "why": "Wariant A jest najlepszy. Jedyne potrzebne ulepszenie to zmiana pierwszego przedziału na obustronnie domknięty (najprostszą formę przedziału), żeby nie wprowadzać od razu potencjalnego zamieszania z rodzajami przedziałów, a jedynie pokazać, czym jest przedział.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/zbiory/dzialania-na-przedzialach/zapis-i-os-r2.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "zbiory/dzialania-na-przedzialach--zapis-i-os--r3",
+      "date": "2026-10-08",
+      "stem": "zbiory/dzialania-na-przedzialach",
+      "block": "zapis-i-os",
+      "round": 3,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v1",
+          "seed": "4ek5md1m",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v4",
+          "seed": "rbyqfkr5",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v3",
+          "seed": "hv82n0ay",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v5",
+          "seed": "737i7fpj",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v2",
+          "seed": "2pajpcqj",
+          "gates_ok": true
+        }
+      ],
+      "winner": "A",
+      "why": "Wariant A jest najlepszy. Wypromować do złotych.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/zbiory/dzialania-na-przedzialach/zapis-i-os-r3.tex",
+      "promoted_golden": true
+    },
+    {
+      "id": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym--co-oznacza-potega--r1",
+      "date": "2026-10-08",
+      "stem": "potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym",
+      "block": "co-oznacza-potega",
+      "round": 1,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v4",
+          "seed": "2u88ub0w",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v3",
+          "seed": "0kk6v79x",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v2",
+          "seed": "kcqnzysy",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v1",
+          "seed": "3mi5q5nk",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v5",
+          "seed": "eg8ha0wj",
+          "gates_ok": true
+        }
+      ],
+      "winner": "C",
+      "why": "Wariant C. Bardzo rzeczowe przedstawienie esencji zagadnienia.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/potegi-o-wykladniku-calkowitym/definicja-potegi-o-wykladniku-naturalnym/co-oznacza-potega-r1.tex",
+      "promoted_golden": true
+    },
+    {
+      "id": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie--mnozenie-dzielenie-potegi--r1",
+      "date": "2026-10-08",
+      "stem": "potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie",
+      "block": "mnozenie-dzielenie-potegi",
+      "round": 1,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v4",
+          "seed": "j571p8co",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "564ruhjq",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v5",
+          "seed": "ci6eh93b",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v2",
+          "seed": "fiypnca3",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "tl4dclob",
+          "gates_ok": true
+        }
+      ],
+      "winner": "A",
+      "why": "Wariant A. Promuj do gold.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/potegi-o-wykladniku-calkowitym/wzory-na-potegach-mnozenie-dzielenie-potegowanie/mnozenie-dzielenie-potegi-r1.tex",
+      "promoted_golden": true
+    },
+    {
+      "id": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie--suma-logarytmow--r1",
+      "date": "2026-10-09",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "block": "suma-logarytmow",
+      "round": 1,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "evnbiwfs",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v5",
+          "seed": "v701mw2p",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v3",
+          "seed": "fv7orb9u",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v4",
+          "seed": "zlemkv7t",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v1",
+          "seed": "1hvul66d",
+          "gates_ok": true
+        }
+      ],
+      "winner": null,
+      "why": "Żadna z tych opcji mi się nie podoba. Niepotrzebna jest historia w takim przypadku. Zapowiedz, że najpierw spojrzymy na wzory, a potem użyjemy ich na liczbach.",
+      "borrow": "",
+      "winner_path": null,
+      "promoted_golden": false
+    },
+    {
+      "id": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie--suma-logarytmow--r2",
+      "date": "2026-10-10",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "block": "suma-logarytmow",
+      "round": 2,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v3",
+          "seed": "eewu8nfq",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v1",
+          "seed": "i3aq93ne",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v5",
+          "seed": "cy39h7i2",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v4",
+          "seed": "xk7m5zj6",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v2",
+          "seed": "8fh1gy9w",
+          "gates_ok": true
+        }
+      ],
+      "winner": "B",
+      "why": "Najlepszy jest B, ale też jest słaby.",
+      "borrow": "Dodać przykład, który pokazuje, jak przydatny jest ten wzór: sytuację, w której nie da się policzyć logarytmów osobno, a po zastosowaniu wzoru da się, np. log_2(1/3) + log_2 24.",
+      "winner_path": "golden_blocks/winners/logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/suma-logarytmow-r2.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie--suma-logarytmow--r3",
+      "date": "2026-10-10",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "block": "suma-logarytmow",
+      "round": 3,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v2",
+          "seed": "rcusi3zr",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v4",
+          "seed": "aa44uou6",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v5",
+          "seed": "ycitgahe",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v1",
+          "seed": "maobsj1p",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v3",
+          "seed": "r0dn9y29",
+          "gates_ok": true
+        }
+      ],
+      "winner": "A",
+      "why": "Wariant A zdecydowanie najlepszy: bardzo dobrze pokazany przykład, w którym wzór się przydaje, po wprowadzeniu wzoru. Jedyny problem: niepotrzebne uzasadnienie, że pojedyncze logarytmy są trudne do obliczenia osobno (Krok 1 z sprawdzaniem kolejnych potęg dwójki). Nie trzeba tego udowadniać, wystarczy napisać, że są ciężkie do policzenia osobno.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/suma-logarytmow-r3.tex",
+      "promoted_golden": false
+    },
+    {
+      "id": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie--suma-logarytmow--r4",
+      "date": "2026-10-10",
+      "stem": "logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie",
+      "block": "suma-logarytmow",
+      "round": 4,
+      "variants": [
+        {
+          "letter": "A",
+          "variant": "v1",
+          "seed": "vziwybxv",
+          "gates_ok": true
+        },
+        {
+          "letter": "B",
+          "variant": "v3",
+          "seed": "qga5jjr8",
+          "gates_ok": true
+        },
+        {
+          "letter": "C",
+          "variant": "v2",
+          "seed": "5v7zd7ea",
+          "gates_ok": true
+        },
+        {
+          "letter": "D",
+          "variant": "v4",
+          "seed": "2y0mxyqf",
+          "gates_ok": true
+        },
+        {
+          "letter": "E",
+          "variant": "v5",
+          "seed": "g273yo9d",
+          "gates_ok": true
+        }
+      ],
+      "winner": "C",
+      "why": "Wariant C najlepszy. Wypromować do złotych.",
+      "borrow": "",
+      "winner_path": "golden_blocks/winners/logarytmy/wzory-na-logarytmy-dodawanie-i-odejmowanie/suma-logarytmow-r4.tex",
+      "promoted_golden": true
+    }
+  ]
+}

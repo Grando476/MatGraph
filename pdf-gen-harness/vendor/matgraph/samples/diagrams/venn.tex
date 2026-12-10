@@ -1,0 +1,41 @@
+% Reference sample for the registered `venn` diagram component.
+% See registry.json (id: venn) and docs/library-growth.md.
+% Compile: lualatex (TEXINPUTS must include the library root: ./build.sh does it).
+\documentclass{matgraph}
+
+\begin{document}
+
+\section{Komponent: diagram Venna}
+
+\begin{plot}[{Suma zbiorów: $A=\{2,3,5,7\}$, $B=\{3,5,8\}$, $A\cup B=\{2,3,5,7,8\}$}]
+\begin{mgvenn}{2}
+  \mgvennshade{a,b,ab}
+  \mgvennitems{a}{$2,\ 7$}
+  \mgvennitems{ab}{$3,\ 5$}
+  \mgvennitems{b}{$8$}
+\end{mgvenn}
+\end{plot}
+
+\begin{plot}[{Różnica: $A\setminus B=\{1,2\}$ dla $A=\{1,2,3,4\}$, $B=\{3,4,5\}$}]
+\begin{mgvenn}{2}
+  \mgvennshade{a}
+  \mgvennitems{a}{$1,\ 2$}
+  \mgvennitems{ab}{$3,\ 4$}
+  \mgvennitems{b}{$5$}
+\end{mgvenn}
+\end{plot}
+
+\begin{plot}[{Trzy zbiory, zacieniowana część wspólna $A\cap B\cap C$}]
+\begin{mgvenn}{3}
+  \mgvennshade{abc}
+  \mgvennitems{a}{$1$}
+  \mgvennitems{b}{$2$}
+  \mgvennitems{c}{$3$}
+  \mgvennitems{ab}{$4$}
+  \mgvennitems{ac}{$5$}
+  \mgvennitems{bc}{$6$}
+  \mgvennitems{abc}{$7$}
+\end{mgvenn}
+\end{plot}
+
+\end{document}

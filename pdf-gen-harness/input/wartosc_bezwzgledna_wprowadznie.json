@@ -1,0 +1,87 @@
+{
+  "id": "e9d2d176-0197-423d-9ce9-4ac74e9a198b",
+  "chapter_id": "852a54fc-35c3-4920-a8fe-767b3f3374b6",
+  "name": "Wartość bezwzględna - wprowadznie",
+  "created_at": "2026-04-10T10:02:19.378248+00:00",
+  "content_tex": null,
+  "ui_x": 1392,
+  "ui_y": 82,
+  "subtopics": [
+    {
+      "id": "ddb610d4-b83d-475d-8764-89c688ae26b0",
+      "topic_id": "e9d2d176-0197-423d-9ce9-4ac74e9a198b",
+      "name": "Definicja Wartości bezwzględnej",
+      "importance": 2,
+      "created_at": "2026-04-10T10:04:47.146877+00:00",
+      "video_url": null,
+      "sort_order": 0,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "3db6c444-caca-4b70-b86a-84fd5eddb7b9",
+          "subtopic_id": "ddb610d4-b83d-475d-8764-89c688ae26b0",
+          "name": "Obliczanie wartości liczbowej",
+          "created_at": "2026-04-10T10:05:10.797171+00:00",
+          "exercise": {
+            "id": "8a5a6bcf-45c5-4b60-8def-7720c26d3241",
+            "task_group_id": "3db6c444-caca-4b70-b86a-84fd5eddb7b9",
+            "content": {
+              "options": [
+                "$5$",
+                "$-11$",
+                "$11$",
+                "$-5$"
+              ],
+              "question": "Wartość wyrażenia $|-8| + |-3|$ jest równa:",
+              "correct_index": 2
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T06:12:01.936405+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Wartość bezwzględna liczby to jej odległość od zera na osi liczbowej. Odległość jest zawsze dodatnia lub równa zero.\nSymbol $|-8|$ oznacza odległość liczby $-8$ od zera, czyli $8$ jednostek.\nSymbol $|-3|$ oznacza odległość liczby $-3$ od zera, czyli $3$ jednostki.\nSuma wynosi:\n$$ 8 + 3 = 11 $$\nPoprawna odpowiedź to C.",
+            "human_validated": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "476836bc-9264-4641-91d0-3977df4fb134",
+      "topic_id": "e9d2d176-0197-423d-9ce9-4ac74e9a198b",
+      "name": "Szacowanie wartości i opuszczanie znaku",
+      "importance": 2,
+      "created_at": "2026-04-10T10:05:26.439348+00:00",
+      "video_url": null,
+      "sort_order": 1,
+      "content_tex": null,
+      "task_groups": [
+        {
+          "id": "62cc4fce-9ccc-4295-a645-55c14a5d8201",
+          "subtopic_id": "476836bc-9264-4641-91d0-3977df4fb134",
+          "name": "Opuszczanie symbolu wartości bezwzględnej w wyrażeniach z liczbami wymiernymi",
+          "created_at": "2026-04-10T10:09:55.284142+00:00",
+          "exercise": {
+            "id": "b9a4ad41-13bb-4fcf-9de3-ebf39eb4ecaa",
+            "task_group_id": "62cc4fce-9ccc-4295-a645-55c14a5d8201",
+            "content": {
+              "options": [
+                "$|2,5 + 4,8|$",
+                "$|4,8 - 2,5|$",
+                "$-|4,8 - 2,5|$",
+                "$|2,5| - |4,8|$"
+              ],
+              "question": "Wartość wyrażenia $|2,5 - 4,8|$ jest równa wartości wyrażenia:",
+              "correct_index": 1
+            },
+            "difficulty_level": "Easy",
+            "video_url": null,
+            "created_at": "2026-09-25T06:23:41.918619+00:00",
+            "task_type": "MCQ",
+            "exemplary_solution": "Wartość bezwzględna liczby to jej odległość od zera na osi liczbowej, co zawsze daje wynik nieujemny. Rozważmy dane wyrażenie:\n$$ |2,5 - 4,8| = |-2,3| = 2,3 $$\nSprawdźmy poszczególne opcje:\n1. A: $|2,5 + 4,8| = |7,3| = 7,3$\n2. B: $|4,8 - 2,5| = |2,3| = 2,3$\n3. C: $-|4,8 - 2,5| = -2,3$\n4. D: $|2,5| - |4,8| = 2,5 - 4,8 = -2,3$\n\nPoprawna odpowiedź to B, ponieważ obie strony dają wynik $2,3$.",
+            "human_validated": true
+          }
+        }
+      ]
+    }
+  ]
+}

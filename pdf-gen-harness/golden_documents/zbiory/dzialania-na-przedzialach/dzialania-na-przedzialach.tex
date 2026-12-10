@@ -1,0 +1,370 @@
+\documentclass{matgraph}
+
+\hypersetup{
+  pdftitle  = {Działania na przedziałach, MatGraph},
+  pdfsubject = {Zbiory},
+}
+
+\begin{document}
+
+\mgchapter{Działania na przedziałach}
+
+\section{Jak zapisujemy przedział i jak go rysujemy}
+
+\textbf{Jak zaznaczyć na osi wszystkie liczby od $3$ do $8$?}
+
+Nie wypiszemy ich jedna po drugiej: poza $3, 4, 5, 6, 7, 8$ są jeszcze $3{,}5$ oraz $\sqrt{10}$ i nieskończenie wiele innych. Zamiast pojedynczych kropek zaznaczamy więc cały odcinek osi, razem z końcami $3$ i $8$.
+
+\begin{plot}[{Wszystkie liczby od $3$ do $8$}]
+\begin{mgnumberline}{1.5}{9.5}{2}{9}
+  \mgintervalA{3}{closed}{8}{closed}{$A$}
+\end{mgnumberline}
+\end{plot}
+
+Taki odcinek osi opisujemy jednym słowem: \textbf{przedział}.
+
+\begin{definition}[Przedział]
+\textbf{Przedział} to wszystkie liczby leżące między dwoma końcami. Końce zaznaczamy kropkami.
+\end{definition}
+
+Ten sam obrazek można opisać słowami, nierównością i nawiasami:
+\[
+  \underbrace{\text{od } 3 \text{ do } 8}_{\text{słowa}}
+  \qquad
+  \underbrace{3 \le x \le 8}_{\text{nierówność}}
+  \qquad
+  \underbrace{\langle 3, 8\rangle}_{\text{przedział}}
+\]
+
+\subsection{Końce, które nie należą do przedziału}
+
+W przedziale $\langle 3, 8\rangle$ oba końce należą do przedziału, dlatego kropki są pełne i mamy nawiasy kątowe. To przedział obustronnie domknięty. Końce jednak nie muszą należeć do przedziału.
+
+Nie uwzględniamy ani $3$, ani $8$, czyli przedział obustronnie otwarty:
+\[
+  (3, 8)
+\]
+Uwzględniamy $3$, ale nie uwzględniamy $8$, czyli przedział otwarty z jednej strony:
+\[
+  \langle 3, 8)
+\]
+
+\begin{plot}[{Te same końce $3$ i $8$, różne kropki}]
+\begin{mgnumberline}{1.5}{9.5}{2}{9}
+  \mgintervalA{3}{closed}{8}{closed}{$\langle 3,8\rangle$}
+  \mgintervalB{3}{open}{8}{open}{$(3,8)$}
+  \mgintervalR{3}{closed}{8}{open}{$\langle 3,8)$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{tip}
+Kropka pełna jest „wypełniona”, więc liczba tam jest: nawias kątowy. Kropka pusta jest „dziurą”, więc liczby tam nie ma: nawias okrągły.
+\end{tip}
+
+\subsection{Przedział bez końca}
+
+Gdy przedział ciągnie się w nieskończoność, rysujemy strzałkę zamiast kropki:
+
+\begin{plot}[{Przedziały nieograniczone}]
+\begin{mgnumberline}{-3.5}{6.5}{-3}{6}
+  \mgintervalA{-3.2}{inf}{3}{closed}{$A$}
+  \mgintervalB{1}{closed}{6.2}{inf}{$B$}
+\end{mgnumberline}
+\end{plot}
+
+Zaczynamy gdzieś daleko po lewej i kończymy w $3$, które uwzględniamy:
+\[
+  A = (-\infty, 3\rangle
+\]
+Zaczynamy w $1$, które uwzględniamy, i idziemy bez końca w prawo:
+\[
+  B = \langle 1, +\infty)
+\]
+Symbol $\infty$ nie jest liczbą, więc nie da się go „uwzględnić”. Przy $-\infty$ i $+\infty$ zawsze stawiamy nawias okrągły. Zapis $\langle 1, +\infty\rangle$ jest błędny.
+
+\begin{method}[Rysowanie przedziału na osi]
+\begin{enumerate}
+\item Zaznacz na osi oba końce (dla $\infty$ strzałka na brzegu osi).
+\item Przy każdym końcu zdecyduj: należy, czyli kropka pełna, albo nie należy, czyli kropka pusta.
+\item Zaznacz odcinek między końcami, a zapis przepisz nawiasami: kropka pełna to $\langle$ lub $\rangle$, kropka pusta to $($ lub $)$.
+\end{enumerate}
+\end{method}
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Na osi liczbowej zaznaczono przedział $P$.
+
+\begin{plot}
+\begin{mgnumberline}{-4.5}{6.5}{-4}{6}
+  \mgintervalA{-3}{open}{6.2}{inf}{$P$}
+\end{mgnumberline}
+\end{plot}
+
+Przedział $P$ zapisujemy jako
+\begin{center}
+A.~$\langle -3, +\infty)$ \qquad
+B.~$(-3, +\infty\rangle$ \\[4pt]
+C.~$(-3, +\infty)$ \qquad
+D.~$(-\infty, -3)$
+\end{center}
+
+\begin{solution}
+Lewy koniec to $-3$ z kropką pustą, więc $-3$ nie należy do przedziału i stawiamy nawias okrągły: $(-3$.
+
+Z prawej strony jest strzałka, czyli przedział ciągnie się do $+\infty$, a przy $+\infty$ zawsze jest nawias okrągły: $+\infty)$.
+
+Zatem $P = (-3, +\infty)$. Odpowiedzi A i B mają nawias kątowy, a D opisuje przedział biegnący w lewo.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+\section{Suma przedziałów}
+
+\textbf{Dwa odcinki na tej samej osi.} Suma $A \cup B$ to wszystko, co przykryją oba odcinki razem. Liczba należy do sumy, gdy leży w $A$ \textbf{lub} w $B$, czyli w \textbf{co najmniej jednym} z nich.
+
+\begin{definition}[Suma przedziałów]
+$A \cup B$ to zbiór liczb należących do $A$ lub do $B$ (do jednego z nich albo do obu). Koniec wyniku należy do sumy, jeśli należy do \textbf{co najmniej jednego} z przedziałów.
+\end{definition}
+
+Na liczbach: dla $A = \langle 0, 4)$ i $B = (2, 6)$ odcinki nachodzą na siebie, a wynik zaczyna się w $0$ i kończy w $6$.
+
+\begin{plot}[{Suma $A \cup B$ dla $A=\langle 0,4)$ i $B=(2,6)$ jest przedziałem $\langle 0,6)$}]
+\begin{mgnumberline}{-1.5}{7.5}{-1}{7}
+  \mgintervalA{0}{closed}{4}{open}{$A$}
+  \mgintervalB{2}{open}{6}{open}{$B$}
+  \mgintervalR{0}{closed}{6}{open}{$A\cup B$}
+\end{mgnumberline}
+\end{plot}
+
+Liczba $0$ należy do $A$, więc jest w sumie: koniec domknięty. Liczba $6$ nie należy do $B$ ani do $A$, więc nie ma jej w sumie: koniec otwarty.
+
+\textbf{Gdy przedziały tylko się stykają.} Wszystko zależy od wspólnego końca. Dla $A = \langle 0, 2)$ i $B = \langle 2, 5\rangle$ liczba $2$ należy do $B$, więc szczeliny nie ma i $A \cup B = \langle 0, 5\rangle$. Dla $A = \langle 0, 2)$ i $B = (2, 5\rangle$ liczba $2$ nie należy do żadnego z nich, więc w sumie jest dziura:
+\[
+  A \cup B = \langle 0, 2) \cup (2, 5\rangle .
+\]
+Tak samo, gdy przedziały są rozłączne (np. $\langle -4, -1\rangle$ i $\langle 2, 5\rangle$), suma to dwa kawałki i nie da się jej zapisać jednym przedziałem.
+
+\begin{method}
+\begin{enumerate}
+  \item Narysuj $A$ i $B$ w dwóch wierszach nad jedną osią.
+  \item Odczytaj wynik od lewej: gdzie zaczyna się pierwszy odcinek, gdzie kończy ostatni i czy po drodze jest przerwa. Przerwa oznacza dwa kawałki.
+  \item Typ każdego końca bierzemy z przedziału, z którego ten koniec pochodzi. Gdy ten sam punkt jest końcem obu przedziałów, wystarczy, że w jednym jest domknięty: wtedy w sumie też jest domknięty.
+\end{enumerate}
+\end{method}
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Wyznacz sumę przedziałów $A = \langle -5, 2)$ i $B = (-1, 4\rangle$.
+
+\begin{solution}
+\textbf{Krok 1. Rysujemy oba przedziały.}
+
+\begin{plot}[{Suma przedziałów $A=\langle -5,2)$ i $B=(-1,4\rangle$}]
+\begin{mgnumberline}{-6.5}{5.5}{-6}{5}
+  \mgintervalA{-5}{closed}{2}{open}{$A$}
+  \mgintervalB{-1}{open}{4}{closed}{$B$}
+  \mgintervalR{-5}{closed}{4}{closed}{$A\cup B$}
+\end{mgnumberline}
+\end{plot}
+
+\textbf{Krok 2. Odczytujemy wynik.} Przedziały nachodzą na siebie na odcinku od $-1$ do $2$, więc przerwy nie ma i wynik to jeden przedział od $-5$ do $4$.
+\begin{itemize}
+  \item Lewy koniec $-5$ pochodzi z $A$, gdzie jest domknięty, więc należy do sumy.
+  \item Prawy koniec $4$ pochodzi z $B$, gdzie jest domknięty, więc też należy do sumy.
+\end{itemize}
+
+\textbf{Odpowiedź:} $A \cup B = \langle -5, 4\rangle$.
+\end{solution}
+\end{problem}
+
+\section{Część wspólna przedziałów}
+
+\textbf{Gdzie oba odcinki leżą jednocześnie.} Część wspólna $A \cap B$ to te punkty, nad którymi stoją \textbf{oba} odcinki. Liczba należy do niej, gdy leży w $A$ \textbf{i} w $B$.
+
+\begin{definition}[Część wspólna przedziałów]
+$A \cap B$ to zbiór liczb należących \textbf{do obu} przedziałów naraz. Jeśli takich liczb nie ma, część wspólna jest zbiorem pustym $\emptyset$.
+\end{definition}
+
+Na liczbach: dla $A = \langle -3, 3)$ i $B = (0, 5\rangle$ wspólny jest środkowy odcinek.
+
+\begin{plot}[{Część wspólna $A \cap B$ dla $A=\langle -3,3)$ i $B=(0,5\rangle$ to przedział $(0,3)$}]
+\begin{mgnumberline}{-4.5}{6.5}{-4}{6}
+  \mgintervalA{-3}{closed}{3}{open}{$A$}
+  \mgintervalB{0}{open}{5}{closed}{$B$}
+  \mgintervalR{0}{open}{3}{open}{$A\cap B$}
+\end{mgnumberline}
+\end{plot}
+
+Wynik zaczyna się tam, gdzie zaczyna się \textbf{późniejszy} przedział (w $0$), a kończy tam, gdzie kończy się \textbf{wcześniejszy} (w $3$). Liczba $0$ leży w $A$, ale nie w $B$, więc do części wspólnej nie należy. Liczby $3$ nie ma w $A$, więc też jej tam nie ma. Oba końce są otwarte.
+
+Tu jest odwrotna reguła niż w sumie: liczba należy do wyniku, gdy należy do \textbf{obu} przedziałów. Dlatego koniec, który w jednym z nich jest otwarty, w wyniku też jest otwarty.
+
+\textbf{Gdy części wspólnej nie ma.} Dla przedziałów rozłącznych, np. $\langle -4, -1\rangle$ i $\langle 1, 3\rangle$, nie ma punktu leżącego w obu, więc wynik to $\emptyset$. Podobnie dla $\langle 0, 2)$ i $\langle 2, 5\rangle$: liczba $2$ leży w drugim, ale nie w pierwszym, więc część wspólna też jest pusta.
+
+\begin{method}
+\begin{enumerate}
+  \item Narysuj $A$ i $B$ w dwóch wierszach.
+  \item Początek wyniku to \textbf{większy} z lewych końców, koniec wyniku to \textbf{mniejszy} z prawych końców. Jeśli początek wypada na prawo od końca, wynik jest pusty.
+  \item Każdy z dwóch końców sprawdź w \textbf{obu} przedziałach: czy ta liczba tam należy? Dopiero „tak” w obu daje koniec domknięty.
+\end{enumerate}
+\end{method}
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Wyznacz część wspólną przedziałów $A = (-3, 1\rangle$ i $B = \langle 1, 5)$.
+
+\begin{solution}
+\textbf{Krok 1. Rysujemy oba przedziały.}
+
+\begin{plot}[{Część wspólna przedziałów $A=(-3,1\rangle$ i $B=\langle 1,5)$}]
+\begin{mgnumberline}{-4.5}{6.5}{-4}{6}
+  \mgintervalA{-3}{open}{1}{closed}{$A$}
+  \mgintervalB{1}{closed}{5}{open}{$B$}
+  \mgintervalR{1}{closed}{1}{closed}{$A\cap B$}
+\end{mgnumberline}
+\end{plot}
+
+\textbf{Krok 2. Wyznaczamy końce.} Większy z lewych końców to $1$ (z $B$), mniejszy z prawych też $1$ (z $A$). Początek i koniec wyniku wypadają w jednym punkcie, więc jeśli coś zostaje, to tylko liczba $1$. Sprawdzamy ją w obu przedziałach:
+\begin{itemize}
+  \item $1 \in A$, bo $A$ jest domknięty z prawej strony,
+  \item $1 \in B$, bo $B$ jest domknięty z lewej strony.
+\end{itemize}
+Liczba $1$ należy do obu, więc zostaje w części wspólnej. Gdyby choć jeden z tych końców był otwarty, wynik byłby pusty.
+
+\textbf{Odpowiedź:} $A \cap B = \{1\}$ (zbiór jednoelementowy, a nie przedział).
+\end{solution}
+\end{problem}
+
+\section{Różnica przedziałów}
+
+\textbf{Wycinamy jeden odcinek z drugiego.} Różnica $A \setminus B$ to to, co zostaje z $A$ po wycięciu z niego wszystkiego, co leży w $B$. Liczba należy do niej, gdy leży w $A$ i \textbf{nie} leży w $B$.
+
+\begin{definition}[Różnica przedziałów]
+$A \setminus B$ to zbiór liczb należących do $A$, które \textbf{nie należą} do $B$. Wynikiem może być przedział, dwa kawałki albo zbiór pusty.
+\end{definition}
+
+Na liczbach: dla $A = \langle 0, 6)$ i $B = (2, 9)$ wycinamy z $A$ część od $2$ w prawo.
+
+\begin{plot}[{Różnica $A \setminus B$ dla $A=\langle 0,6)$ i $B=(2,9)$ to przedział $\langle 0,2\rangle$}]
+\begin{mgnumberline}{-1.5}{9.5}{-1}{9}
+  \mgintervalA{0}{closed}{6}{open}{$A$}
+  \mgintervalB{2}{open}{9}{open}{$B$}
+  \mgintervalR{0}{closed}{2}{closed}{$A\setminus B$}
+\end{mgnumberline}
+\end{plot}
+
+Lewy koniec $0$ pochodzi z $A$ i jest domknięty. Na prawym końcu rządzi $B$: liczba $2$ leży w $A$ i \textbf{nie} leży w $B$ (bo w $B$ jest otwarta), więc zostaje. \textbf{Koniec $B$ wycina swój koniec z wyniku wtedy, gdy jest domknięty.} Dla $B = \langle 2, 9)$ byłoby $A \setminus B = \langle 0, 2)$: koniec $2$ domknięty w $B$ staje się otwarty w wyniku, a otwarty w $B$ staje się domknięty.
+
+\textbf{Kolejność ma znaczenie.} Dla tych samych $A$ i $B$ mamy $B \setminus A = \langle 6, 9)$: to, co zostaje z $B$ po wycięciu $A$. Dlatego $A \setminus B \ne B \setminus A$.
+
+\textbf{Gdy $B$ leży w środku $A$,} po wycięciu zostają dwa kawałki, po jednym z każdej strony.
+
+\begin{method}
+\begin{enumerate}
+  \item Narysuj $A$ i $B$ w dwóch wierszach.
+  \item Zamaluj w $A$ tę część, którą przykrywa $B$. To, co zostaje, to wynik (jeden kawałek, dwa albo nic).
+  \item Końce kawałków, które pochodzą z $A$, zachowują swój typ. Końce, które pochodzą z $B$, \textbf{odwracają typ}: domknięty w $B$ daje otwarty w wyniku i odwrotnie.
+\end{enumerate}
+\end{method}
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Wyznacz różnicę $A \setminus B$ dla $A = \langle -4, 6\rangle$ i $B = (-1, 3\rangle$.
+
+\begin{solution}
+\textbf{Krok 1. Rysujemy oba przedziały.}
+
+\begin{plot}[{Różnica $A \setminus B$ dla $A=\langle -4,6\rangle$ i $B=(-1,3\rangle$ to dwa kawałki}]
+\begin{mgnumberline}{-5.5}{7.5}{-5}{7}
+  \mgintervalA{-4}{closed}{6}{closed}{$A$}
+  \mgintervalB{-1}{open}{3}{closed}{$B$}
+  \mgintervalR{-4}{closed}{-1}{closed}{}
+  \mgintervalR{3}{open}{6}{closed}{$A\setminus B$}
+\end{mgnumberline}
+\end{plot}
+
+\textbf{Krok 2. Wycinamy $B$ z $A$.} Przedział $B$ leży wewnątrz $A$, więc zostają dwa kawałki.
+\begin{itemize}
+  \item Od $-4$ do $-1$: lewy koniec $-4$ pochodzi z $A$ (domknięty). Prawy koniec $-1$ pochodzi z $B$, gdzie jest otwarty, więc liczba $-1$ nie jest wycięta i zostaje: koniec domknięty. Kawałek $\langle -4, -1\rangle$.
+  \item Od $3$ do $6$: lewy koniec $3$ pochodzi z $B$, gdzie jest domknięty, więc liczba $3$ jest wycięta: koniec otwarty. Prawy koniec $6$ pochodzi z $A$ (domknięty). Kawałek $(3, 6\rangle$.
+\end{itemize}
+
+\textbf{Odpowiedź:} $A \setminus B = \langle -4, -1\rangle \cup (3, 6\rangle$.
+\end{solution}
+\end{problem}
+
+\subsection{Przedziały nieograniczone}
+
+Z nieskończonym końcem działamy tak samo. Niech $A = (-\infty, 3\rangle$ i $B = \langle 1, +\infty)$.
+
+\begin{plot}[{$A=(-\infty,3\rangle$ i $B=\langle 1,+\infty)$: $A\cup B=\mathbb{R}$, $A\cap B=\langle 1,3\rangle$, $B\setminus A=(3,+\infty)$}]
+\begin{mgnumberline}{-3.5}{6.5}{-3}{6}
+  \mgintervalA{-3.2}{inf}{3}{closed}{$A$}
+  \mgintervalB{1}{closed}{6.2}{inf}{$B$}
+  \mgintervalR{1}{closed}{3}{closed}{$A\cap B$}
+\end{mgnumberline}
+\end{plot}
+
+Suma pokrywa całą oś: $A \cup B = \mathbb{R}$. Część wspólna to wspólny odcinek: $A \cap B = \langle 1, 3\rangle$. Z $B$ po wycięciu $A$ zostaje $B \setminus A = (3, +\infty)$, a nieskończony koniec wyniku jest zawsze otwarty.
+
+\section{Zadania z parametrem}
+
+W najtrudniejszych zadaniach maturalnych wynik jest \textbf{dany}, a szukamy liczby ukrytej w jednym z przedziałów. Obrazek czytamy wtedy od końca.
+
+\begin{method}
+\begin{enumerate}
+  \item Narysuj znane przedziały i zaznacz na osi dany wynik.
+  \item Dla każdego końca wyniku zapytaj, skąd się wziął: z $A$ czy z $B$. Koniec, który pochodzi z przedziału z parametrem, pozwala ten parametr odczytać.
+  \item Sprawdź typ końca: czy z wybraną wartością parametru koniec w wyniku jest otwarty lub domknięty tak, jak w treści.
+  \item Podstaw wynik i policz działanie jeszcze raz.
+\end{enumerate}
+\end{method}
+% answers: ex5
+\begin{problem}[Poziom podstawowy, zadanie trudniejsze]
+Dla jakiej wartości parametru $a$ przedziały $A = \langle -2, 8\rangle$ i $B = (a, 10)$ spełniają warunek $A \setminus B = \langle -2, 3\rangle$?
+
+\begin{solution}
+\textbf{Krok 1. Rysujemy to, co wiemy.} Znamy $A$ i wynik. Przedział $B$ zaczyna się w nieznanym miejscu $a$ i kończy w $10$.
+
+\begin{plot}[{Szukamy początku $a$ przedziału $B=(a,10)$, gdy $A\setminus B=\langle -2,3\rangle$ (rysunek dla $a=3$)}]
+\begin{mgnumberline}{-2.5}{10.5}{-2}{10}
+  \mgintervalA{-2}{closed}{8}{closed}{$A$}
+  \mgintervalB{3}{open}{10}{open}{$B$}
+  \mgintervalR{-2}{closed}{3}{closed}{$A\setminus B$}
+\end{mgnumberline}
+\end{plot}
+
+\textbf{Krok 2. Skąd biorą się końce wyniku.} Lewy koniec $-2$ jest końcem $A$. Prawy koniec wyniku $3$ nie jest końcem $A$ (ten jest w $8$), więc może pochodzić tylko od początku przedziału $B$: wycinanie zaczyna się w $a$. Stąd $a = 3$. Gdyby $a$ było mniejsze, wynik skończyłby się wcześniej, a gdyby większe, byłby dłuższy. Prawy koniec $A$ wynosi $8 < 10$, więc $B$ wycina cały prawy ogon i nic po prawej nie zostaje.
+
+\textbf{Krok 3. Sprawdzamy typ końca.} W wyniku liczba $3$ ma należeć do przedziału (koniec domknięty). Przy $B = (3, 10)$ liczba $3$ nie należy do $B$, bo $B$ jest otwarty z lewej strony, a należy do $A$. Zgadza się.
+
+\textbf{Krok 4. Sprawdzenie.} Dla $a = 3$: $\langle -2, 8\rangle \setminus (3, 10) = \langle -2, 3\rangle$.
+
+\textbf{Odpowiedź:} $a = 3$.
+\end{solution}
+\end{problem}
+
+% answers: ex6
+\begin{problem}[Poziom podstawowy, zadanie trudniejsze]
+Część wspólna przedziałów $A = (-3, 4)$ i $B = \langle x, 7\rangle$ jest równa $\langle 1, 4)$. Wyznacz $x$.
+
+\begin{solution}
+\textbf{Krok 1. Rysujemy to, co wiemy.} Znamy $A$, wynik i prawy koniec $B$. Lewy koniec $B$ jest nieznany.
+
+\begin{plot}[{Szukamy lewego końca $x$ przedziału $B=\langle x,7\rangle$, gdy $A\cap B=\langle 1,4)$ (rysunek dla $x=1$)}]
+\begin{mgnumberline}{-4.5}{8.5}{-4}{8}
+  \mgintervalA{-3}{open}{4}{open}{$A$}
+  \mgintervalB{1}{closed}{7}{closed}{$B$}
+  \mgintervalR{1}{closed}{4}{open}{$A\cap B$}
+\end{mgnumberline}
+\end{plot}
+
+\textbf{Krok 2. Skąd biorą się końce wyniku.} Część wspólna zaczyna się w \textbf{większym} z lewych końców. Lewy koniec $A$ to $-3$, a wynik zaczyna się w $1 > -3$, więc ten początek pochodzi z $B$ i $x = 1$. Prawy koniec $4$ to koniec $A$, a $7$ jest dalej, więc się zgadza.
+
+\textbf{Krok 3. Sprawdzamy typ końca.} Liczba $1$ należy do wyniku, więc musi należeć do $A$ (tak, bo $1 \in (-3, 4)$) i do $B$. Dlatego $B$ musi być domknięty z lewej strony: tak jest w treści. Liczba $4$ nie należy do $A$, więc w wyniku jest wyłączona, tak jak w treści.
+
+\textbf{Krok 4. Sprawdzenie.} Dla $x = 1$: $(-3, 4) \cap \langle 1, 7\rangle = \langle 1, 4)$.
+
+\textbf{Odpowiedź:} $x = 1$.
+\end{solution}
+\end{problem}
+
+\end{document}

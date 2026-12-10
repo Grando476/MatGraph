@@ -1,0 +1,25 @@
+% Reference sample for the registered `nested-sets` diagram component.
+% See registry.json (id: nested-sets) and docs/library-growth.md.
+% Compile: lualatex (TEXINPUTS must include the library root: ./build.sh does it).
+\documentclass{matgraph}
+
+\begin{document}
+
+\section{Komponent: zbiory zagnieżdżone}
+
+\begin{plot}[{Każda liczba naturalna jest całkowita, a każda całkowita jest wymierna: $\mathbb{N}\subset\mathbb{C}\subset\mathbb{W}$}]
+\begin{mgnested}{3}
+  \mgnestedset{1}{$\mathbb{N}$}{$0,\ 1,\ 2,\ 3$}
+  \mgnestedset{2}{$\mathbb{C}$}{$-1,\ -2$}
+  \mgnestedset{3}{$\mathbb{W}$}{$\tfrac12$\\[2pt]$-\tfrac34$}
+\end{mgnested}
+\end{plot}
+
+\begin{plot}[{Dwa zbiory: $A\subset B$}]
+\begin{mgnested}{2}
+  \mgnestedset{1}{$A$}{$2,\ 4$}
+  \mgnestedset{2}{$B$}{$1,\ 3$}
+\end{mgnested}
+\end{plot}
+
+\end{document}

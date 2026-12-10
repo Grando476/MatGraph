@@ -1,0 +1,135 @@
+\section{Ile liczba ma dzielników}
+
+\textbf{„Czy żeby wiedzieć, ile dzielników ma $300$, muszę je wszystkie wypisać?”} Nie musisz. Wystarczy rozkład na czynniki pierwsze, który już umiesz zrobić. Najpierw jednak zobaczmy, jak dzielniki wypisać, gdy zadanie właśnie o to prosi.
+
+\begin{definition}[Dzielnik naturalny]
+Liczba naturalna $d$ jest \textbf{dzielnikiem} liczby $n$, gdy $n : d$ jest liczbą naturalną (dzielenie bez reszty). Każda liczba $n > 1$ ma co najmniej dwa dzielniki: $1$ i samą siebie. Liczba $0$ nigdy nie jest dzielnikiem.
+\end{definition}
+
+\subsection{Wypisywanie dzielników parami}
+
+Dzielniki chodzą parami: jeśli $d$ dzieli $n$, to $n : d$ też dzieli $n$. Dlatego sprawdzamy kolejno $d = 1, 2, 3, \dots$ i przy każdym trafieniu zapisujemy od razu dwie liczby: $d$ na górze, $n : d$ pod spodem. Górny wiersz rośnie, dolny maleje. \textbf{Kończymy, gdy się spotkają}, czyli gdy $d \cdot d$ przekroczy $n$: dalej znaleźlibyśmy już tylko pary, które mamy.
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Wypisz wszystkie dzielniki naturalne liczby $255$.
+
+\begin{solution}
+Sprawdzamy kolejne liczby $d$ i zapisujemy pary:
+\[
+  \begin{array}{c|cccc}
+    d       & 1   & 3  & 5  & 15 \\
+    \hline
+    255 : d & 255 & 85 & 51 & 17
+  \end{array}
+\]
+\begin{itemize}
+  \item $2$ nie dzieli, bo $255$ jest nieparzysta (więc nie dzielą też $4$, $6$, $8$, \dots).
+  \item $3$ dzieli (suma cyfr $12$), $5$ dzieli (ostatnia cyfra $5$), a więc i $15$ dzieli: $255 : 15 = 17$.
+  \item $7$, $9$, $11$, $13$ nie dzielą: $7 \cdot 36 = 252$, suma cyfr $12$ nie dzieli się przez $9$, $11 \cdot 23 = 253$, $13 \cdot 19 = 247$.
+  \item Następny kandydat to $16$, ale $16 \cdot 16 = 256 > 255$. Pary się spotkały, kończymy.
+\end{itemize}
+\textbf{Odpowiedź:} $1$, $3$, $5$, $15$, $17$, $51$, $85$, $255$, czyli $8$ dzielników.
+\end{solution}
+\end{problem}
+
+Typowe błędy w zadaniach typu „wskaż zbiór dzielników”: pominięcie $1$ lub samej liczby, dopisanie $0$ albo zgubienie jednej liczby z pary.
+
+\subsection{Liczenie dzielników z rozkładu}
+
+Wróćmy do pytania o $300$. Jej rozkład to
+\[
+  300 = \underbrace{2 \cdot 2}_{2^2} \cdot 3 \cdot \underbrace{5 \cdot 5}_{5^2} = 2^2 \cdot 3 \cdot 5^2 .
+\]
+Każdy dzielnik $300$ jest zbudowany z tych samych cegiełek, ale nie może ich mieć więcej niż $300$. Budując dzielnik, decydujemy więc osobno dla każdej liczby pierwszej, ile jej kopii bierzemy:
+\begin{itemize}
+  \item dwójek: $0$, $1$ albo $2$, czyli $3$ możliwości;
+  \item trójek: $0$ albo $1$, czyli $2$ możliwości;
+  \item piątek: $0$, $1$ albo $2$, czyli $3$ możliwości.
+\end{itemize}
+Tak to wygląda: w wierszach liczba dwójek, w kolumnach liczba piątek, lewa tabela bez trójki, prawa z trójką.
+\[
+  \begin{array}{c|ccc}
+          & 5^0 & 5^1 & 5^2 \\
+    \hline
+    2^0   & 1   & 5   & 25  \\
+    2^1   & 2   & 10  & 50  \\
+    2^2   & 4   & 20  & 100
+  \end{array}
+  \qquad\qquad
+  \begin{array}{c|ccc}
+    \cdot\, 3 & 5^0 & 5^1 & 5^2 \\
+    \hline
+    2^0   & 3   & 15  & 75  \\
+    2^1   & 6   & 30  & 150 \\
+    2^2   & 12  & 60  & 300
+  \end{array}
+\]
+Każda tabela ma $3 \cdot 3 = 9$ pól, a tabele są dwie, więc $300$ ma $3 \cdot 2 \cdot 3 = 18$ dzielników. Każdy pojawia się dokładnie raz i żadnego nie brakuje.
+
+\begin{theorem}[Liczba dzielników]
+Jeśli $n = p^{a} \cdot q^{b} \cdot r^{c} \cdot \ldots$ jest rozkładem na czynniki pierwsze, to liczba dzielników naturalnych $n$ wynosi
+\[
+  (a+1) \cdot (b+1) \cdot (c+1) \cdot \ldots
+\]
+Jedynka w każdym nawiasie to możliwość „biorę zero kopii”.
+\end{theorem}
+
+\textbf{Przypadki szczególne.} Liczba pierwsza $p = p^1$ ma $1 + 1 = 2$ dzielniki. Liczba $1$ ma jeden dzielnik. \textbf{Kwadrat liczby naturalnej} ma nieparzystą liczbę dzielników, bo jedna para składa się z dwóch takich samych liczb: $25 = 5 \cdot 5$, więc dzielniki $25$ to tylko $1$, $5$, $25$. We wzorze widać to tak: w kwadracie wszystkie wykładniki są parzyste, więc każdy nawias $(a+1)$ jest nieparzysty.
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Liczba $540$ ma dokładnie
+\begin{center}
+A.~$6$ dzielników naturalnych \qquad
+B.~$9$ dzielników naturalnych \qquad
+C.~$24$ dzielniki naturalne \qquad
+D.~$3$ dzielniki naturalne
+\end{center}
+
+\begin{solution}
+\textbf{Krok 1. Rozkład.} Drabinką: $540 : 2 = 270$, $270 : 2 = 135$, $135 : 3 = 45$, $45 : 3 = 15$, $15 : 3 = 5$, $5 : 5 = 1$, więc
+\[
+  540 = \underbrace{2 \cdot 2}_{2^2} \cdot \underbrace{3 \cdot 3 \cdot 3}_{3^3} \cdot 5 = 2^2 \cdot 3^3 \cdot 5 .
+\]
+\textbf{Krok 2. Wzór.} Do każdego wykładnika dodajemy $1$ i mnożymy: $(2+1)(3+1)(1+1) = 3 \cdot 4 \cdot 2 = 24$.
+
+Pozostałe odpowiedzi to typowe błędy: A to iloczyn (albo suma) samych wykładników, bez dodawania jedynek; B to suma $3 + 4 + 2$ zamiast iloczynu; D to liczba różnych czynników pierwszych.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Ile dzielników naturalnych ma liczba $10^5$?
+
+\begin{solution}
+$10$ nie jest liczbą pierwszą, więc wzoru nie stosujemy do zapisu $10^5$. Najpierw rozkład: $10 = 2 \cdot 5$, więc każda z pięciu dziesiątek wnosi jedną dwójkę i jedną piątkę:
+\[
+  10^5 = 2^5 \cdot 5^5 .
+\]
+Liczba dzielników: $(5+1)(5+1) = 6 \cdot 6 = 36$. Odpowiedź $6$ dostałby ktoś, kto potraktował $10$ jak liczbę pierwszą.
+
+\textbf{Odpowiedź:} $36$ dzielników.
+\end{solution}
+\end{problem}
+
+% answers: ex4
+\begin{problem}[Poziom podstawowy]
+Nieparzystą liczbę dzielników naturalnych ma liczba
+\begin{center}
+A.~$271$ \qquad
+B.~$382$ \qquad
+C.~$255$ \qquad
+D.~$324$
+\end{center}
+
+\begin{solution}
+Nieparzystą liczbę dzielników mają tylko kwadraty liczb naturalnych. $324 = 18 \cdot 18$, czyli $324 = 2^2 \cdot 3^4$ i ma $(2+1)(4+1) = 15$ dzielników.
+
+Pozostałe nie są kwadratami: $271$ jest liczbą pierwszą, więc ma $2$ dzielniki (pułapka: sama liczba jest nieparzysta, ale liczba jej dzielników nie). $382 = 2 \cdot 191$ ma $2 \cdot 2 = 4$ dzielniki, a $255 = 3 \cdot 5 \cdot 17$ ma ich $8$, jak w pierwszym przykładzie.
+
+\textbf{Odpowiedź: D.}
+\end{solution}
+\end{problem}

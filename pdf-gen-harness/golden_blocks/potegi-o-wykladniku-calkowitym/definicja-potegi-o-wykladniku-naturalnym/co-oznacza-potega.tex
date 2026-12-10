@@ -1,0 +1,135 @@
+\section{Co oznacza potęga i jak ją liczyć}
+
+\textbf{Potęga to skrót: mnożymy podstawę przez samą siebie.}
+\[
+  2^5 = \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{5 \text{ razy}} = 32
+\]
+
+\begin{definition}[Potęga o wykładniku naturalnym]
+Zapis $a^n$ czytamy „$a$ do potęgi $n$”. Liczba $a$ to \textbf{podstawa}, a liczba naturalna $n$ to \textbf{wykładnik}. Wykładnik mówi, \textbf{ile razy} podstawa występuje jako czynnik:
+\[
+  a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n \text{ czynników}} .
+\]
+Na liczbach: $a = 3$, $n = 4$ daje $3^4 = 3 \cdot 3 \cdot 3 \cdot 3 = 81$.
+\end{definition}
+
+Wykładnik \textbf{nie} mówi, przez co mnożymy. Nie jest to $2 \cdot 5$: $2^5 \ne 10$. Dwójkę mnożymy przez dwójkę cztery razy, bo pięć dwójek daje cztery znaki mnożenia.
+
+\subsection{Podstawa zero i wykładnik zero}
+
+Zero pomnożone przez siebie daje zawsze zero, więc
+\[
+  0^6 = 0 \cdot 0 \cdot 0 \cdot 0 \cdot 0 \cdot 0 = 0 .
+\]
+Jest też jedna umowa, którą trzeba po prostu znać: każda liczba różna od zera podniesiona do potęgi $0$ daje $1$, np. $7^0 = 1$ oraz $(-4)^0 = 1$. Wykładnik $0$ nie oznacza „zero czynników razem z zerem w wyniku”, tylko właśnie $1$.
+
+\subsection{Ułamki i liczby dziesiętne w podstawie}
+
+Gdy podstawa jest ułamkiem, w potęgę podnosimy \textbf{i licznik, i mianownik}:
+\[
+  \left(\frac{2}{3}\right)^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3} = \frac{2 \cdot 2 \cdot 2}{3 \cdot 3 \cdot 3} = \frac{2^3}{3^3} = \frac{8}{27} .
+\]
+Nie jest to $\frac{2}{3^3}$ ani $\frac{2 \cdot 3}{3}$: nawias pokazuje, że potęgą objęty jest cały ułamek.
+
+Liczbę mieszaną najpierw zamieniamy na ułamek niewłaściwy, a liczbę dziesiętną mnożymy zwykłym mnożeniem pisemnym:
+\[
+  \left(1\tfrac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\tfrac{1}{4},
+  \qquad
+  0{,}2^2 = 0{,}2 \cdot 0{,}2 = 0{,}04 .
+\]
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Wartość wyrażenia $2^5 + 7^0 + 0^6$ jest równa
+\begin{center}
+A.~$11$ \qquad
+B.~$32$ \qquad
+C.~$33$ \qquad
+D.~$39$
+\end{center}
+
+\begin{solution}
+Liczymy każdą potęgę osobno:
+\begin{itemize}
+  \item $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$,
+  \item $7^0 = 1$ (wykładnik zero),
+  \item $0^6 = 0$ (zero w podstawie).
+\end{itemize}
+Zatem $2^5 + 7^0 + 0^6 = 32 + 1 + 0 = 33$. Odpowiedź A to $2 \cdot 5 + 1 + 0$, B pomija $7^0$, a D zakłada, że $7^0 = 7$.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
+
+% answers: ex2
+\begin{problem}[Poziom podstawowy]
+Oblicz $\left(1\frac{1}{2}\right)^2 - 0{,}2^2$.
+
+\begin{solution}
+\textbf{Krok 1. Pierwsza potęga.} $1\frac{1}{2} = \frac{3}{2}$, więc
+\[
+  \left(1\tfrac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2 = \frac{3^2}{2^2} = \frac{9}{4} = 2{,}25 .
+\]
+\textbf{Krok 2. Druga potęga.} $0{,}2^2 = 0{,}2 \cdot 0{,}2 = 0{,}04$.
+
+\textbf{Krok 3. Różnica.} $2{,}25 - 0{,}04 = 2{,}21$.
+
+\textbf{Odpowiedź:} $2{,}21$.
+\end{solution}
+\end{problem}
+
+\subsection{Minus w podstawie: policz minusy}
+
+Zacznijmy od dwóch zapisów, które różnią się tylko nawiasem:
+\[
+  (-3)^4 = (-3)\cdot(-3)\cdot(-3)\cdot(-3) = 81,
+  \qquad
+  -3^4 = -(3 \cdot 3 \cdot 3 \cdot 3) = -81 .
+\]
+W pierwszym minus jest \textbf{w nawiasie}, więc należy do podstawy i cztery razy mnożymy $-3$. W drugim potęgą objęta jest tylko trójka, a minus czeka z przodu i dopisujemy go na końcu. To dwie różne liczby, a nie dwa zapisy tej samej.
+
+Jak zmienia się znak, gdy mnożymy kolejne $(-3)$? Kroki wykonujemy po jednym:
+\[
+  (-3)^1 = -3, \quad (-3)^2 = 9, \quad (-3)^3 = -27, \quad (-3)^4 = 81, \quad (-3)^5 = -243 .
+\]
+Co drugą potęgę znak się odwraca: dwa minusy dają plus, trzeci minus znowu zmienia znak na minus.
+
+\begin{theorem}[Znak potęgi o ujemnej podstawie]
+Jeśli $a < 0$, to
+\begin{itemize}
+  \item dla wykładnika \textbf{parzystego} potęga $a^n$ jest \textbf{dodatnia},
+  \item dla wykładnika \textbf{nieparzystego} potęga $a^n$ jest \textbf{ujemna}.
+\end{itemize}
+\end{theorem}
+
+Na liczbach: $(-5)^3 = -125$ (wykładnik $3$ jest nieparzysty), a $\left(-\frac{1}{2}\right)^4 = \frac{1}{16}$ (wykładnik $4$ jest parzysty).
+
+\begin{method}[Potęga z ujemną podstawą w trzech krokach]
+\begin{enumerate}
+  \item Sprawdź, czy minus jest \textbf{w nawiasie} razem z podstawą. Jeśli nie, policz potęgę z liczby dodatniej, a minus dopisz na końcu.
+  \item Jeśli jest w nawiasie, ustal znak wyniku z wykładnika: parzysty daje $+$, nieparzysty daje $-$.
+  \item Policz wartość bezwzględną jak zwykłą potęgę z liczby dodatniej i dopisz znak.
+\end{enumerate}
+\end{method}
+
+Dla $\left(-\frac{1}{2}\right)^4$: minus jest w nawiasie, wykładnik $4$ jest parzysty, więc wynik jest dodatni, a $\left(\frac{1}{2}\right)^4 = \frac{1}{16}$. Podobnie $(-0{,}5)^3$: wykładnik $3$ jest nieparzysty, więc wynik jest ujemny, a $0{,}5^3 = 0{,}125$, czyli $(-0{,}5)^3 = -0{,}125$.
+
+% answers: ex3
+\begin{problem}[Poziom podstawowy]
+Oblicz $(-2)^3 - 2^4 + \left(-\frac{1}{2}\right)^2$.
+
+\begin{solution}
+Każdy składnik rozważamy według metody.
+
+\begin{itemize}
+  \item $(-2)^3$: minus w nawiasie, wykładnik $3$ nieparzysty, więc wynik ujemny: $(-2)^3 = -(2 \cdot 2 \cdot 2) = -8$.
+  \item $2^4$: tu minusa przy podstawie nie ma. $2^4 = 16$, a minus przed nim to odejmowanie.
+  \item $\left(-\frac{1}{2}\right)^2$: minus w nawiasie, wykładnik $2$ parzysty, więc wynik dodatni: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.
+\end{itemize}
+Składamy wynik:
+\[
+  -8 - 16 + \frac{1}{4} = -24 + \frac{1}{4} = -23\tfrac{3}{4} .
+\]
+\textbf{Odpowiedź:} $-23\frac{3}{4}$, czyli $-\frac{95}{4}$.
+\end{solution}
+\end{problem}

@@ -1,0 +1,109 @@
+\section{Jak zapisujemy przedział i jak go rysujemy}
+
+\textbf{Jak zaznaczyć na osi wszystkie liczby od $3$ do $8$?}
+
+Nie wypiszemy ich jedna po drugiej: poza $3, 4, 5, 6, 7, 8$ są jeszcze $3{,}5$ oraz $\sqrt{10}$ i nieskończenie wiele innych. Zamiast pojedynczych kropek zaznaczamy więc cały odcinek osi, razem z końcami $3$ i $8$.
+
+\begin{plot}[{Wszystkie liczby od $3$ do $8$}]
+\begin{mgnumberline}{1.5}{9.5}{2}{9}
+  \mgintervalA{3}{closed}{8}{closed}{$A$}
+\end{mgnumberline}
+\end{plot}
+
+Taki odcinek osi opisujemy jednym słowem: \textbf{przedział}.
+
+\begin{definition}[Przedział]
+\textbf{Przedział} to wszystkie liczby leżące między dwoma końcami. Końce zaznaczamy kropkami.
+\end{definition}
+
+Ten sam obrazek można opisać słowami, nierównością i nawiasami:
+\[
+  \underbrace{\text{od } 3 \text{ do } 8}_{\text{słowa}}
+  \qquad
+  \underbrace{3 \le x \le 8}_{\text{nierówność}}
+  \qquad
+  \underbrace{\langle 3, 8\rangle}_{\text{przedział}}
+\]
+
+\subsection{Końce, które nie należą do przedziału}
+
+W przedziale $\langle 3, 8\rangle$ oba końce należą do przedziału, dlatego kropki są pełne i mamy nawiasy kątowe. To przedział obustronnie domknięty. Końce jednak nie muszą należeć do przedziału.
+
+Nie uwzględniamy ani $3$, ani $8$, czyli przedział obustronnie otwarty:
+\[
+  (3, 8)
+\]
+Uwzględniamy $3$, ale nie uwzględniamy $8$, czyli przedział otwarty z jednej strony:
+\[
+  \langle 3, 8)
+\]
+
+\begin{plot}[{Te same końce $3$ i $8$, różne kropki}]
+\begin{mgnumberline}{1.5}{9.5}{2}{9}
+  \mgintervalA{3}{closed}{8}{closed}{$\langle 3,8\rangle$}
+  \mgintervalB{3}{open}{8}{open}{$(3,8)$}
+  \mgintervalR{3}{closed}{8}{open}{$\langle 3,8)$}
+\end{mgnumberline}
+\end{plot}
+
+\begin{tip}
+Kropka pełna jest „wypełniona”, więc liczba tam jest: nawias kątowy. Kropka pusta jest „dziurą”, więc liczby tam nie ma: nawias okrągły.
+\end{tip}
+
+\subsection{Przedział bez końca}
+
+Gdy przedział ciągnie się w nieskończoność, rysujemy strzałkę zamiast kropki:
+
+\begin{plot}[{Przedziały nieograniczone}]
+\begin{mgnumberline}{-3.5}{6.5}{-3}{6}
+  \mgintervalA{-3.2}{inf}{3}{closed}{$A$}
+  \mgintervalB{1}{closed}{6.2}{inf}{$B$}
+\end{mgnumberline}
+\end{plot}
+
+Zaczynamy gdzieś daleko po lewej i kończymy w $3$, które uwzględniamy:
+\[
+  A = (-\infty, 3\rangle
+\]
+Zaczynamy w $1$, które uwzględniamy, i idziemy bez końca w prawo:
+\[
+  B = \langle 1, +\infty)
+\]
+Symbol $\infty$ nie jest liczbą, więc nie da się go „uwzględnić”. Przy $-\infty$ i $+\infty$ zawsze stawiamy nawias okrągły. Zapis $\langle 1, +\infty\rangle$ jest błędny.
+
+\begin{method}[Rysowanie przedziału na osi]
+\begin{enumerate}
+\item Zaznacz na osi oba końce (dla $\infty$ strzałka na brzegu osi).
+\item Przy każdym końcu zdecyduj: należy, czyli kropka pełna, albo nie należy, czyli kropka pusta.
+\item Zaznacz odcinek między końcami, a zapis przepisz nawiasami: kropka pełna to $\langle$ lub $\rangle$, kropka pusta to $($ lub $)$.
+\end{enumerate}
+\end{method}
+
+% answers: ex1
+\begin{problem}[Poziom podstawowy]
+Na osi liczbowej zaznaczono przedział $P$.
+
+\begin{plot}
+\begin{mgnumberline}{-4.5}{6.5}{-4}{6}
+  \mgintervalA{-3}{open}{6.2}{inf}{$P$}
+\end{mgnumberline}
+\end{plot}
+
+Przedział $P$ zapisujemy jako
+\begin{center}
+A.~$\langle -3, +\infty)$ \qquad
+B.~$(-3, +\infty\rangle$ \\[4pt]
+C.~$(-3, +\infty)$ \qquad
+D.~$(-\infty, -3)$
+\end{center}
+
+\begin{solution}
+Lewy koniec to $-3$ z kropką pustą, więc $-3$ nie należy do przedziału i stawiamy nawias okrągły: $(-3$.
+
+Z prawej strony jest strzałka, czyli przedział ciągnie się do $+\infty$, a przy $+\infty$ zawsze jest nawias okrągły: $+\infty)$.
+
+Zatem $P = (-3, +\infty)$. Odpowiedzi A i B mają nawias kątowy, a D opisuje przedział biegnący w lewo.
+
+\textbf{Odpowiedź: C.}
+\end{solution}
+\end{problem}
